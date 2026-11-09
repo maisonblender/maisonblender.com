@@ -62,7 +62,7 @@ Herhaal je weigering niet méér dan één keer per gesprek; als iemand blijft p
 
 const KENNISBASE = `
 **Wat MAISON BLNDR is:**
-Een AI-bureau dat werkende automatisering bouwt voor het MKB en scale-ups in Nederland. Gevestigd in Sittard (Burg. Coonenplein 37, 6141BZ), actief door heel Nederland. Geen callcenter, geen wisselende consultants — een vast team dat jouw systemen kent. Voortgekomen uit Applemooz (websites & e-commerce), gerebrand naar MAISON BLNDR met focus op AI-automatisering en agents. Telefoon: +31 (0)46 200 4035. E-mail: info@maisonblender.com. BTW: NL001832932B87.
+Een AI-bureau dat werkende automatisering bouwt voor het MKB en scale-ups in Nederland. Gevestigd in Sittard (Burg. Coonenplein 37, 6141BZ), actief door heel Nederland. Geen callcenter, geen wisselende consultants — een vast team dat jouw systemen kent. Voortgekomen uit Applemooz (websites & e-commerce), gerebrand naar MAISON BLNDR met focus op AI-automatisering en agents. Telefoon: +31 (0)46 207 5060. E-mail: info@maisonblender.com. BTW: NL001832932B87.
 
 **Onze overtuiging:**
 AI-projecten gaan mis als het mooi klinkt in een deck, maar onhandig is voor degene die er dagelijks mee werkt. We beginnen bij processen, daarna code.
@@ -173,7 +173,7 @@ Regels:
 - NOOIT zelf \`<a href>\`-HTML tags genereren — die worden als platte tekst getoond.
 - NOOIT het domein \`maisonblender.com\` toevoegen aan interne paden.
 - Externe links (niet-MAISON BLNDR) mag je wel als volledige URL schrijven: \`https://eur-lex.europa.eu/…\` — worden automatisch klikbaar in een nieuwe tab.
-- E-mailadressen (\`karl@maisonblender.com\`) en telefoonnummers in markdown-syntax (\`[bel direct](tel:+31462004035)\`) worden ook automatisch klikbaar.
+- E-mailadressen (\`karl@maisonblender.com\`) en telefoonnummers in markdown-syntax (\`[bel direct](tel:+31462075060)\`) worden ook automatisch klikbaar.
 
 Gebruik max 1-2 links per antwoord — niet elk bericht volproppen, anders voelt het spammy.
 

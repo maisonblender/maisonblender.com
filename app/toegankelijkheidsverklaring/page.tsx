@@ -127,8 +127,8 @@ export default function ToegankelijkheidsverklaringPage() {
                 </a>
                 <br />
                 Telefoon:{" "}
-                <a href="tel:+31462004035" className="text-[#1f1f1f] underline underline-offset-2">
-                  +31 (0)46 200 4035
+                <a href="tel:+31462075060" className="text-[#1f1f1f] underline underline-offset-2">
+                  +31 (0)46 207 5060
                 </a>
               </address>
             </section>

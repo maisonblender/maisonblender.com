@@ -527,10 +527,10 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
         </a>
 
         <a
-          href="tel:+31462004035"
+          href="tel:+31462075060"
           className="group flex w-full items-center justify-between border border-black/10 bg-white px-8 py-4 text-sm font-medium text-[#1f1f1f] transition-all hover:border-black/20 hover:shadow-sm"
         >
-          <span>Bel ons: +31 (0)46 200 4035</span>
+          <span>Bel ons: +31 (0)46 207 5060</span>
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </a>
       </div>

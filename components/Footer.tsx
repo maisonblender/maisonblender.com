@@ -18,8 +18,8 @@ export default function Footer() {
             <p>6141BZ Sittard, NL</p>
             <p>
               T:{" "}
-              <a href="tel:+31462004035" className="hover:text-black transition-colors">
-                +31 (0)46 200 4035
+              <a href="tel:+31462075060" className="hover:text-black transition-colors">
+                +31 (0)46 207 5060
               </a>
             </p>
             <p>BTW: NL001832932B87</p>

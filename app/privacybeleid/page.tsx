@@ -61,8 +61,8 @@ export default function PrivacybeleidPage() {
                   </p>
                   <p>
                     Telefoon:{" "}
-                    <a href="tel:+31462004035" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
-                      +31 (0)46 200 4035
+                    <a href="tel:+31462075060" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
+                      +31 (0)46 207 5060
                     </a>
                   </p>
                 </div>
@@ -368,8 +368,8 @@ export default function PrivacybeleidPage() {
                     </a>
                   </p>
                   <p>
-                    <a href="tel:+31462004035" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
-                      +31 (0)46 200 4035
+                    <a href="tel:+31462075060" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
+                      +31 (0)46 207 5060
                     </a>
                   </p>
                 </div>
