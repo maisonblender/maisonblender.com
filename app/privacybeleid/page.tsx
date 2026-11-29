@@ -152,9 +152,21 @@ export default function PrivacybeleidPage() {
                       </tr>
                       <tr>
                         <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
-                          Websitestatistieken via Google Analytics
+                          Websitestatistieken via Google Analytics ná jouw toestemming, inclusief analytics-cookies
                         </th>
-                        <td className="py-3 leading-relaxed">Gerechtvaardigd belang (art. 6 lid 1 sub f AVG)</td>
+                        <td className="py-3 leading-relaxed">Toestemming via de cookiebanner (art. 6 lid 1 sub a AVG)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
+                          Cookieloze meetberichten naar Google zónder toestemming, ook bij &apos;Alleen noodzakelijk&apos;
+                        </th>
+                        <td className="py-3 leading-relaxed">
+                          Gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Je kunt hiertegen bezwaar maken via{" "}
+                          <a href="mailto:info@maisonblender.com" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
+                            info@maisonblender.com
+                          </a>
+                          .
+                        </td>
                       </tr>
                       <tr>
                         <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
@@ -191,7 +203,7 @@ export default function PrivacybeleidPage() {
                   </li>
                   <li className="flex gap-3">
                     <span className="mt-1 shrink-0 text-[#b2b2be]">-</span>
-                    <span><strong className="text-[#1f1f1f]">Google Analytics-gegevens:</strong> maximaal 14 maanden (geanonimiseerd).</span>
+                    <span><strong className="text-[#1f1f1f]">Google Analytics-gegevens:</strong> maximaal 14 maanden.</span>
                   </li>
                 </ul>
               </div>
@@ -212,7 +224,7 @@ export default function PrivacybeleidPage() {
                   </li>
                   <li className="flex gap-3">
                     <span className="mt-1 shrink-0 text-[#b2b2be]">-</span>
-                    <span><strong className="text-[#1f1f1f]">Google Analytics:</strong> geanonimiseerde websitestatistieken. Google LLC is gecertificeerd onder het EU-US Data Privacy Framework.</span>
+                    <span><strong className="text-[#1f1f1f]">Google Analytics:</strong> websitestatistieken. Google LLC is gecertificeerd onder het EU-US Data Privacy Framework.</span>
                   </li>
                   <li className="flex gap-3">
                     <span className="mt-1 shrink-0 text-[#b2b2be]">-</span>
@@ -244,26 +256,41 @@ export default function PrivacybeleidPage() {
 
                 <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Analytische cookies</h3>
                 <p className="mb-4 leading-relaxed text-[#575760]">
-                  Google Analytics plaatst cookies om anoniem websitegebruik te meten (pagina&apos;s bekeken,
-                  duur van het bezoek, herkomst van bezoekers). IP-adressen worden geanonimiseerd
-                  voordat ze worden opgeslagen. Zonder toestemming voor marketingcookies wordt geen gekoppeld profiel aangemaakt.
+                  Met jouw toestemming plaatst Google Analytics cookies (<code className="text-[#1f1f1f]">_ga</code> en{" "}
+                  <code className="text-[#1f1f1f]">_ga_27QXGGLZ07</code>) om websitegebruik te meten (pagina&apos;s bekeken,
+                  duur van het bezoek, herkomst van bezoekers), met een stabiele cid. Zonder die toestemming worden
+                  deze cookies niet geplaatst.
                 </p>
                 <p className="mb-4 leading-relaxed text-[#575760]">
-                  Zonder toestemming plaatst Google Analytics geen cookies. Wel worden dan cookieloze meetsignalen
-                  verstuurd (Google Consent Mode v2), zonder identificatie van jou als bezoeker.
+                  Zonder toestemming, en ook als je kiest voor &apos;Alleen noodzakelijk&apos;, plaatst Google Analytics
+                  geen cookies. Wel sturen wij dan cookieloze meetberichten (Google Consent Mode v2). Daarin zit geen
+                  opgeslagen of herkenbaar identiteitskenmerk: identificatoren (cid, ecid en sid) zijn bij elke
+                  paginalading nieuw en worden niet bewaard, en er is geen uid. Wel gaan mee: schermresolutie, taal,
+                  client hints (merk, model, platform en browserversie), de URL en de titel van de pagina. Google ziet
+                  daarbij je IP-adres. De grondslag is ons gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Je kunt
+                  hiertegen bezwaar maken via{" "}
+                  <a href="mailto:info@maisonblender.com" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
+                    info@maisonblender.com
+                  </a>
+                  .
                 </p>
 
                 <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Marketingcookies</h3>
                 <p className="leading-relaxed text-[#575760]">
-                  Alleen met jouw toestemming gebruiken wij Google Signals. Google koppelt websitegebruik dan aan
-                  Google-accounts van ingelogde gebruikers voor gebundelde inzichten in demografie, interesses en
-                  apparaatgebruik. Daarbij kan Google cookies plaatsen via DoubleClick (stats.g.doubleclick.net).
+                  Alleen met jouw toestemming voor marketing of advertentiemeting gebruiken wij Google Signals. Google
+                  kan websitegebruik dan, als je bij Google bent ingelogd, koppelen aan een Google-account voor
+                  inzichten in demografie, interesses en apparaatgebruik. Daarbij kan Google cookies plaatsen via
+                  DoubleClick (stats.g.doubleclick.net). In dat geval gebruiken wij wél marketingcookies van derden.
                 </p>
 
                 <p className="mt-4 leading-relaxed text-[#575760]">
-                  Je kunt je toestemming altijd wijzigen of intrekken via{" "}
+                  Je kunt je toestemming altijd wijzigen of intrekken via de knop{" "}
                   <CookieSettingsButton className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors" />{" "}
-                  hier of onderaan elke pagina. Bij intrekking verwijderen wij de Google Analytics-cookies (_ga) van ons domein.
+                  hier in deze sectie, of onderaan elke pagina. Die knop opent de cookiebanner opnieuw. Bij intrekking
+                  verwijderen wij de Google Analytics-cookies (<code className="text-[#1f1f1f]">_ga</code> en{" "}
+                  <code className="text-[#1f1f1f]">_ga_*</code>) van ons domein. Cookies die Google via DoubleClick heeft
+                  geplaatst, kunnen wij niet zelf verwijderen; na intrekking zetten wij de toestemming op geweigerd,
+                  zodat die cookies niet meer worden gebruikt.
                 </p>
 
                 <p className="mt-4 leading-relaxed text-[#575760]">
