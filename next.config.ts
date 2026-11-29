@@ -36,7 +36,7 @@ const csp = [
   "font-src 'self' data:",
   // connect-src: GA + ElevenLabs REST/WebSocket + LiveKit RTC signaling (voor
   // ConvAI live-gesprek). TTS loopt via onze eigen /api/.../tts proxy (self).
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.elevenlabs.io wss://*.elevenlabs.io",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.elevenlabs.io wss://*.elevenlabs.io",
   // media-src: TTS-response komt binnen als MP3-blob → new Audio(blob:URL).
   // Zonder blob: hier wordt de audio-playback geblokkeerd door CSP.
   "media-src 'self' blob:",
