@@ -10,6 +10,24 @@ type CookieConsent = {
 };
 
 const STORAGE_KEY = "mb_cookie_consent";
+export const OPEN_COOKIE_SETTINGS_EVENT = "mb:open-cookie-settings";
+
+// GA zet _ga/_ga_* met cookie_domain "auto" op het hoogst mogelijke domein,
+// dus verwijderen op de host zelf én op elk bovenliggend domein.
+function deleteGaCookies() {
+  const names = document.cookie
+    .split(";")
+    .map((c) => c.split("=")[0].trim())
+    .filter((n) => n === "_ga" || n.startsWith("_ga_"));
+  const parts = window.location.hostname.split(".");
+  const domains = [""];
+  for (let i = 0; i < parts.length - 1; i++) domains.push(`.${parts.slice(i).join(".")}`);
+  for (const name of names) {
+    for (const domain of domains) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
 
 function updateGtagConsent(analytics: boolean, marketing: boolean) {
   if (
@@ -31,6 +49,8 @@ export default function CookieBanner() {
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const prefsButtonRef = useRef<HTMLButtonElement>(null);
+  const analyticsSwitchRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const descId = useId();
 
@@ -48,6 +68,24 @@ export default function CookieBanner() {
       }
     }
     /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  useEffect(() => {
+    function onOpen() {
+      try {
+        const consent: CookieConsent | null = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+        setAnalytics(consent?.analytics ?? false);
+        setMarketing(consent?.marketing ?? false);
+      } catch {
+        setAnalytics(false);
+        setMarketing(false);
+      }
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setShowPreferences(true);
+      setVisible(true);
+    }
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, onOpen);
   }, []);
 
   // Publiceer banner-zichtbaarheid naar document.body zodat andere
@@ -68,8 +106,8 @@ export default function CookieBanner() {
   useEffect(() => {
     if (!visible) return;
     const t = window.requestAnimationFrame(() => {
-      if (showPreferences) return;
-      prefsButtonRef.current?.focus();
+      if (showPreferences) analyticsSwitchRef.current?.focus();
+      else prefsButtonRef.current?.focus();
     });
     return () => window.cancelAnimationFrame(t);
   }, [visible, showPreferences]);
@@ -90,6 +128,7 @@ export default function CookieBanner() {
     const consent: CookieConsent = { necessary: true, analytics: analyticsVal, marketing: marketingVal };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
     updateGtagConsent(analyticsVal, marketingVal);
+    if (!analyticsVal) deleteGaCookies();
     // De initiële page_view is al cookieloos verstuurd (consent kwam na wait_for_update),
     // dus zonder deze hit mist GA landingspagina en bron van bezoekers die accepteren.
     if (analyticsVal) {
@@ -97,6 +136,8 @@ export default function CookieBanner() {
       w.gtag?.("event", "page_view");
     }
     setVisible(false);
+    openerRef.current?.focus();
+    openerRef.current = null;
   }
 
   if (!visible) return null;
@@ -182,6 +223,7 @@ export default function CookieBanner() {
                   </p>
                 </div>
                 <button
+                  ref={analyticsSwitchRef}
                   type="button"
                   role="switch"
                   aria-checked={analytics}
