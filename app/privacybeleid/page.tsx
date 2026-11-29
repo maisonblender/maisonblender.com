@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export const metadata: Metadata = {
   title: "Privacybeleid | MAISON BLNDR",
@@ -245,16 +246,28 @@ export default function PrivacybeleidPage() {
                 <p className="mb-4 leading-relaxed text-[#575760]">
                   Google Analytics plaatst cookies om anoniem websitegebruik te meten (pagina&apos;s bekeken,
                   duur van het bezoek, herkomst van bezoekers). IP-adressen worden geanonimiseerd
-                  voordat ze worden opgeslagen. Er wordt geen gekoppeld profiel aangemaakt.
+                  voordat ze worden opgeslagen. Zonder toestemming voor marketingcookies wordt geen gekoppeld profiel aangemaakt.
+                </p>
+                <p className="mb-4 leading-relaxed text-[#575760]">
+                  Zonder toestemming plaatst Google Analytics geen cookies. Wel worden dan cookieloze meetsignalen
+                  verstuurd (Google Consent Mode v2), zonder identificatie van jou als bezoeker.
                 </p>
 
                 <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Marketingcookies</h3>
                 <p className="leading-relaxed text-[#575760]">
-                  Wij gebruiken momenteel geen marketingcookies van derden.
+                  Alleen met jouw toestemming gebruiken wij Google Signals. Google koppelt websitegebruik dan aan
+                  Google-accounts van ingelogde gebruikers voor gebundelde inzichten in demografie, interesses en
+                  apparaatgebruik. Daarbij kan Google cookies plaatsen via DoubleClick (stats.g.doubleclick.net).
                 </p>
 
                 <p className="mt-4 leading-relaxed text-[#575760]">
-                  Je kunt cookies weigeren of verwijderen via de instellingen van je browser. Let op: het
+                  Je kunt je toestemming altijd wijzigen of intrekken via{" "}
+                  <CookieSettingsButton className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors" />{" "}
+                  hier of onderaan elke pagina. Bij intrekking verwijderen wij de Google Analytics-cookies (_ga) van ons domein.
+                </p>
+
+                <p className="mt-4 leading-relaxed text-[#575760]">
+                  Je kunt cookies ook weigeren of verwijderen via de instellingen van je browser. Let op: het
                   uitschakelen van bepaalde cookies kan de functionaliteit van de website beperken.
                 </p>
               </div>
