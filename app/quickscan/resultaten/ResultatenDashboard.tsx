@@ -375,6 +375,7 @@ export default function ResultatenDashboard() {
   const [analysing, setAnalysing] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const analyseRef = useRef<HTMLDivElement>(null);
+  const intakeGetracktRef = useRef(false);
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- client-only hydrate uit sessionStorage na mount */
@@ -393,6 +394,11 @@ export default function ResultatenDashboard() {
     }
 
     setAntwoorden(parsedAntwoorden);
+
+    if (!intakeGetracktRef.current) {
+      intakeGetracktRef.current = true;
+      window.gtag?.("event", "intake_completed", { event_category: "AI Readiness Intake" });
+    }
 
     // Laad lead gegevens (opgeslagen in stap 5 van de scan)
     let parsedLead: LeadGegevens | null = null;
