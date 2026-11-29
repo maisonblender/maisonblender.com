@@ -107,7 +107,7 @@ export default function PrivacybeleidPage() {
                 <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Websitebezoek en analytics</h3>
                 <p className="leading-relaxed text-[#575760]">
                   Bij elk bezoek aan onze website worden automatisch technische gegevens vastgelegd:
-                  IP-adres (geanonimiseerd), browsertype, bezochte pagina&apos;s en tijdstip van bezoek.
+                  IP-adres, browsertype, bezochte pagina&apos;s en tijdstip van bezoek.
                   Wij gebruiken Google Analytics (meetingscode G-27QXGGLZ07) voor websitestatistieken.
                   Zie sectie 6 voor meer informatie over cookies.
                 </p>
