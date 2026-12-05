@@ -318,8 +318,8 @@ export default function CookieBanner() {
                     Ook geen cookieloze meting
                   </p>
                   <p id={optOutDescId} className="mt-0.5 text-xs text-[#575760]">
-                    Google Analytics wordt dan helemaal niet geladen, ook niet zonder cookies. Analytische en
-                    marketingcookies staan daarmee uit.
+                    Dan laden wij Google Analytics helemaal niet, dus ook geen meting zonder cookies. Analytische en
+                    marketingcookies staan dan ook uit.
                   </p>
                 </div>
                 <button
