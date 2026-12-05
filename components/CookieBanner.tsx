@@ -150,12 +150,18 @@ export default function CookieBanner() {
       measurementOptOut: optOutVal,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
-    // Bij opt-out eerst GA uitschakelen, zodat er in deze sessie geen hit meer vertrekt;
-    // vanaf de volgende pageload laadt GoogleAnalytics.tsx gtag.js helemaal niet.
+    // Bij opt-out eerst GA uitschakelen, zodat handmatige gtag-events niet meer vertrekken;
+    // na de pageload hieronder laadt GoogleAnalytics.tsx gtag.js helemaal niet.
     if (optOutVal) setGaDisabled(true);
     updateGtagConsent(analyticsVal, marketingVal);
     if (!optOutVal) setGaDisabled(false);
     if (!analyticsVal) deleteGaCookies();
+    // ga-disable houdt de automatische metingen (scroll, klikken) van een al geladen
+    // gtag.js niet tegen; alleen een pageload zonder gtag.js stopt alle hits.
+    if (optOutVal && typeof (window as unknown as { gtag?: unknown }).gtag === "function") {
+      window.location.reload();
+      return;
+    }
     // De initiële page_view is al cookieloos verstuurd (consent kwam na wait_for_update),
     // dus zonder deze hit mist GA landingspagina en bron van bezoekers die accepteren.
     if (analyticsVal) {
