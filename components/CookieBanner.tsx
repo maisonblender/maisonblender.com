@@ -198,6 +198,9 @@ export default function CookieBanner() {
               >
                 Meer informatie
               </Link>
+              <br />
+              Met &apos;Alles accepteren&apos; geef je toestemming voor analytische cookies én voor advertentiemeting door
+              Google (Google Signals).
             </p>
             <div className="flex shrink-0 flex-wrap gap-2">
               <button
