@@ -7,9 +7,11 @@ type CookieConsent = {
   necessary: true;
   analytics: boolean;
   marketing: boolean;
+  measurementOptOut?: boolean;
 };
 
 const STORAGE_KEY = "mb_cookie_consent";
+const GA_MEASUREMENT_ID = "G-27QXGGLZ07";
 export const OPEN_COOKIE_SETTINGS_EVENT = "mb:open-cookie-settings";
 
 // GA zet _ga/_ga_* met cookie_domain "auto" op het hoogst mogelijke domein,
@@ -27,6 +29,10 @@ function deleteGaCookies() {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? `; domain=${domain}` : ""}`;
     }
   }
+}
+
+function setGaDisabled(disabled: boolean) {
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = disabled;
 }
 
 function updateGtagConsent(analytics: boolean, marketing: boolean) {
@@ -48,11 +54,15 @@ export default function CookieBanner() {
   const [showPreferences, setShowPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const [measurementOptOut, setMeasurementOptOut] = useState(false);
   const prefsButtonRef = useRef<HTMLButtonElement>(null);
   const analyticsSwitchRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const optOutSwitchRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descId = useId();
+  const optOutLabelId = useId();
+  const optOutDescId = useId();
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- consent UI na client mount + localStorage */
@@ -76,9 +86,11 @@ export default function CookieBanner() {
         const consent: CookieConsent | null = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
         setAnalytics(consent?.analytics ?? false);
         setMarketing(consent?.marketing ?? false);
+        setMeasurementOptOut(consent?.measurementOptOut === true);
       } catch {
         setAnalytics(false);
         setMarketing(false);
+        setMeasurementOptOut(false);
       }
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setShowPreferences(true);
@@ -106,7 +118,9 @@ export default function CookieBanner() {
   useEffect(() => {
     if (!visible) return;
     const t = window.requestAnimationFrame(() => {
-      if (showPreferences) analyticsSwitchRef.current?.focus();
+      if (showPreferences) {
+        (analyticsSwitchRef.current?.disabled ? optOutSwitchRef : analyticsSwitchRef).current?.focus();
+      }
       else prefsButtonRef.current?.focus();
     });
     return () => window.cancelAnimationFrame(t);
@@ -124,11 +138,30 @@ export default function CookieBanner() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [visible, showPreferences]);
 
-  function save(analyticsVal: boolean, marketingVal: boolean) {
-    const consent: CookieConsent = { necessary: true, analytics: analyticsVal, marketing: marketingVal };
+  function save(analyticsVal: boolean, marketingVal: boolean, optOutVal = false) {
+    if (optOutVal) {
+      analyticsVal = false;
+      marketingVal = false;
+    }
+    const consent: CookieConsent = {
+      necessary: true,
+      analytics: analyticsVal,
+      marketing: marketingVal,
+      measurementOptOut: optOutVal,
+    };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+    // Bij opt-out eerst GA uitschakelen, zodat handmatige gtag-events niet meer vertrekken;
+    // na de pageload hieronder laadt GoogleAnalytics.tsx gtag.js helemaal niet.
+    if (optOutVal) setGaDisabled(true);
     updateGtagConsent(analyticsVal, marketingVal);
+    if (!optOutVal) setGaDisabled(false);
     if (!analyticsVal) deleteGaCookies();
+    // ga-disable houdt de automatische metingen (scroll, klikken) van een al geladen
+    // gtag.js niet tegen; alleen een pageload zonder gtag.js stopt alle hits.
+    if (optOutVal && typeof (window as unknown as { gtag?: unknown }).gtag === "function") {
+      window.location.reload();
+      return;
+    }
     // De initiële page_view is al cookieloos verstuurd (consent kwam na wait_for_update),
     // dus zonder deze hit mist GA landingspagina en bron van bezoekers die accepteren.
     if (analyticsVal) {
@@ -165,6 +198,9 @@ export default function CookieBanner() {
               >
                 Meer informatie
               </Link>
+              <br />
+              Met &apos;Alles accepteren&apos; geef je toestemming voor analytische cookies én voor advertentiemeting door
+              Google (Google Signals).
             </p>
             <div className="flex shrink-0 flex-wrap gap-2">
               <button
@@ -177,7 +213,7 @@ export default function CookieBanner() {
               </button>
               <button
                 type="button"
-                onClick={() => save(false, false)}
+                onClick={() => save(false, false, measurementOptOut)}
                 className="rounded-lg border border-black/10 px-4 py-3 text-sm text-[#575760] transition-colors hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
               >
                 Alleen noodzakelijk
@@ -229,7 +265,8 @@ export default function CookieBanner() {
                   aria-checked={analytics}
                   aria-label="Analytische cookies"
                   onClick={() => setAnalytics(!analytics)}
-                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2"
+                  disabled={measurementOptOut}
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span
                     className={`relative h-6 w-10 rounded-full transition-colors ${
@@ -258,7 +295,8 @@ export default function CookieBanner() {
                   aria-checked={marketing}
                   aria-label="Marketing cookies"
                   onClick={() => setMarketing(!marketing)}
-                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2"
+                  disabled={measurementOptOut}
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span
                     className={`relative h-6 w-10 rounded-full transition-colors ${
@@ -273,12 +311,53 @@ export default function CookieBanner() {
                   </span>
                 </button>
               </div>
+
+              <div className="flex items-start justify-between gap-4 rounded-xl bg-[#f2f3f5] p-4">
+                <div>
+                  <p id={optOutLabelId} className="text-sm font-medium text-[#1f1f1f]">
+                    Ook geen cookieloze meting
+                  </p>
+                  <p id={optOutDescId} className="mt-0.5 text-xs text-[#575760]">
+                    Dan laden wij Google Analytics helemaal niet, dus ook geen meting zonder cookies. Analytische en
+                    marketingcookies staan dan ook uit.
+                  </p>
+                </div>
+                <button
+                  ref={optOutSwitchRef}
+                  type="button"
+                  role="switch"
+                  aria-checked={measurementOptOut}
+                  aria-labelledby={optOutLabelId}
+                  aria-describedby={optOutDescId}
+                  onClick={() => {
+                    const next = !measurementOptOut;
+                    setMeasurementOptOut(next);
+                    if (next) {
+                      setAnalytics(false);
+                      setMarketing(false);
+                    }
+                  }}
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2"
+                >
+                  <span
+                    className={`relative h-6 w-10 rounded-full transition-colors ${
+                      measurementOptOut ? "bg-[#4af0c4]" : "bg-[#d0d0d8]"
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                        measurementOptOut ? "translate-x-5" : "translate-x-1"
+                      }`}
+                    />
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div className="flex justify-end gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => save(analytics, marketing)}
+                onClick={() => save(analytics, marketing, measurementOptOut)}
                 className="rounded-lg bg-[#4af0c4] px-5 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-[#38ddb3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
               >
                 Voorkeuren opslaan

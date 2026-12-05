@@ -161,7 +161,9 @@ export default function PrivacybeleidPage() {
                           Cookieloze meetberichten naar Google zónder toestemming, ook bij &apos;Alleen noodzakelijk&apos;
                         </th>
                         <td className="py-3 leading-relaxed">
-                          Gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Je kunt hiertegen bezwaar maken via{" "}
+                          Gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Je kunt hiertegen bezwaar maken via de schakelaar
+                          &apos;Ook geen cookieloze meting&apos; in{" "}
+                          <CookieSettingsButton className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors" />. Voor andere bezwaren:{" "}
                           <a href="mailto:info@maisonblender.com" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
                             info@maisonblender.com
                           </a>
@@ -268,7 +270,8 @@ export default function PrivacybeleidPage() {
                   paginalading nieuw en worden niet bewaard, en er is geen uid. Wel gaan mee: schermresolutie, taal,
                   client hints (merk, model, platform en browserversie), de URL en de titel van de pagina. Google ziet
                   daarbij je IP-adres. De grondslag is ons gerechtvaardigd belang (art. 6 lid 1 sub f AVG). Je kunt
-                  hiertegen bezwaar maken via{" "}
+                  hiertegen bezwaar maken via de schakelaar &apos;Ook geen cookieloze meting&apos; in{" "}
+                  <CookieSettingsButton className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors" />. Voor andere bezwaren:{" "}
                   <a href="mailto:info@maisonblender.com" className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors">
                     info@maisonblender.com
                   </a>
