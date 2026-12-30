@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieBanner from "@/components/CookieBanner";
@@ -7,15 +7,22 @@ import SkipLink from "@/components/SkipLink";
 import ScrollToTop from "@/components/ScrollToTop";
 import PersistentPresenceRoot from "@/components/PersistentPresence";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const SITE_TITLE = "MAISON BLNDR · AI & Commerce Beheer voor webshops en MKB";
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
+});
+
+const SITE_TITLE = "MAISON BLNDR · Maatwerksystemen, AI-platforms en e-commerce, vast beheerd";
 const SITE_DESCRIPTION =
-  "AI & Commerce Beheer voor webshops en MKB-platforms: platform, agentic readiness, AI-workflows, security en governance voor een vast bedrag per maand. Je praat met Karl. Hij bouwt en beheert ook.";
+  "MAISON BLNDR bouwt en beheert operationele dashboards, klantportalen, AI-gedreven bedrijfsapplicaties en e-commerce platforms, met meer dan 15 jaar e-commerce-ervaring. Beheer voor een vast bedrag per maand, met praktische AI-governance.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maisonblender.com"),
@@ -23,10 +30,15 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "MAISON BLNDR",
+    "maatwerk software",
+    "operationele dashboards",
+    "klantportaal",
+    "planningssysteem",
+    "AI bedrijfsapplicaties",
+    "workflowplatform",
     "webshop beheer",
     "Shopify beheer",
-    "WooCommerce beheer",
-    "e-commerce beheer MKB",
+    "e-commerce beheer",
     "agentic commerce",
     "Shopify UCP",
     "agentic readiness",
@@ -34,7 +46,7 @@ export const metadata: Metadata = {
     "AI-workflows beheer",
     "AI governance MKB",
     "EU AI Act artikel 50",
-    "webshop onderhoud Sittard",
+    "systeembeheer Sittard",
   ],
   authors: [{ name: "MAISON BLNDR", url: "https://maisonblender.com" }],
   alternates: {
@@ -43,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description:
-      "Vast maandbedrag voor het beheer van je webshop of platform, inclusief agentic readiness, AI-workflows en praktische governance. Gevestigd in Sittard, actief door heel Nederland.",
+      "Dashboards, portalen, AI-workflows en webshops, gebouwd en vast beheerd voor een maandbedrag. Inclusief agentic-commerce readiness en praktische governance. Gevestigd in Sittard, actief door heel Nederland.",
     url: "https://maisonblender.com",
     siteName: "MAISON BLNDR",
     locale: "nl_NL",
@@ -54,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description:
-      "Beheer van webshops en MKB-platforms voor een vast bedrag per maand. Eén aanspreekpunt: Karl.",
+      "Maatwerksystemen, AI-workflows en e-commerce, gebouwd en beheerd voor een vast bedrag per maand.",
   },
   robots: {
     index: true,
@@ -71,32 +83,32 @@ export const metadata: Metadata = {
 
 const pillarServices = [
   {
-    id: "platform",
-    name: "Platformbeheer voor webshops",
+    id: "dashboards-portalen",
+    name: "Operationele dashboards, klantportalen en planningssystemen",
     description:
-      "Maandelijks beheer van Shopify, WordPress/WooCommerce of een eigen platform: updates, beveiligingspatches, back-ups, monitoring en kleine aanpassingen.",
-    serviceType: "Webshop- en platformbeheer",
+      "Maatwerk operationele dashboards, klantportalen en boekings- of planningssystemen, gebouwd en maandelijks beheerd.",
+    serviceType: "Maatwerksoftware en systeembeheer",
   },
   {
-    id: "agentic-readiness",
-    name: "Agentic Readiness",
+    id: "ai-bedrijfsapplicaties",
+    name: "AI-gedreven bedrijfsapplicaties en workflowplatforms",
     description:
-      "Maandelijkse controle of AI-agents een shop kunnen lezen en afrekenen: catalogus- en productdatakwaliteit, checkout- en feed-integriteit en de status van UCP en Shop MCP.",
-    serviceType: "Agentic commerce monitoring",
+      "Interne tools en workflowplatforms met AI en menselijke goedkeuring, onder meer voor bouw, techniek en zakelijke dienstverlening.",
+    serviceType: "AI-bedrijfsapplicaties en workflowbeheer",
   },
   {
-    id: "ai-workflows",
-    name: "Beheer van AI-workflows",
+    id: "ecommerce",
+    name: "E-commerce platforms, Shopify en agentic commerce",
     description:
-      "Beheer van kleine, begrensde AI-workflows voor webshops en MKB, met menselijke goedkeuring waar dat ertoe doet.",
-    serviceType: "AI-workflowbeheer",
+      "Webshops, Shopify-omgevingen en commerce-koppelingen met meer dan 15 jaar ervaring, inclusief maandelijkse controle van catalogus, checkout en agentic-commerce readiness (UCP, Shop MCP).",
+    serviceType: "E-commerce beheer en agentic commerce readiness",
   },
   {
-    id: "governance-security",
-    name: "Governance & Security",
+    id: "beheer",
+    name: "Maandelijks beheer voor een vast bedrag",
     description:
-      "Praktische afspraken over rechten, goedkeuring, logging, dataroutes en transparantie (EU AI Act art. 50). Geen juridisch advies.",
-    serviceType: "Praktische AI-governance en security",
+      "Platform & applicaties, agentic readiness voor webshops, AI-workflows en praktische governance & security (rechten, goedkeuring, logging, dataroutes, EU AI Act art. 50). Geen juridisch advies.",
+    serviceType: "Beheer en praktische AI-governance",
   },
 ];
 
@@ -110,9 +122,8 @@ const jsonLd = {
       url: "https://maisonblender.com",
       logo: "https://maisonblender.com/maison-blender-logo-black.svg",
       description:
-        "MAISON BLNDR is een eenmanszaak in Sittard die webshops en MKB-platforms beheert voor een vast bedrag per maand: platform, agentic readiness, AI-workflows, security en governance.",
+        "MAISON BLNDR bouwt en beheert operationele dashboards, klantportalen, AI-gedreven bedrijfsapplicaties en e-commerce platforms vanuit Sittard, met meer dan 15 jaar e-commerce-ervaring en beheer voor een vast bedrag per maand.",
       foundingDate: "2024",
-      founder: { "@type": "Person", name: "Karl Dreissen" },
       email: "info@maisonblender.com",
       telephone: "+31462075060",
       vatID: "NL001832932B87",
@@ -147,6 +158,12 @@ const jsonLd = {
         },
       ],
       knowsAbout: [
+        "Maatwerksoftware",
+        "Operationele dashboards",
+        "Klantportalen",
+        "Boekings- en planningssystemen",
+        "AI-bedrijfsapplicaties",
+        "Workflowplatforms",
         "Shopify",
         "WooCommerce",
         "WordPress",
@@ -164,7 +181,7 @@ const jsonLd = {
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "AI & Commerce Beheer",
+        name: "Systemen en beheer",
         itemListElement: pillarServices.map((p) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: p.name },
@@ -212,7 +229,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" className={`${inter.variable} h-full antialiased`}>
+    <html lang="nl" className={`${dmSans.variable} ${sourceSerif.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"

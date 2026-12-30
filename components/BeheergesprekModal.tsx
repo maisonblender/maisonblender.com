@@ -149,13 +149,13 @@ export default function BeheergesprekModal({ open, onClose }: Props) {
           {step === "platform" && (
             <StepCard
               eyebrow={`Stap 1 van ${totalSteps}`}
-              title="Op welk platform draait je shop?"
-              subtitle="Karl beheert Shopify, WordPress/WooCommerce en eigen platforms."
+              title="Waar draait je systeem op?"
+              subtitle="MAISON BLNDR beheert Shopify, WordPress/WooCommerce, maatwerkplatforms en bedrijfsapplicaties."
             >
               {[
                 { label: "Shopify", Icon: ShoppingBag },
                 { label: "WordPress / WooCommerce", Icon: ShoppingBag },
-                { label: "Eigen platform (maatwerk)", Icon: ShoppingBag },
+                { label: "Maatwerk platform of bedrijfsapplicatie", Icon: ShoppingBag },
                 { label: "Anders of weet ik niet", Icon: HelpCircle },
               ].map(({ label, Icon }) => (
                 <button
@@ -178,8 +178,8 @@ export default function BeheergesprekModal({ open, onClose }: Props) {
               subtitle="Kies wat nu het meest speelt."
             >
               {[
-                { label: "Platform: updates, security, back-ups", Icon: ShoppingBag },
-                { label: "Agentic readiness: catalogus, UCP, checkout", Icon: ScanSearch },
+                { label: "Platform & applicaties: updates, security, back-ups", Icon: ShoppingBag },
+                { label: "Agentic readiness (webshops): catalogus, UCP, checkout", Icon: ScanSearch },
                 { label: "AI-workflows", Icon: Workflow },
                 { label: "Governance: wat mag AI bij mij", Icon: ShieldCheck },
                 { label: "Ik weet het nog niet", Icon: HelpCircle },
@@ -200,13 +200,13 @@ export default function BeheergesprekModal({ open, onClose }: Props) {
           {step === "omvang" && (
             <StepCard
               eyebrow={`Stap 3 van ${totalSteps}`}
-              title="Hoe groot is je shop ongeveer?"
+              title="Hoe groot is je systeem ongeveer?"
               subtitle="Omvang bepaalt het vaste maandbedrag. Een schatting is genoeg."
             >
               {[
-                "Eén shop, overzichtelijke catalogus",
-                "Eén shop, grote catalogus",
-                "Meerdere shops of veel koppelingen",
+                "Eén systeem of shop, overzichtelijk",
+                "Eén systeem of shop, uitgebreid",
+                "Meerdere systemen of veel koppelingen",
                 "Weet ik niet",
               ].map((label) => (
                 <button
@@ -462,7 +462,7 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
           Plan je beheergesprek
         </h2>
         <p className="text-sm text-[#575760] leading-relaxed">
-          30 minuten, direct met Karl. Je vertelt hoe je shop nu beheerd wordt en wat je mist. Hij zegt
+          30 minuten met MAISON BLNDR. Je vertelt hoe je systemen nu beheerd worden en wat je mist. Wij zeggen
           eerlijk of beheer past en wat dat ongeveer inhoudt.
           {isOnline && " Je ontvangt de Google Meet-link automatisch in de agenda-uitnodiging."}
         </p>
@@ -504,7 +504,7 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
           href="tel:+31462075060"
           className="group flex w-full items-center justify-between border border-black/10 bg-white px-8 py-4 text-sm font-medium text-[#1f1f1f] transition-all hover:border-black/20 hover:shadow-sm"
         >
-          <span>Bel Karl: +31 (0)46 207 5060</span>
+          <span>Bel MAISON BLNDR: +31 (0)46 207 5060</span>
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </a>
       </div>

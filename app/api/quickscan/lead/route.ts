@@ -340,8 +340,8 @@ export async function POST(request: NextRequest) {
             <td style="background: #1f1f1f; padding: 36px 40px; text-align: center;">
               <div style="font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 8px; letter-spacing: -0.3px;">Klaar voor de volgende stap?</div>
               <p style="margin: 0 0 24px; font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                Plan een beheergesprek van 30 minuten met Karl en bespreek<br>
-                wat beheer voor jouw shop betekent.
+                Plan een beheergesprek van 30 minuten met MAISON BLNDR en bespreek<br>
+                wat beheer voor jouw systemen betekent.
               </p>
               <a href="https://maisonblender.com/strategiegesprek" style="display: inline-block; background: #ffffff; color: #1f1f1f; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.1px;">
                 Plan een beheergesprek

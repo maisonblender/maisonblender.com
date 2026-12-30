@@ -15,12 +15,12 @@ import {
 export const metadata: Metadata = {
   title: "Beheer & Governance Intake | MAISON BLNDR",
   description:
-    "Gratis intake van ongeveer tien minuten: hoe wordt je webshop of platform nu beheerd, welke AI zet je in en welke afspraken ontbreken? Je krijgt een praktisch overzicht met verbeterpunten.",
+    "Gratis intake van ongeveer tien minuten: hoe worden je webshop, platform of bedrijfssysteem nu beheerd, welke AI zet je in en welke afspraken ontbreken? Je krijgt een praktisch overzicht met verbeterpunten.",
   alternates: { canonical: "https://maisonblender.com/quickscan" },
   openGraph: {
     title: "Beheer & Governance Intake | MAISON BLNDR",
     description:
-      "Tien minuten, 22 vragen: hoe staat je shop ervoor qua beheer, data en AI-afspraken?",
+      "Tien minuten, 22 vragen: hoe staan je systemen ervoor qua beheer, data en AI-afspraken?",
     url: "https://maisonblender.com/quickscan",
   },
 };
@@ -39,7 +39,7 @@ export default function QuickscanPage() {
       <PageHero
         eyebrow="Gratis · ongeveer 10 minuten · 22 vragen"
         title="Beheer & Governance Intake"
-        lead="Een praktische intake voor webshops en MKB. Je vult in hoe het beheer nu loopt, welke AI of automatisering je gebruikt en welke afspraken er zijn. Je krijgt een overzicht met eerste verbeterpunten."
+        lead="Een praktische intake voor webshops, platforms en bedrijfssystemen in het MKB. Je vult in hoe het beheer nu loopt, welke AI of automatisering je gebruikt en welke afspraken er zijn. Je krijgt een overzicht met eerste verbeterpunten."
       >
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <PrimaryLink href="/quickscan/scan" onDark>
@@ -95,7 +95,7 @@ export default function QuickscanPage() {
           <H2>Een eerste indruk, geen oordeel.</H2>
           <Lead>
             De intake rekent met wat je zelf invult en is bedoeld als gespreksstof. Het
-            overzicht is geen juridisch advies en geen audit. De uitkomsten bespreekt Karl graag in
+            overzicht is geen juridisch advies en geen audit. De uitkomsten bespreken we graag in
             een beheergesprek.
           </Lead>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">

@@ -4,7 +4,7 @@
  * Verwerkt een nieuw onboarding-verzoek en maakt een tenant-configuratie aan.
  *
  * De tenant wordt opgeslagen in de in-memory runtime store (verdwijnt bij
- * serverherstart). Karl ontvangt per e-mail de configuratie als JSON om
+ * serverherstart). MAISON BLNDR ontvangt per e-mail de configuratie als JSON om
  * handmatig toe te voegen aan lib/aicollega/tenant-store.ts → STATIC_TENANTS.
  *
  * Response: { tenantId, accessToken, dashboardUrl, config }

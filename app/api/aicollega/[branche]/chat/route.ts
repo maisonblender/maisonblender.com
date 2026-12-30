@@ -284,7 +284,7 @@ export async function POST(
               const patch = sanitizeLeadData(tu.input);
               if (patch) {
                 capturedLeads.push(patch);
-                // Log lead voor Karl — in productie: stuur naar CRM/e-mail
+                // Log lead voor MAISON BLNDR — in productie: stuur naar CRM/e-mail
                 console.info(
                   `[aicollega/${branche}/chat] Lead captured for tenant=${tenantId}:`,
                   JSON.stringify(patch)

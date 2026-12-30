@@ -99,7 +99,7 @@ export default function BrandAmbassadorPage() {
             >
               <strong className="font-semibold text-white">Je praat met een AI.</strong> De Ambassador
               is een AI-model, geen mens. Antwoorden kunnen fouten bevatten. Voor afspraken en
-              prijzen praat je met Karl via een{" "}
+              prijzen praat je met MAISON BLNDR via een{" "}
               <a href={BEHEERGESPREK_HREF} className="font-semibold text-[#8ea6e8] underline underline-offset-4">
                 beheergesprek
               </a>
@@ -149,7 +149,7 @@ export default function BrandAmbassadorPage() {
               {wat.map((d) => (
                 <article key={d.nummer} className="flex flex-col gap-3 bg-white p-8">
                   <span className="font-mono text-xs text-[#575760]">{d.nummer}</span>
-                  <h3 className="text-lg font-semibold tracking-tight text-[#1f1f1f]">{d.titel}</h3>
+                  <h3 className="font-serif text-lg font-medium text-[#1f1f1f]">{d.titel}</h3>
                   <p className="text-sm leading-relaxed text-[#575760]">{d.tekst}</p>
                 </article>
               ))}
@@ -159,13 +159,13 @@ export default function BrandAmbassadorPage() {
 
         <section className="bg-[#f2f3f5] px-6 py-20 lg:py-24">
           <div className="mx-auto flex max-w-3xl flex-col items-start gap-5">
-            <Eyebrow>Past dit bij jouw shop?</Eyebrow>
+            <Eyebrow>Past dit bij jouw bedrijf?</Eyebrow>
             <H2>Eerst het beheer, daarna eventueel dit.</H2>
             <Lead>
               Een AI-gesprekspartner op je eigen site is een optie voor later, als je platform en
-              je productdata op orde zijn. Het hoort dan bij het onderdeel AI-workflows, met
+              je data op orde zijn. Het hoort dan bij het onderdeel AI-workflows, met
               dezelfde afspraken over rechten, goedkeuring en transparantie. Wat het kost en of
-              het zinvol is, hangt af van je situatie. Dat bespreek je met Karl.
+              het zinvol is, hangt af van je situatie. Dat bespreek je met MAISON BLNDR.
             </Lead>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <PrimaryLink href={BEHEERGESPREK_HREF}>Plan een beheergesprek</PrimaryLink>

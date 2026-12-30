@@ -245,8 +245,8 @@ export default function EuAiActPage() {
       </Section>
 
       <CtaBand
-        title="Wil je weten wat dit voor jouw shop betekent?"
-        text="In een beheergesprek loopt Karl door welke AI je inzet en welke afspraken ontbreken. Geen juridisch advies, wel een praktische lijst."
+        title="Wil je weten wat dit voor jouw bedrijf betekent?"
+        text="In een beheergesprek lopen we door welke AI je inzet en welke afspraken ontbreken. Geen juridisch advies, wel een praktische lijst."
       />
     </PageShell>
   );

@@ -16,14 +16,14 @@ import {
 import FAQ, { type FaqItem } from "@/components/FAQ";
 
 export const metadata: Metadata = {
-  title: "Governance: praktische AI-spelregels voor shops en MKB | MAISON BLNDR",
+  title: "Governance: praktische AI-spelregels voor bedrijven en webshops | MAISON BLNDR",
   description:
     "Welke agent mag wat, waar keurt een mens goed, wat wordt gelogd, waar gaat data heen en wat zegt EU AI Act art. 50. Praktisch, zonder compliance-theater en niet als juridisch advies.",
   alternates: { canonical: "https://maisonblender.com/governance" },
   openGraph: {
     title: "Governance | MAISON BLNDR",
     description:
-      "Praktische guardrails voor AI in webshops en MKB: rechten, goedkeuring, logging, dataroutes en transparantie.",
+      "Praktische guardrails voor AI in bedrijfsapplicaties, workflows en webshops: rechten, goedkeuring, logging, dataroutes en transparantie.",
     url: "https://maisonblender.com/governance",
   },
 };
@@ -73,6 +73,11 @@ const voorbeeld = [
     mens: "Nee, het is alleen een melding",
   },
   {
+    workflow: "Aanvragen sorteren (planning)",
+    mag: "Labelen en een planningsvoorstel doen",
+    mens: "Ja, bevestigen aan de klant doet een mens",
+  },
+  {
     workflow: "Prijzen wijzigen",
     mag: "Niets, alleen advies in een rapport",
     mens: "Altijd een mens",
@@ -103,7 +108,7 @@ export default function GovernancePage() {
       <PageHero
         eyebrow="Pijler 04 · Governance & Security"
         title="Wat mag een agent doen, en wie keurt het goed?"
-        lead="Zodra AI namens je shop werkt, zijn een paar afspraken nodig. Geen beleidsdocument van veertig pagina's, maar vijf vragen die je kunt beantwoorden en laten controleren."
+        lead="Zodra AI namens je bedrijf of shop werkt, zijn een paar afspraken nodig. Geen beleidsdocument van veertig pagina's, maar vijf vragen die je kunt beantwoorden en laten controleren."
       >
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <PrimaryLink href={BEHEERGESPREK_HREF} onDark>
@@ -128,7 +133,7 @@ export default function GovernancePage() {
           {afspraken.map((a, i) => (
             <article key={a.titel} className="flex flex-col gap-3 bg-white p-8">
               <span className="font-mono text-xs text-[#575760]">0{i + 1}</span>
-              <h3 className="text-lg font-semibold tracking-tight text-[#1f1f1f]">{a.titel}</h3>
+              <h3 className="font-serif text-lg font-medium text-[#1f1f1f]">{a.titel}</h3>
               <p className="text-sm leading-relaxed text-[#575760]">{a.tekst}</p>
             </article>
           ))}
@@ -211,7 +216,7 @@ export default function GovernancePage() {
           </div>
           <CheckList
             items={[
-              "Wie en welke koppeling heeft nog toegang tot je shop, en is dat nog nodig",
+              "Wie en welke koppeling heeft nog toegang tot je systemen, en is dat nog nodig",
               "API-sleutels en tokens: wie gebruikt ze, wanneer zijn ze vernieuwd",
               "Rechten van agents en workflows vergeleken met wat is afgesproken",
               "Logging bekijken op afwijkend gedrag, zoals ongebruikelijke aantallen of tijdstippen",

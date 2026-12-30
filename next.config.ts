@@ -87,7 +87,8 @@ const nextConfig: NextConfig = {
       // studio/sessies-pagina's zijn opgegaan in /beheer en /team.
       { source: "/diensten/:path*", destination: "/beheer", permanent: true },
       { source: "/sessies", destination: "/beheer", permanent: true },
-      { source: "/studio", destination: "/team", permanent: true },
+      { source: "/studio", destination: "/over", permanent: true },
+      { source: "/team", destination: "/over", permanent: true },
       { source: "/labs/webinar", destination: "/labs", permanent: true },
       {
         source: "/labs/kennisbank/sittardse-accountant-8-uur-besparen-ai",

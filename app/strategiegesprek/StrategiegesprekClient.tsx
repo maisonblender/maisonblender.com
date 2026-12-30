@@ -27,10 +27,10 @@ export default function StrategiegesprekClient() {
           <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div className="flex flex-col items-start gap-6">
               <Eyebrow>Beheergesprek · 30 minuten · Geen verplichtingen</Eyebrow>
-              <H1>Bespreek hoe je shop nu beheerd wordt.</H1>
+              <H1>Bespreek hoe je systemen nu beheerd worden.</H1>
               <Lead>
-                Een intake voor maandelijks beheer. Je praat direct met Karl. Hij bouwt en beheert
-                ook. Je vertelt wat je draait en wat je mist, en hij zegt eerlijk of beheer past.
+                Een intake voor maandelijks beheer. Je praat direct met degene die bouwt en beheert.
+                Je vertelt wat je draait en wat je mist, en wij zeggen eerlijk of beheer past.
               </Lead>
               <button
                 type="button"
@@ -55,7 +55,7 @@ export default function StrategiegesprekClient() {
               <CheckList
                 items={[
                   "Een eerlijk antwoord op de vraag of beheer bij jouw shop past",
-                  "Een eerste beeld van platform, catalogus en wat er ontbreekt",
+                  "Een eerste beeld van je systemen, koppelingen en wat er ontbreekt",
                   "Duidelijkheid over welk pakket past: Basis, Beheer of Beheer & Governance",
                   "Een voorstel met scope en een vast maandbedrag, op basis van omvang",
                 ]}

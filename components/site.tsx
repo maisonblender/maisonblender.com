@@ -69,7 +69,7 @@ export function H1({
 }) {
   return (
     <h1
-      className={`text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[46px] lg:text-[56px] ${
+      className={`text-balance text-[36px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[58px] ${
         dark ? "text-white" : "text-[#1f1f1f]"
       } ${className}`}
     >
@@ -89,7 +89,7 @@ export function H2({
 }) {
   return (
     <h2
-      className={`text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] sm:text-[34px] ${
+      className={`text-balance text-[28px] font-medium leading-[1.15] tracking-[-0.015em] sm:text-[36px] ${
         dark ? "text-white" : "text-[#1f1f1f]"
       } ${className}`}
     >
@@ -204,8 +204,8 @@ export function PageHero({
 }
 
 export function CtaBand({
-  title = "Eerst praten over hoe je shop nu beheerd wordt.",
-  text = "Een beheergesprek duurt 30 minuten, je praat direct met Karl en je zit nergens aan vast. Past beheer niet bij jouw situatie, dan hoor je dat ook.",
+  title = "Eerst praten over hoe je systemen nu beheerd worden.",
+  text = "Een beheergesprek duurt 30 minuten, je praat direct met degene die bouwt en beheert en je zit nergens aan vast. Past beheer niet bij jouw situatie, dan hoor je dat ook.",
   cta = "Plan een beheergesprek",
 }: {
   title?: string;

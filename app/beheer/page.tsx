@@ -12,17 +12,17 @@ import {
   SecondaryLink,
   BEHEERGESPREK_HREF,
 } from "@/components/site";
-import { pillars, tiers, PRIJS_TEKST_STANDAARD } from "@/lib/beheer";
+import { pillars, tiers, systemCategories, PRIJS_TEKST_STANDAARD } from "@/lib/beheer";
 
 export const metadata: Metadata = {
   title: "Beheer: wat er elke maand gebeurt | MAISON BLNDR",
   description:
-    "Vier pijlers, drie pakketten, vast maandbedrag. Platform, agentic readiness, AI-workflows en governance & security: wat MAISON BLNDR elke maand voor je webshop of platform doet en wat niet.",
+    "Vier pijlers, drie pakketten, vast maandbedrag. Platform & applicaties, agentic readiness, AI-workflows en governance & security: wat MAISON BLNDR elke maand beheert aan je webshop, dashboard, portaal of bedrijfsapplicatie, en wat niet.",
   alternates: { canonical: "https://maisonblender.com/beheer" },
   openGraph: {
     title: "Beheer | MAISON BLNDR",
     description:
-      "Wat er elke maand gebeurt aan je webshop of platform, en wat er expliciet niet bij zit. Drie pakketten met een vast maandbedrag.",
+      "Wat er elke maand gebeurt aan je webshop, dashboard, portaal of bedrijfsapplicatie, en wat er expliciet niet bij zit. Drie pakketten met een vast maandbedrag.",
     url: "https://maisonblender.com/beheer",
   },
 };
@@ -33,7 +33,7 @@ export default function BeheerPage() {
       <PageHero
         eyebrow="AI & Commerce Beheer"
         title="Wat er elke maand gebeurt, en wat niet."
-        lead="Beheer is een vaste routine rond vier pijlers. Je ziet precies wat er in een pakket zit en wat er bewust niet in zit. Zo weet je vooraf waar je aan toe bent."
+        lead="Voor webshops, dashboards, portalen en AI-bedrijfsapplicaties volgt beheer dezelfde vaste routine rond vier pijlers. Je ziet precies wat er in een pakket zit en wat er bewust niet in zit."
       >
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <PrimaryLink href={BEHEERGESPREK_HREF} onDark>
@@ -45,12 +45,32 @@ export default function BeheerPage() {
         </div>
       </PageHero>
 
+      <Section id="systemen" tone="light">
+        <div className="mb-12 flex flex-col gap-4">
+          <Eyebrow>Wat wij beheren</Eyebrow>
+          <H2 className="max-w-3xl">Drie soorten systemen, één routine.</H2>
+          <Lead>
+            Beheer geldt voor systemen die MAISON BLNDR bouwt, en voor bestaande systemen die we
+            na een grondige doorlichting overnemen.
+          </Lead>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {systemCategories.map((c) => (
+            <article key={c.slug} className="flex flex-col gap-3 border border-black/[0.08] bg-white p-8">
+              <span className="font-mono text-xs text-[#575760]">{c.nummer}</span>
+              <h3 className="font-serif text-xl font-medium leading-snug text-[#1f1f1f]">{c.titel}</h3>
+              <p className="text-sm leading-relaxed text-[#575760]">{c.korte}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
       <Section id="pijlers" tone="white">
         <div className="mb-12 flex flex-col gap-4">
           <Eyebrow>Vier pijlers</Eyebrow>
-          <H2 className="max-w-3xl">Wat Karl elke maand doet.</H2>
+          <H2 className="max-w-3xl">Wat MAISON BLNDR elke maand doet.</H2>
           <Lead>
-            Alles is bedoeld om je shop stabiel, vindbaar voor AI-agents en onder controle te
+            Alles is bedoeld om je systemen stabiel, bruikbaar voor AI en onder controle te
             houden. Aan het eind van de maand krijg je een kort overzicht van wat is gecontroleerd,
             gerepareerd en voorgesteld. Welke pijlers in welk pakket zitten, staat verderop.
           </Lead>
@@ -61,7 +81,7 @@ export default function BeheerPage() {
             <article key={p.slug} id={p.slug} className="grid gap-6 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
               <div className="flex flex-col gap-3">
                 <span className="font-mono text-xs text-[#575760]">{p.nummer}</span>
-                <h3 className="text-2xl font-semibold tracking-tight text-[#1f1f1f]">{p.titel}</h3>
+                <h3 className="font-serif text-2xl font-medium text-[#1f1f1f]">{p.titel}</h3>
                 <p className="leading-relaxed text-[#575760]">{p.korte}</p>
                 {p.href && (
                   <a
@@ -88,7 +108,7 @@ export default function BeheerPage() {
           <Eyebrow>Drie pakketten</Eyebrow>
           <H2 className="max-w-3xl">Vast maandbedrag, duidelijke grenzen.</H2>
           <Lead>
-            Het bedrag hangt af van omvang: het aantal shops, producten, koppelingen en workflows.
+            Het bedrag hangt af van omvang: het aantal systemen of shops, schermen of producten, koppelingen en workflows.
             Daarom staan hier geen standaardprijzen. Na het beheergesprek krijg je een voorstel
             met een vast bedrag per maand.
           </Lead>
@@ -104,7 +124,7 @@ export default function BeheerPage() {
               }`}
             >
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-semibold tracking-tight text-[#1f1f1f]">{t.naam}</h3>
+                <h3 className="font-serif text-2xl font-medium text-[#1f1f1f]">{t.naam}</h3>
                 <p className="text-sm leading-relaxed text-[#575760]">{t.samenvatting}</p>
               </div>
 
@@ -157,11 +177,11 @@ export default function BeheerPage() {
               ],
               [
                 "Eén aanspreekpunt",
-                "Je praat met Karl. Hij voert het werk zelf uit. Afspraken over bereikbaarheid en afwezigheid worden voor de start vastgelegd.",
+                "Je hebt één vast aanspreekpunt bij MAISON BLNDR. Wij voeren het werk zelf uit. Afspraken over bereikbaarheid en afwezigheid worden voor de start vastgelegd.",
               ],
               [
                 "Maandelijks overzicht",
-                "Een kort verslag met wat is gecontroleerd, wat is gerepareerd, wat openstaat en wat Karl voorstelt. Geen dashboard met cijfers om de cijfers.",
+                "Een kort verslag met wat is gecontroleerd, wat is gerepareerd, wat openstaat en wat wij voorstellen. Geen dashboard met cijfers om de cijfers.",
               ],
               [
                 "Opzeggen",

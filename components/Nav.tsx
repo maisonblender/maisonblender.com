@@ -4,10 +4,11 @@ import { useState, useEffect, useRef, useId } from "react";
 import Link from "next/link";
 
 const topLinks = [
+  { href: "/systemen", label: "Systemen" },
   { href: "/beheer", label: "Beheer" },
   { href: "/agentic-readiness", label: "Agentic Readiness" },
   { href: "/governance", label: "Governance" },
-  { href: "/team", label: "Over Karl" },
+  { href: "/over", label: "Over ons" },
 ];
 
 const toolLinks = [
@@ -90,9 +91,9 @@ export default function Nav() {
 
           <nav
             aria-label="Hoofdmenu"
-            className="hidden items-center gap-6 text-sm font-medium text-[#575760] lg:flex"
+            className="hidden items-center gap-6 text-sm font-medium text-[#575760] xl:flex"
           >
-            {topLinks.slice(0, 3).map((l) => (
+            {topLinks.slice(0, 4).map((l) => (
               <Link key={l.href} href={l.href} className={linkFocus}>
                 {l.label}
               </Link>
@@ -142,7 +143,7 @@ export default function Nav() {
               )}
             </div>
 
-            {topLinks.slice(3).map((l) => (
+            {topLinks.slice(4).map((l) => (
               <Link key={l.href} href={l.href} className={linkFocus}>
                 {l.label}
               </Link>
@@ -152,14 +153,14 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <Link
               href="/strategiegesprek"
-              className={`hidden rounded-full bg-[#1f1f1f] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-[#3a3a42] lg:inline-block ${linkFocus}`}
+              className={`hidden rounded-full bg-[#1f1f1f] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-[#3a3a42] xl:inline-block ${linkFocus}`}
             >
               {CTA_LABEL}
             </Link>
 
             <button
               type="button"
-              className="flex min-h-10 min-w-10 flex-col items-center justify-center gap-1.5 rounded-full p-2 lg:hidden"
+              className="flex min-h-10 min-w-10 flex-col items-center justify-center gap-1.5 rounded-full p-2 xl:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
@@ -176,7 +177,7 @@ export default function Nav() {
           <div
             id={mobileMenuId}
             ref={mobileMenuRef}
-            className="relative z-[60] mt-3 rounded-3xl border border-black/[0.08] bg-white p-3 shadow-[0_12px_36px_-8px_rgba(31,31,31,0.18),0_1px_2px_rgba(31,31,31,0.05)] lg:hidden"
+            className="relative z-[60] mt-3 rounded-3xl border border-black/[0.08] bg-white p-3 shadow-[0_12px_36px_-8px_rgba(31,31,31,0.18),0_1px_2px_rgba(31,31,31,0.05)] xl:hidden"
           >
             <nav aria-label="Mobiel menu" className="flex flex-col gap-1">
               {topLinks.map((l) => (

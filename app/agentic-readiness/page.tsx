@@ -81,7 +81,7 @@ const faqs: FaqItem[] = [
   {
     question: "Moet ik zelf iets installeren voor UCP?",
     answer:
-      "Bij Shopify levert het platform voor veel merchants zelf de ondersteuning. Wat voor jouw shop geldt, hangt af van plan, regio en instellingen en verandert snel. Karl controleert dat in je admin en meldt wat jij nog moet aanpassen. Draait je shop op iets anders, dan kijken we wat er via feeds en structured data mogelijk is.",
+      "Bij Shopify levert het platform voor veel merchants zelf de ondersteuning. Wat voor jouw shop geldt, hangt af van plan, regio en instellingen en verandert snel. MAISON BLNDR controleert dat in je admin en meldt wat jij nog moet aanpassen. Draait je shop op iets anders, dan kijken we wat er via feeds en structured data mogelijk is.",
   },
   {
     question: "Is dit hetzelfde als SEO?",
@@ -94,7 +94,7 @@ export default function AgenticReadinessPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Pijler 02 · Agentic Readiness"
+        eyebrow="Pijler 02 · Agentic Readiness voor webshops"
         title="Kan een AI-agent je webshop lezen en iets kopen?"
         lead="Steeds vaker begint een aankoop bij een agent die namens een klant zoekt, vergelijkt en bestelt. Of jouw shop daar bruikbaar voor is, hangt minder af van een knop in Shopify dan van de kwaliteit van je catalogus en je checkout."
       >
@@ -127,7 +127,7 @@ export default function AgenticReadinessPage() {
             </p>
             <p className="text-sm">
               Beschikbaarheid van functies verschilt per plan en regio en verandert snel. Controleer
-              altijd wat voor jouw shop actief is. Dat doet Karl in het beheer voor je.
+              altijd wat voor jouw shop actief is. Dat doet MAISON BLNDR in het beheer voor je.
             </p>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function AgenticReadinessPage() {
           {stappen.map((s, i) => (
             <article key={s.titel} className="flex flex-col gap-4 border border-black/[0.06] bg-white p-8">
               <span className="font-mono text-xs text-[#575760]">0{i + 1}</span>
-              <h3 className="text-xl font-semibold tracking-tight text-[#1f1f1f]">{s.titel}</h3>
+              <h3 className="font-serif text-xl font-medium text-[#1f1f1f]">{s.titel}</h3>
               <p className="text-sm leading-relaxed text-[#575760]">{s.tekst}</p>
               <p className="mt-auto border-t border-black/[0.08] pt-4 text-sm leading-relaxed text-[#575760]">
                 <span className="font-semibold text-[#1f1f1f]">Wat vaak stukgaat: </span>
@@ -171,7 +171,7 @@ export default function AgenticReadinessPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div className="flex flex-col gap-4">
             <Eyebrow dark>Maandelijkse monitoring</Eyebrow>
-            <H2 dark>Wat Karl elke maand controleert.</H2>
+            <H2 dark>Wat MAISON BLNDR elke maand controleert.</H2>
             <Lead dark>
               Productdata en checkout veranderen door prijsacties, nieuwe apps en thema-updates.
               Een eenmalige check is binnen een paar maanden verouderd. Daarom is dit een
@@ -213,7 +213,7 @@ export default function AgenticReadinessPage() {
 
       <CtaBand
         title="Weten of een agent jouw shop kan lezen?"
-        text="In een beheergesprek loopt Karl samen met je door catalogus en checkout. Past dit niet bij jouw shop, dan hoor je dat ook."
+        text="In een beheergesprek lopen we samen met je door catalogus en checkout. Past dit niet bij jouw shop, dan hoor je dat ook."
       />
     </PageShell>
   );

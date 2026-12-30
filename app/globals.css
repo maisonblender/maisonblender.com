@@ -20,7 +20,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -95,8 +96,21 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-feature-settings: "liga" 0;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial serif voor koppen. Bewust niet in een @layer, zodat dit wint van
+   Tailwind-utilities zoals font-semibold: koppen blijven in gewicht 400-500. */
+h1,
+h2 {
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-feature-settings: "liga" 1;
 }
 
 ::selection {

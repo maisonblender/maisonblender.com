@@ -3,7 +3,7 @@
  *
  * Tenant-aware variant van /api/brand-ambassador/voice-session.
  *
- * Architectuur (Optie B uit Karl's Voice-strategie):
+ * Architectuur (Optie B uit de Voice-strategie):
  *   - Eén gedeelde ElevenLabs ConvAI-agent (zelfde ELEVENLABS_AGENT_ID env-var)
  *     bedient ALLE AI Collega-tenants.
  *   - Per sessie injecteren we tenant-specifieke instructies via session

@@ -171,7 +171,7 @@ async function sendNotifyEmail(
 
 /**
  * Centrale lead-notificatie. Doet zowel CRM push (Twenty) als email naar
- * Karl. Bij falen van een van beide blijft de andere doorgaan (silent-fail
+ * MAISON BLNDR. Bij falen van een van beide blijft de andere doorgaan (silent-fail
  * pattern). Beiden zijn "nice to have" tov de user-facing chat response.
  */
 export async function notifyLead(

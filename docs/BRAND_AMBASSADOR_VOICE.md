@@ -39,7 +39,7 @@ prima. Wil je een andere voice?
    ELEVENLABS_VOICE_ID=<jouw_voice_id>
    ```
 
-Tip: voor een signature MAISON BLNDR-stem kun je Karl's stem cloneren via
+Tip: voor een signature MAISON BLNDR-stem kun een eigen stem cloneren via
 Voice Lab (minimaal 1 minuut schone audio, max 3 voor beste kwaliteit).
 
 ## 3. Live gesprek activeren (ConvAI)

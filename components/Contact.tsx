@@ -8,7 +8,7 @@ export default function Contact() {
         <div className="mb-12 flex flex-col gap-4">
           <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#b3c3f1]">Contact</span>
           <h2 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-white sm:text-[34px]">
-            Een vraag? Stuur Karl een bericht.
+            Een vraag? Stuur MAISON BLNDR een bericht.
           </h2>
           <p className="max-w-lg text-lg leading-relaxed text-white/75">
             Liever direct een afspraak voor een beheergesprek?{" "}
@@ -18,7 +18,7 @@ export default function Contact() {
             >
               Plan het hier
             </Link>
-            . Een bericht beantwoordt Karl zelf, meestal binnen één werkdag.
+            . We beantwoorden een bericht meestal binnen één werkdag.
           </p>
         </div>
 

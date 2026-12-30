@@ -1356,7 +1356,7 @@ function ContactCta() {
           ook handmatige toetsing nodig.
         </p>
         <p className="mt-2 leading-relaxed text-white/60">
-          Voor je webshop kan Karl de bevindingen oppakken in het maandelijkse beheer.
+          MAISON BLNDR kan de bevindingen oppakken in het maandelijkse beheer.
         </p>
       </div>
       <Link

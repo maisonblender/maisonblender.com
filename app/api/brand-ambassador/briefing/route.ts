@@ -7,7 +7,7 @@
  *
  * Verschilt van /lead omdat briefing een AI-generatie stap bevat én de mail
  * naar de LEAD gaat i.p.v. naar karl@ alleen. Vaak wordt /lead eerst
- * aangeroepen (ontvangt Karl notificatie) en daarna /briefing als de
+ * aangeroepen (ontvangt MAISON BLNDR notificatie) en daarna /briefing als de
  * bezoeker expliciet zegt "stuur me een samenvatting".
  */
 

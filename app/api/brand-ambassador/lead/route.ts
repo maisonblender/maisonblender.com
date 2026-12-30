@@ -6,7 +6,7 @@
  *
  * Dit endpoint:
  *  1. Valideert input (email verplicht, toestemming verplicht)
- *  2. Delegeert aan `notifyLead` — die doet CRM push + email naar Karl
+ *  2. Delegeert aan `notifyLead` — die doet CRM push + email naar MAISON BLNDR
  *
  * Conversationele capture zit in de chat-route zelf (tool-use met de
  * `capture_lead` tool). Zie `app/api/brand-ambassador/chat/route.ts`.

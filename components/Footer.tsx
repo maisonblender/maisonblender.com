@@ -12,8 +12,8 @@ export default function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element -- statisch SVG-logo, geen Image-optimalisatie nodig */}
           <img src="/maison-blender-logo-black.svg" alt="MAISON BLNDR" className="h-5 w-auto" />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-[#575760]">
-            AI &amp; Commerce Beheer voor webshops en MKB-platforms, voor een vast bedrag per maand.
-            Je praat met Karl. Hij bouwt en beheert ook.
+            Maatwerksystemen, AI-workflows en e-commerce, gebouwd en beheerd voor een vast bedrag
+            per maand. Wie bouwt, beheert ook.
           </p>
           <div className="mt-5 space-y-1 text-sm leading-relaxed text-[#1f1f1f]">
             <p>Burgemeester Coonenplein 37</p>
@@ -35,12 +35,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-[#1f1f1f]">Beheer</h3>
+          <h3 className="text-sm font-semibold text-[#1f1f1f]">Systemen &amp; beheer</h3>
           <nav aria-label="Beheer" className="mt-4 flex flex-col gap-3 text-sm text-[#1f1f1f]">
+            <Link href="/systemen" className={linkClass}>Systemen</Link>
             <Link href="/beheer" className={linkClass}>Wat er maandelijks gebeurt</Link>
             <Link href="/agentic-readiness" className={linkClass}>Agentic Readiness</Link>
             <Link href="/governance" className={linkClass}>Governance</Link>
-            <Link href="/team" className={linkClass}>Over Karl</Link>
+            <Link href="/over" className={linkClass}>Over MAISON BLNDR</Link>
             <Link href="/strategiegesprek" className={`${linkClass} font-medium`}>Beheergesprek plannen →</Link>
           </nav>
         </div>

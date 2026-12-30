@@ -2,7 +2,7 @@
 // Purpose: Dynamische sitemap voor maisonblender.com, geserveerd op /sitemap.xml.
 //
 // Bronnen:
-//   - staticPages hieronder (alle live routes; /diensten/*, /studio en /sessies redirecten en horen hier niet in)
+//   - staticPages hieronder (alle live routes; /diensten/*, /studio, /team en /sessies redirecten en horen hier niet in)
 //   - lib/kennisbank.ts → /labs/kennisbank/[slug]
 //
 // `BUILD_TIME` geeft `lastModified` één waarde per build, zodat caching en SEO-signalen consistent blijven.
@@ -23,11 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/systemen`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/beheer`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/agentic-readiness`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/governance`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/strategiegesprek`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${SITE_URL}/team`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/over`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/quickscan`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/toegankelijkheidsaudit`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/brand-ambassador`, lastModified: BUILD_TIME, changeFrequency: "monthly", priority: 0.6 },

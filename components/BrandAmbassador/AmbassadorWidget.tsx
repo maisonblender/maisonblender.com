@@ -19,7 +19,7 @@
  * Lead-capture: twee knoppen aan het eind van de conversatie:
  *   - "Stuur mij een samenvatting"  → vraagt e-mail + roept /briefing aan
  *   - Impliciet: bij interesse-signalen vult de AI zelf het leadprofiel via
- *     het gesprek. Karl krijgt altijd notificatie-email bij briefing-submit.
+ *     het gesprek. MAISON BLNDR krijgt altijd notificatie-email bij briefing-submit.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -147,7 +147,7 @@ function openingMessage(brand: BrandContext | null): AssistantBubble {
     suggestions: [
       "Wat doet MAISON BLNDR precies?",
       "Wat is agentic readiness?",
-      "Hoe werk ik samen met Karl?",
+      "Hoe werkt het beheer voor een vast bedrag?",
     ],
     streaming: false,
   };
