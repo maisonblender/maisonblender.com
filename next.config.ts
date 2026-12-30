@@ -76,12 +76,29 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Legacy URL's die nog in Google staan (oude Applemooz-site).
+  // Legacy URL's die nog in Google staan (oude Applemooz-site en vervallen pagina's).
   async redirects() {
     return [
       { source: "/applemooz/:path*", destination: "/", permanent: true },
       { source: "/bedankt", destination: "/", permanent: true },
       { source: "/algemene-voorwaarden", destination: "/privacybeleid", permanent: true },
+
+      // AI & Commerce Beheer: de ~30 dunne dienstenpagina's en de oude
+      // studio/sessies-pagina's zijn opgegaan in /beheer en /team.
+      { source: "/diensten/:path*", destination: "/beheer", permanent: true },
+      { source: "/sessies", destination: "/beheer", permanent: true },
+      { source: "/studio", destination: "/team", permanent: true },
+      { source: "/labs/webinar", destination: "/labs", permanent: true },
+      {
+        source: "/labs/kennisbank/sittardse-accountant-8-uur-besparen-ai",
+        destination: "/labs/kennisbank",
+        permanent: true,
+      },
+      {
+        source: "/labs/kennisbank/ai-maastrichtse-zorginstelling",
+        destination: "/labs/kennisbank",
+        permanent: true,
+      },
     ];
   },
 
