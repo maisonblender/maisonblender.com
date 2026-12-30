@@ -26,7 +26,7 @@ export default function NieuwsbriefPage() {
           >
             Eén concrete AI-update per maand.
             <br />
-            <span className="font-exposure">Niet meer.</span>
+            <span className="font-semibold">Niet meer.</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 mb-10 max-w-lg mx-auto">
             Eén mail per maand. Eén inzicht, één tool die je direct kunt proberen, één voorbeeld uit Limburg.
@@ -53,7 +53,7 @@ export default function NieuwsbriefPage() {
               { label: "Gratis tool", description: "Een template, prompt of tool voor de volgende werkdag." },
             ].map((item) => (
               <div key={item.label} className="border border-black/[0.06] bg-[#f2f3f5] p-6 text-center">
-                <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e] block mb-3">{item.label}</span>
+                <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c] block mb-3">{item.label}</span>
                 <p className="text-sm leading-relaxed text-[#575760]">{item.description}</p>
               </div>
             ))}

@@ -51,7 +51,7 @@ export interface AmbassadorLead {
   interesse?: string;
   /**
    * Heeft de bezoeker expliciet ingestemd met contactopname? Alleen `true`
-   * wanneer de AI dit in het gesprek verifieerd heeft (bv. "Mag Karl je
+   * wanneer de AI dit in het gesprek verifieerd heeft (bv. "Mag MAISON BLNDR je
    * terugbellen?" → "Ja").
    */
   toestemming_contact?: boolean;

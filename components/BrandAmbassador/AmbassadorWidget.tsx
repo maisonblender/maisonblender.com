@@ -19,7 +19,7 @@
  * Lead-capture: twee knoppen aan het eind van de conversatie:
  *   - "Stuur mij een samenvatting"  → vraagt e-mail + roept /briefing aan
  *   - Impliciet: bij interesse-signalen vult de AI zelf het leadprofiel via
- *     het gesprek. Karl krijgt altijd notificatie-email bij briefing-submit.
+ *     het gesprek. MAISON BLNDR krijgt altijd notificatie-email bij briefing-submit.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -57,7 +57,7 @@ const MAISON_HUE = MAISON_PRESENCE_HUE; // MAISON BLNDR violet accent (Aurora No
  * Kleuren zijn bewust niet-merkgekoppeld: ze moeten werken onder elke hue
  * die de Imagine-This-Is-Yours-modus aanzet. Daarom gebruiken we warme/koele
  * accenten die semantisch aansluiten bij de activiteit (amber = input,
- * sky = processing, mint = output).
+ * sky = processing, blauw = output).
  */
 const STATE_META: Record<PresenceState, {
   label: string;
@@ -131,11 +131,11 @@ function openingMessage(brand: BrandContext | null): AssistantBubble {
   if (brand) {
     return {
       role: "assistant",
-      content: `${greet} — dit is een demo van hoe een Brand Presence voor "${brand.name}" zou kunnen klinken. Voor een echte implementatie zou ik getraind zijn op jullie producten en tone-of-voice. Waar wil je als eerste over praten: aanpak, tijdlijn, of wat het concreet kost?`,
+      content: `${greet} — ik ben een AI en dit is een demo van hoe een Brand Presence voor "${brand.name}" zou kunnen klinken. Voor een echte implementatie zou ik getraind zijn op jullie producten en tone-of-voice. Waar wil je als eerste over praten: de aanpak, de afspraken eromheen, of hoe dit in jouw shop past?`,
       suggestions: [
-        "Wat kost dit voor ons?",
-        "Hoe snel kan dit live?",
-        "Waar trainen jullie de Ambassador op?",
+        "Hoe past dit in onze shop?",
+        "Welke afspraken zijn nodig?",
+        "Waar train je de Ambassador op?",
       ],
       streaming: false,
     };
@@ -143,11 +143,11 @@ function openingMessage(brand: BrandContext | null): AssistantBubble {
 
   return {
     role: "assistant",
-    content: `${greet}. Ik ben de Ambassador — de Brand Presence van MAISON BLNDR. Geen chatbot, geen FAQ-zoekmachine. Waar wil je het over hebben: onze aanpak, een specifiek proces in jouw bedrijf, of wat een Brand Presence concreet kost?`,
+    content: `${greet}. Ik ben een AI: de Ambassador, de demo-Brand Presence van MAISON BLNDR. Ik ben geen mens en ik kan fouten maken. Waar wil je het over hebben: het beheer van webshops, AI-afspraken zoals governance, of hoe zo'n AI-gesprekspartner werkt?`,
     suggestions: [
-      "Wat maakt jullie anders dan andere AI-bureaus?",
-      "Wat kost een Brand Presence?",
-      "Hoe snel staat iets live?",
+      "Wat doet MAISON BLNDR precies?",
+      "Wat is agentic readiness?",
+      "Hoe werkt het beheer voor een vast bedrag?",
     ],
     streaming: false,
   };
@@ -218,7 +218,7 @@ interface Props {
   /**
    * HSL hue (0-360) voor het accentkleur van de Liquid Presence en alle
    * gerelateerde UI-elementen (chips, status-pulse, focus-ringen).
-   * Default: 160 = MAISON BLNDR mint — dat is gekoppeld aan de eigen
+   * Default: MAISON_PRESENCE_HUE — dat is gekoppeld aan de eigen
    * Brand Presence en mag NIET door tenants gebruikt worden.
    *
    * Aanbevolen tenant-hues:
@@ -839,7 +839,7 @@ export default function AmbassadorWidget({
               role: "assistant",
               content:
                 last.content ||
-                `Sorry — ${msg}. Probeer het nog eens of plan een strategiegesprek.`,
+                `Sorry — ${msg}. Probeer het nog eens of plan een beheergesprek.`,
               suggestions: [],
               streaming: false,
             };
@@ -1039,7 +1039,7 @@ export default function AmbassadorWidget({
           <div className="flex flex-col">
             <p className={`text-sm font-semibold ${t.text}`}>{brandName} · {personaLabel}</p>
             <p className={`text-[11px] uppercase tracking-widest ${t.textMuted}`}>
-              {sending ? "antwoordt…" : voiceEnabled ? "voice · live" : "live · 24/7"}
+              {sending ? "AI · antwoordt…" : voiceEnabled ? "AI · voice live" : "AI-assistent · live"}
             </p>
           </div>
         </div>
@@ -1610,10 +1610,10 @@ export default function AmbassadorWidget({
                 style={{
                   borderColor: isLight
                     ? `hsl(${hue}, 60%, 70%)`
-                    : "rgba(74,240,196,0.3)",
+                    : "rgba(142,166,232,0.3)",
                   background: isLight
                     ? `hsla(${hue}, 70%, 90%, 0.6)`
-                    : "rgba(74,240,196,0.1)",
+                    : "rgba(142,166,232,0.1)",
                 }}
               >
                 ✓ E-mail is verzonden. Geen e-mail? Check je spambox.

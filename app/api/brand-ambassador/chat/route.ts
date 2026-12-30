@@ -5,7 +5,7 @@
  * Gebruikt Anthropic Messages API met tool-use: Claude heeft een
  * `capture_lead` tool die server-side state bijwerkt tijdens het gesprek.
  * Zodra het leadprofiel volledig genoeg is (contact-kanaal + toestemming),
- * wordt automatisch een notificatie naar Karl gestuurd + Twenty CRM gepusht.
+ * wordt automatisch een notificatie naar MAISON BLNDR gestuurd + Twenty CRM gepusht.
  *
  * Streaming-architectuur:
  *  - Client doet één fetch met SSE response
@@ -209,7 +209,7 @@ function executeCaptureLead(
   if (needNotify) {
     // Zet alvast op notified zodat een tweede tool-call in dezelfde turn
     // niet nog een mail triggert. Bij falen van de daadwerkelijke send
-    // zien we dat in de logs, maar we spamemen Karl liever niet dubbel.
+    // zien we dat in de logs, maar we spammen MAISON BLNDR liever niet dubbel.
     markNotified(conversationId);
     after(async () => {
       try {

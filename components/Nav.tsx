@@ -2,20 +2,27 @@
 
 import { useState, useEffect, useRef, useId } from "react";
 import Link from "next/link";
-import { services } from "@/lib/services";
 
 const topLinks = [
-  { href: "/#sectoren", label: "Sectoren" },
-  { href: "/#aanpak", label: "Aanpak" },
-  { href: "/#over-ons", label: "Over ons" },
-  { href: "/#contact", label: "Contact" },
-  { href: "/labs", label: "Labs →" },
+  { href: "/systemen", label: "Systemen" },
+  { href: "/beheer", label: "Beheer" },
+  { href: "/agentic-readiness", label: "Agentic Readiness" },
+  { href: "/governance", label: "Governance" },
+  { href: "/over", label: "Over ons" },
 ];
+
+const toolLinks = [
+  { href: "/toegankelijkheidsaudit", label: "Toegankelijkheidsaudit", sub: "WCAG 2.1 AA-scanner" },
+  { href: "/quickscan", label: "Beheer & Governance Intake", sub: "Tien minuten, gratis" },
+  { href: "/brand-ambassador", label: "Brand Presence (demo)", sub: "AI die zich als AI voorstelt" },
+  { href: "/eu-ai-act", label: "EU AI Act", sub: "Kennispagina, bijgewerkt 2026" },
+];
+
+const CTA_LABEL = "Beheergesprek";
 
 export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileDienstenOpen, setMobileDienstenOpen] = useState(false);
-  const [desktopDienstenOpen, setDesktopDienstenOpen] = useState(false);
+  const [desktopToolsOpen, setDesktopToolsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const desktopWrapRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -30,27 +37,27 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    if (!desktopDienstenOpen) return;
+    if (!desktopToolsOpen) return;
     function onPointerDown(e: MouseEvent) {
       if (desktopWrapRef.current && !desktopWrapRef.current.contains(e.target as Node)) {
-        setDesktopDienstenOpen(false);
+        setDesktopToolsOpen(false);
       }
     }
     document.addEventListener("mousedown", onPointerDown);
     return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [desktopDienstenOpen]);
+  }, [desktopToolsOpen]);
 
   useEffect(() => {
-    if (!mobileOpen && !desktopDienstenOpen) return;
+    if (!mobileOpen && !desktopToolsOpen) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setDesktopDienstenOpen(false);
+        setDesktopToolsOpen(false);
         setMobileOpen(false);
       }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen, desktopDienstenOpen]);
+  }, [mobileOpen, desktopToolsOpen]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -70,9 +77,7 @@ export default function Nav() {
       <div className="mx-auto w-full max-w-6xl">
         <div
           className={`liquid-glass-light flex items-center justify-between rounded-full pl-5 pr-2 transition-all duration-300 sm:pl-6 ${
-            scrolled
-              ? "liquid-glass-light--scrolled py-1.5"
-              : "py-2"
+            scrolled ? "liquid-glass-light--scrolled py-1.5" : "py-2"
           }`}
         >
           <Link href="/" className="shrink-0" aria-label="MAISON BLNDR — home">
@@ -84,171 +89,127 @@ export default function Nav() {
             />
           </Link>
 
-          {/* Desktop nav */}
           <nav
             aria-label="Hoofdmenu"
-            className="hidden items-center gap-7 text-sm font-medium text-[#575760] md:flex"
+            className="hidden items-center gap-6 text-sm font-medium text-[#575760] xl:flex"
           >
+            {topLinks.slice(0, 4).map((l) => (
+              <Link key={l.href} href={l.href} className={linkFocus}>
+                {l.label}
+              </Link>
+            ))}
+
             <div className="relative" ref={desktopWrapRef}>
               <button
                 type="button"
                 className={`flex items-center gap-1 ${linkFocus}`}
-                aria-expanded={desktopDienstenOpen}
+                aria-expanded={desktopToolsOpen}
                 aria-controls={desktopMenuId}
                 aria-haspopup="true"
-                onClick={() => setDesktopDienstenOpen((v) => !v)}
+                onClick={() => setDesktopToolsOpen((v) => !v)}
               >
-                Diensten
+                Tools
                 <svg
                   className={`h-3 w-3 opacity-50 transition-transform duration-200 ${
-                    desktopDienstenOpen ? "rotate-180" : ""
+                    desktopToolsOpen ? "rotate-180" : ""
                   }`}
                   viewBox="0 0 12 12"
                   fill="none"
                   aria-hidden="true"
                 >
-                  <path
-                    d="M2 4l4 4 4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
 
-              {desktopDienstenOpen && (
+              {desktopToolsOpen && (
                 <div
                   id={desktopMenuId}
                   className="absolute left-1/2 top-full z-[60] w-72 -translate-x-1/2 pt-3"
                 >
                   <div className="rounded-2xl border border-black/[0.08] bg-white py-2 shadow-[0_12px_36px_-8px_rgba(31,31,31,0.18),0_1px_2px_rgba(31,31,31,0.05)]">
-                    {services.map((s) => (
-                      <a
-                        key={s.slug}
-                        href={`/diensten/${s.slug}`}
-                        className={`block px-4 py-2.5 text-sm text-[#575760] transition-colors hover:bg-[#f2f3f5] hover:text-[#1f1f1f] ${linkFocus}`}
-                        onClick={() => setDesktopDienstenOpen(false)}
+                    {toolLinks.map((t) => (
+                      <Link
+                        key={t.href}
+                        href={t.href}
+                        className={`block px-4 py-2.5 transition-colors hover:bg-[#f2f3f5] ${linkFocus}`}
+                        onClick={() => setDesktopToolsOpen(false)}
                       >
-                        {s.title}
-                      </a>
+                        <span className="block text-sm font-medium text-[#1f1f1f]">{t.label}</span>
+                        <span className="block text-xs text-[#575760]">{t.sub}</span>
+                      </Link>
                     ))}
                   </div>
                 </div>
               )}
             </div>
 
-            {topLinks.map((l) => (
-              <a key={l.href} href={l.href} className={linkFocus}>
+            {topLinks.slice(4).map((l) => (
+              <Link key={l.href} href={l.href} className={linkFocus}>
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
+            <Link
               href="/strategiegesprek"
-              className={`hidden rounded-full bg-[#1f1f1f] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-[#3a3a42] md:inline-block ${linkFocus}`}
+              className={`hidden rounded-full bg-[#1f1f1f] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-[#3a3a42] xl:inline-block ${linkFocus}`}
             >
-              Strategiegesprek
-            </a>
+              {CTA_LABEL}
+            </Link>
 
             <button
               type="button"
-              className="flex min-h-10 min-w-10 flex-col items-center justify-center gap-1.5 rounded-full p-2 md:hidden"
+              className="flex min-h-10 min-w-10 flex-col items-center justify-center gap-1.5 rounded-full p-2 xl:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-controls={mobileMenuId}
               aria-label={mobileOpen ? "Menu sluiten" : "Menu openen"}
             >
-              <span
-                className={`block h-0.5 w-5 bg-[#1f1f1f] transition-transform duration-200 ${
-                  mobileOpen ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-5 bg-[#1f1f1f] transition-opacity duration-200 ${
-                  mobileOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-5 bg-[#1f1f1f] transition-transform duration-200 ${
-                  mobileOpen ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
+              <span className={`block h-0.5 w-5 bg-[#1f1f1f] transition-transform duration-200 ${mobileOpen ? "translate-y-2 rotate-45" : ""}`} />
+              <span className={`block h-0.5 w-5 bg-[#1f1f1f] transition-opacity duration-200 ${mobileOpen ? "opacity-0" : ""}`} />
+              <span className={`block h-0.5 w-5 bg-[#1f1f1f] transition-transform duration-200 ${mobileOpen ? "-translate-y-2 -rotate-45" : ""}`} />
             </button>
           </div>
         </div>
 
-        {/* Mobile dropdown panel — separate floating card below the pill */}
         {mobileOpen && (
           <div
             id={mobileMenuId}
             ref={mobileMenuRef}
-            className="relative z-[60] mt-3 rounded-3xl border border-black/[0.08] bg-white p-3 shadow-[0_12px_36px_-8px_rgba(31,31,31,0.18),0_1px_2px_rgba(31,31,31,0.05)] md:hidden"
+            className="relative z-[60] mt-3 rounded-3xl border border-black/[0.08] bg-white p-3 shadow-[0_12px_36px_-8px_rgba(31,31,31,0.18),0_1px_2px_rgba(31,31,31,0.05)] xl:hidden"
           >
             <nav aria-label="Mobiel menu" className="flex flex-col gap-1">
-              <button
-                type="button"
-                className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left text-sm font-medium text-[#575760] transition-colors hover:bg-[#f2f3f5] hover:text-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
-                onClick={() => setMobileDienstenOpen((v) => !v)}
-                aria-expanded={mobileDienstenOpen}
-                aria-controls="nav-mobile-diensten"
-              >
-                Diensten
-                <svg
-                  className={`h-3 w-3 opacity-50 transition-transform ${
-                    mobileDienstenOpen ? "rotate-180" : ""
-                  }`}
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 4l4 4 4-4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
-              {mobileDienstenOpen && (
-                <div id="nav-mobile-diensten" className="flex flex-col gap-1 pl-3">
-                  {services.map((s) => (
-                    <a
-                      key={s.slug}
-                      href={`/diensten/${s.slug}`}
-                      className={`rounded-xl px-3 py-2 text-sm text-[#575760] transition-colors hover:bg-[#f2f3f5] hover:text-[#1f1f1f] ${linkFocus}`}
-                      onClick={() => {
-                        setMobileOpen(false);
-                        setMobileDienstenOpen(false);
-                      }}
-                    >
-                      {s.title}
-                    </a>
-                  ))}
-                </div>
-              )}
-
               {topLinks.map((l) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   className={`rounded-2xl px-3 py-3 text-sm font-medium text-[#575760] transition-colors hover:bg-[#f2f3f5] hover:text-[#1f1f1f] ${linkFocus}`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
 
-              <a
+              <p className="px-3 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#575760]">Tools</p>
+              {toolLinks.map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className={`rounded-2xl px-3 py-2.5 text-sm text-[#575760] transition-colors hover:bg-[#f2f3f5] hover:text-[#1f1f1f] ${linkFocus}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {t.label}
+                </Link>
+              ))}
+
+              <Link
                 href="/strategiegesprek"
-                className="mt-2 rounded-full bg-[#1f1f1f] px-5 py-3 text-center text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="mt-2 rounded-full bg-[#1f1f1f] px-5 py-3 text-center text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
                 onClick={() => setMobileOpen(false)}
               >
-                Strategiegesprek
-              </a>
+                {CTA_LABEL}
+              </Link>
             </nav>
           </div>
         )}

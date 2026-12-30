@@ -265,13 +265,13 @@ AI AMBITIE:
 - Gewenste implementatiesnelheid: ${SNELHEID_LABELS[antwoorden.implementatieSnelheid] ?? antwoorden.implementatieSnelheid}
 
 BEREKENDE SCAN-UITKOMSTEN:
-- AI Readiness Score: ${resultaat.aiReadinessScore}/100 (${resultaat.scoreLabel})
+- Intake-score: ${resultaat.aiReadinessScore}/100 (${resultaat.scoreLabel})
 - Benchmark: beter dan ${resultaat.benchmarkPercentiel}% van vergelijkbare bedrijven
 - Sectorgemiddelde: ${resultaat.sectorBenchmark}/100
 - Totaal ROI potentieel: €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar
 - Tijdsbesparing: ${resultaat.tijdsbesparingTotaal} uur/week
 
-TOP AI-KANSEN:
+EERSTE VERBETERPUNTEN:
 ${kansenTekst}
 
 TAAK: Schrijf een gestructureerde analyse in het Nederlands. Concreet en zakelijk, met de bedrijfsgegevens uit dit profiel. Maximaal 550 woorden. Geen superlatieven.
@@ -357,7 +357,7 @@ Schrijf een professioneel AI Actieplan (ca. 950 woorden) voor ${klantNaam}. Gebr
 ## Executive Summary
 [3 zinnen over de huidige situatie, het grootste potentieel en de urgentie voor ${klantNaam}]
 
-## AI Readiness Positie
+## Positie op beheer en AI-afspraken
 [Score, benchmark, wat dit betekent voor de concurrentiepositie in de sector]
 
 ## Top 3 Quick Wins
@@ -388,7 +388,7 @@ Toon dit verplicht als een markdown-tabel in exact deze vorm (vul de bedragen sp
 Voeg na de tabel één korte alinea (max 2 zinnen) toe met de businesscase-context voor ${klantNaam}.
 
 ## Volgende Stap
-[Concrete eerste actie voor ${klantNaam} — wat doen ze morgen? Plan een strategiegesprek met MAISON BLNDR.]
+[Concrete eerste actie voor ${klantNaam} — wat doen ze morgen? Plan een beheergesprek met MAISON BLNDR.]
 
 Schrijf in het Nederlands, professioneel maar toegankelijk. Gebruik concrete getallen uit de scan.`;
 }

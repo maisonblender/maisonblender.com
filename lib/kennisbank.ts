@@ -8,7 +8,7 @@
 //   2. Voeg een entry toe aan `kennisbankPosts` hieronder
 //   3. Sitemap + lijstweergave updaten automatisch
 
-export type KennisbankTag = "Case study" | "Gids" | "How-to" | "Achtergrond";
+export type KennisbankTag = "Gids" | "How-to" | "Achtergrond";
 
 export interface KennisbankPost {
   slug: string;
@@ -23,15 +23,6 @@ export interface KennisbankPost {
 }
 
 export const kennisbankPosts: KennisbankPost[] = [
-  {
-    slug: "sittardse-accountant-8-uur-besparen-ai",
-    tag: "Case study",
-    title: "Hoe een Sittardse accountant 8 uur per week bespaart met AI",
-    excerpt:
-      "Hoe factuurverwerking geautomatiseerd werd bij een accountant in Sittard: wat werkte, wat stroef liep, en wat het kostte.",
-    readTime: "6 min",
-    datePublished: "2026-04-08",
-  },
   {
     slug: "chatgpt-vs-claude-vs-gemini",
     tag: "Gids",
@@ -51,20 +42,11 @@ export const kennisbankPosts: KennisbankPost[] = [
     datePublished: "2026-04-08",
   },
   {
-    slug: "ai-maastrichtse-zorginstelling",
-    tag: "Case study",
-    title: "AI in een Maastrichtse zorginstelling: wat werkt en wat (nog) niet",
-    excerpt:
-      "Een pilot met AI-ondersteunde intake in Maastricht: wat hielp, waar compliance remde, en wat we daaruit leerden.",
-    readTime: "7 min",
-    datePublished: "2026-04-08",
-  },
-  {
     slug: "kosten-ai-automatisering-mkb-2026",
     tag: "Achtergrond",
     title: "Wat kost AI automatisering voor een MKB-bedrijf in 2026?",
     excerpt:
-      "Investering, terugverdientijd en total cost of ownership voor MKB, met cijfers uit Limburgse projecten.",
+      "Investering, terugverdientijd en total cost of ownership voor MKB, uitgewerkt als rekenvoorbeeld.",
     readTime: "6 min",
     datePublished: "2026-04-08",
   },

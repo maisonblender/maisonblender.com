@@ -5,7 +5,6 @@ import { useState, useEffect, useRef, useId } from "react";
 
 const navLinks = [
   { href: "/labs", label: "Home" },
-  { href: "/labs/webinar", label: "Webinars" },
   { href: "/labs/kennisbank", label: "Kennisbank" },
   { href: "/labs/nieuwsbrief", label: "Nieuwsbrief" },
 ];
@@ -35,7 +34,7 @@ export default function LabsHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between py-4">
         <Link href="/labs" className="flex shrink-0 items-center gap-2">
           <span className="text-sm font-semibold tracking-tight text-[#1f1f1f]">Limburg AI Labs</span>
-          <span className="hidden rounded-full border border-[#22c55e]/40 bg-[#22c55e]/10 px-2 py-0.5 text-xs font-medium text-[#16a34a] sm:inline-block">
+          <span className="hidden rounded-full border border-[#2b4a9c]/40 bg-[#2b4a9c]/10 px-2 py-0.5 text-xs font-medium text-[#2b4a9c] sm:inline-block">
             by MAISON BLNDR
           </span>
         </Link>

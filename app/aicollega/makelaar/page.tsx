@@ -174,7 +174,7 @@ export default function MakelaarLandingPage() {
           >
             Je leads komen binnen om 21:47.
             <br />
-            <span className="font-exposure">Niet om half tien &apos;s ochtends.</span>
+            <span className="font-semibold">Niet om half tien &apos;s ochtends.</span>
           </h1>
 
           <p className="text-base leading-relaxed text-[#575760] sm:text-lg mb-10 max-w-2xl mx-auto">
@@ -237,7 +237,7 @@ export default function MakelaarLandingPage() {
             >
               Geen fancy features.
               <br />
-              <span className="font-exposure">Wel je woensdagavond terug.</span>
+              <span className="font-semibold">Wel je woensdagavond terug.</span>
             </h2>
           </div>
 
@@ -316,7 +316,7 @@ export default function MakelaarLandingPage() {
             >
               Drie pakketten.
               <br />
-              <span className="font-exposure">Eén tarief per maand. Klaar.</span>
+              <span className="font-semibold">Eén tarief per maand. Klaar.</span>
             </h2>
           </div>
 

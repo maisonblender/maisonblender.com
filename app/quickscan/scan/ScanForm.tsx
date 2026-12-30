@@ -326,7 +326,7 @@ export default function ScanForm() {
           <Link href="/" className="text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black">
             MAISON BLNDR
           </Link>
-          <span className="text-white/50 text-sm">AI Readiness Intake</span>
+          <span className="text-white/50 text-sm">Beheer & Governance Intake</span>
         </div>
       </header>
 
@@ -368,7 +368,7 @@ export default function ScanForm() {
       </div>
 
       <main id="main" tabIndex={-1} className="flex-1 px-6 py-10 outline-none">
-        <h1 className="sr-only">AI Readiness Intake</h1>
+        <h1 className="sr-only">Beheer & Governance Intake</h1>
         <div className="mx-auto max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -832,7 +832,7 @@ export default function ScanForm() {
                   {/* Lead Gate */}
                   <div className="border-t-2 border-gray-100 pt-8">
                     <div className="mb-6">
-                      <h2 className="mb-2 text-xl font-bold text-gray-900">Ontvang jouw AI Kansenkaart</h2>
+                      <h2 className="mb-2 text-xl font-bold text-gray-900">Ontvang jouw Beheer & Governance-overzicht</h2>
                       <p className="text-sm text-gray-500">
                         Vul je gegevens in voor de volledige analyse, je score en het actieplan per e-mail.
                       </p>
@@ -925,7 +925,7 @@ export default function ScanForm() {
                           className="mt-0.5 h-5 w-5 shrink-0 rounded border-2 border-gray-300 accent-black"
                         />
                         <label htmlFor="quickscan-toestemming" className="text-xs leading-relaxed text-gray-500">
-                          Ik geef toestemming aan MAISON BLNDR om mijn gegevens te verwerken voor het toezenden van de AI Kansenkaart en een eventuele opvolging. Gegevens worden niet gedeeld met derden. Zie onze{" "}
+                          Ik geef toestemming aan MAISON BLNDR om mijn gegevens te verwerken voor het toezenden van het Beheer & Governance-overzicht en een eventuele opvolging. Gegevens worden niet gedeeld met derden. Zie onze{" "}
                           <a href="/privacybeleid" className="underline hover:text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2">
                             privacyverklaring
                           </a>
@@ -978,7 +978,7 @@ export default function ScanForm() {
                   </>
                 ) : (
                   <>
-                    Bekijk mijn AI Kansenkaart
+                    Bekijk mijn overzicht
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>

@@ -334,7 +334,7 @@ export default function LiveConversation({
           console.log("[live-convai] onDisconnect", { elapsedMs, info });
 
           // Als de disconnect verdacht vroeg is, surface dat in de UI
-          // zodat we (Karl) direct zien wat er gebeurt zonder devtools.
+          // zodat we direct zien wat er gebeurt zonder devtools.
           if (elapsedMs < 10_000) {
             setErrorMessage(
               "De verbinding viel weg vlak na het starten. Probeer opnieuw of ga verder in tekst-chat."
@@ -548,15 +548,15 @@ export default function LiveConversation({
           >
             {brand ? (
               <>
-                Praat live met de <span className="font-exposure">{brand.name}</span> Ambassador
+                Praat live met de <span className="font-semibold">{brand.name}</span> Ambassador
               </>
             ) : brandName ? (
               <>
-                Praat live met de <span className="font-exposure">{personaLabel}</span> van {brandName}
+                Praat live met de <span className="font-semibold">{personaLabel}</span> van {brandName}
               </>
             ) : (
               <>
-                Praat live met onze <span className="font-exposure">Ambassador</span>
+                Praat live met onze <span className="font-semibold">Ambassador</span>
               </>
             )}
           </h2>
@@ -601,7 +601,7 @@ export default function LiveConversation({
                 </p>
               )}
               {errorDetail && (
-                /* open by default zodat de developer/Karl de raw error
+                /* open by default zodat de developer de raw error
                    direct ziet zonder extra klik — zonder dit blokje
                    moet je elke keer browser-console openen. */
                 <details open className="w-full max-w-sm">

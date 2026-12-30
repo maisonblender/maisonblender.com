@@ -22,7 +22,7 @@ export default function ArticlePage() {
         />
         <div className="relative z-10 mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">Achtergrond</span>
+            <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">Achtergrond</span>
             <span className="text-xs text-white/40">6 min lezen</span>
           </div>
           <h1
@@ -31,7 +31,7 @@ export default function ArticlePage() {
           >
             Wat kost AI automatisering
             <br />
-            <span className="font-exposure">voor een MKB-bedrijf in 2026?</span>
+            <span className="font-semibold">voor een MKB-bedrijf in 2026?</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 max-w-2xl">
             Online prijzen laten vaak de helft zien. Hier: tool, implementatie, training en terugverdientijd, op
@@ -163,7 +163,7 @@ export default function ArticlePage() {
             </div>
 
             <p>
-              Geen spreadsheet-model. Gebaseerd op het Sittardse accountantskantoor waarover we eerder schreven.
+              Geen spreadsheet-model, maar een rekenvoorbeeld met aannames. Vervang de bedragen door je eigen cijfers.
             </p>
 
             <h2 className="text-[20px] font-semibold text-[#1f1f1f] pt-4" style={{ letterSpacing: "-0.5px" }}>
@@ -181,7 +181,7 @@ export default function ArticlePage() {
                 "Medewerkers gebruiken de tool echt. Weerstand verlengt de terugverdientijd.",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -213,24 +213,23 @@ export default function ArticlePage() {
       {/* CTA */}
       <section className="px-6 py-16 bg-[#1f1f1f] text-white">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#22c55e] mb-4">Concrete analyse</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-[#8ea6e8] mb-4">Concrete analyse</p>
           <h2
             className="text-[22px] font-normal leading-[1.2] tracking-tight mb-4 sm:text-[28px]"
             style={{ letterSpacing: "-0.5px" }}
           >
             Wat levert AI op
             <br />
-            <span className="font-exposure">voor jouw specifieke bedrijf?</span>
+            <span className="font-semibold">voor jouw specifieke bedrijf?</span>
           </h2>
           <p className="text-sm leading-relaxed text-white/70 mb-8 max-w-xl">
-            De AI Impact Scan geeft binnen 10 minuten een beeld van welke processen bij jou in aanmerking komen
-            en wat de realistische besparing is. Gratis.
+            De Beheer & Governance Intake geeft binnen tien minuten een beeld van hoe je beheer en AI-afspraken er nu voor staan. Gratis.
           </p>
           <a
-            href="https://maisonblender.com/impact-scan"
-            className="inline-block rounded-full bg-[#22c55e] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a]"
+            href="/quickscan"
+            className="inline-block rounded-full bg-[#8ea6e8] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1]"
           >
-            Doe de gratis AI Impact Scan →
+            Doe de gratis intake →
           </a>
         </div>
       </section>

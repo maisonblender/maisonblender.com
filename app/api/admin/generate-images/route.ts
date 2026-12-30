@@ -24,25 +24,25 @@ const IMAGES = [
     name: "hero-visual",
     aspectRatio: "4:3",
     prompt:
-      "Minimalist isometric illustration of an AI agent network - interconnected glowing teal nodes on a clean light gray background. Abstract data flows between stylized server and brain icons. Professional Dutch B2B tech aesthetic. No text. Soft shadows, lots of white space.",
+      "Minimalist isometric illustration of an AI agent network - interconnected glowing soft blue nodes on a clean light gray background. Abstract data flows between stylized server and brain icons. Professional Dutch B2B tech aesthetic. No text. Soft shadows, lots of white space.",
   },
   {
     name: "services-flow",
     aspectRatio: "16:9",
     prompt:
-      "Clean flat-design workflow diagram: a robot AI icon on the left sends data through 5 connected modules (chat bubble, gear, document, bar chart, lightbulb) to a business person on the right. Light gray background, teal accent arrows. Professional, minimal, no text.",
+      "Clean flat-design workflow diagram: a robot AI icon on the left sends data through 5 connected modules (chat bubble, gear, document, bar chart, lightbulb) to a business person on the right. Light gray background, soft blue accent arrows. Professional, minimal, no text.",
   },
   {
     name: "process-steps",
     aspectRatio: "3:2",
     prompt:
-      "Minimal flat infographic showing 3 sequential steps connected by curved lines: Step 1 blueprint with magnifying glass, Step 2 building blocks with lightning bolt, Step 3 rocket launching upward. Light background, teal circular markers, subtle shadows. No text.",
+      "Minimal flat infographic showing 3 sequential steps connected by curved lines: Step 1 blueprint with magnifying glass, Step 2 building blocks with lightning bolt, Step 3 rocket launching upward. Light background, soft blue circular markers, subtle shadows. No text.",
   },
   {
     name: "about-visual",
     aspectRatio: "4:3",
     prompt:
-      "Elegant minimal illustration of the Netherlands province of Limburg as a subtle geographic outline with small glowing teal node dots scattered across it representing AI connectivity. Very light, mostly white space, delicate contour lines. No text.",
+      "Elegant minimal illustration of the Netherlands province of Limburg as a subtle geographic outline with small glowing soft blue node dots scattered across it representing AI connectivity. Very light, mostly white space, delicate contour lines. No text.",
   },
 ];
 
@@ -172,8 +172,8 @@ export async function GET(request: Request) {
 img{max-width:100%;border-radius:8px;border:1px solid #ddd}
 .img-block{margin-bottom:2rem;background:white;padding:1rem;border-radius:8px}
 h2{font-size:1rem;margin:0 0 .5rem}
-button{margin-top:.5rem;color:#0a7a5c;background:#fff;border:1px solid #0a7a5c;padding:.4rem .8rem;border-radius:6px;cursor:pointer;font:inherit}
-button:hover{background:#0a7a5c;color:#fff}
+button{margin-top:.5rem;color:#2b4a9c;background:#fff;border:1px solid #2b4a9c;padding:.4rem .8rem;border-radius:6px;cursor:pointer;font:inherit}
+button:hover{background:#2b4a9c;color:#fff}
 .note{background:#fff3cd;border:1px solid #ffeaa7;padding:.6rem .8rem;border-radius:6px;font-size:.85rem;margin-bottom:1rem;color:#856404}</style>
 </head><body>
 <h1>Gegenereerde afbeeldingen</h1>

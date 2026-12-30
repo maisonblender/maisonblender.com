@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "MAISON BLNDR - Custom AI-agents & Procesautomatisering voor het MKB";
+export const alt = "MAISON BLNDR - AI & Commerce Beheer voor webshops en MKB";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function Image() {
             marginBottom: 24,
           }}
         >
-          MAISON BLENDER
+          MAISON BLNDR
         </div>
         <div
           style={{
@@ -42,8 +42,8 @@ export default function Image() {
             flexDirection: "column",
           }}
         >
-          <span>AI-bureau in</span>
-          <span>MKB & Scale-ups</span>
+          <span>AI & Commerce Beheer</span>
+          <span>voor webshops en MKB</span>
         </div>
         <div
           style={{
@@ -52,7 +52,7 @@ export default function Image() {
             lineHeight: 1.4,
           }}
         >
-          Custom AI-agents · Procesautomatisering · Maatwerksoftware
+          Platform · Agentic Readiness · AI-workflows · Governance
         </div>
         <div
           style={{

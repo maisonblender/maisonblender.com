@@ -22,7 +22,7 @@ import type { AmbassadorLead } from "./types";
 
 export interface LeadSession {
   profile: AmbassadorLead;
-  /** True zodra we de Karl-notificatie + CRM push hebben gedaan. */
+  /** True zodra we de team-notificatie + CRM push hebben gedaan. */
   notified: boolean;
   /** Unix-ms timestamp van laatste wijziging. */
   updatedAt: number;
@@ -121,7 +121,7 @@ export function markNotified(id: string): void {
 }
 
 /**
- * Bepaalt of we op basis van het huidige profiel Karl moeten notificeren.
+ * Bepaalt of we op basis van het huidige profiel MAISON BLNDR moeten notificeren.
  *
  * Drempel: minimaal één contactkanaal (email of telefoon) + expliciete
  * toestemming. Naam is nice-to-have maar niet verplicht — een anonymous

@@ -2,7 +2,7 @@
  * Tenant store voor het AI Collega platform.
  *
  * MVP-aanpak: gecombineerde opslag van:
- *  1. Statische tenants (STATIC_TENANTS array — Karl voegt hier handmatig
+ *  1. Statische tenants (STATIC_TENANTS array — MAISON BLNDR voegt hier handmatig
  *     onboarded klanten toe na het onboarding-proces).
  *  2. Runtime-tenants (RUNTIME_MAP — in-memory, verdwijnt bij serverherstart,
  *     gebruikt voor de demo en voor tenants die via de onboarding API worden

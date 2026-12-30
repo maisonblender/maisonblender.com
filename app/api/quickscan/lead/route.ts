@@ -185,10 +185,10 @@ export async function POST(request: NextRequest) {
         .join("");
     } catch (err) {
       console.error("Actieplan generatie mislukt:", err);
-      actieplanTekst = `## AI Actieplan — ${lead.bedrijf}\n\nAI Readiness Score: ${resultaat.aiReadinessScore}/100\nROI Potentieel: €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar\nTijdsbesparing: ${resultaat.tijdsbesparingTotaal} uur/week`;
+      actieplanTekst = `## AI Actieplan — ${lead.bedrijf}\n\nIntake-score: ${resultaat.aiReadinessScore}/100\nROI Potentieel: €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar\nTijdsbesparing: ${resultaat.tijdsbesparingTotaal} uur/week`;
     }
   } else {
-    actieplanTekst = `## AI Actieplan — ${lead.bedrijf}\n\nAI Readiness Score: ${resultaat.aiReadinessScore}/100\nROI Potentieel: €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar\nTijdsbesparing: ${resultaat.tijdsbesparingTotaal} uur/week`;
+    actieplanTekst = `## AI Actieplan — ${lead.bedrijf}\n\nIntake-score: ${resultaat.aiReadinessScore}/100\nROI Potentieel: €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar\nTijdsbesparing: ${resultaat.tijdsbesparingTotaal} uur/week`;
   }
 
   // CRM push (lead+companies+intake-note) gebeurt al in /api/quickscan/capture-lead.
@@ -246,7 +246,7 @@ export async function POST(request: NextRequest) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Kansenkaart — MAISON BLNDR</title>
+  <title>Beheer & Governance-overzicht — MAISON BLNDR</title>
 </head>
 <body style="margin: 0; padding: 0; background: #f2f3f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background: #f2f3f5; padding: 40px 20px;">
@@ -257,7 +257,7 @@ export async function POST(request: NextRequest) {
           <tr>
             <td style="background: #1f1f1f; padding: 32px 40px; text-align: left;">
               <div style="font-size: 18px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px;">MAISON BLNDR</div>
-              <div style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em;">AI Kansenkaart & Actieplan</div>
+              <div style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em;">Beheer & Governance-overzicht</div>
             </td>
           </tr>
 
@@ -265,8 +265,8 @@ export async function POST(request: NextRequest) {
             <td style="background: #ffffff; padding: 40px 40px 32px;">
               <p style="margin: 0 0 16px; font-size: 22px; font-weight: 700; color: #1f1f1f; letter-spacing: -0.4px;">Beste ${veiligVoornaam},</p>
               <p style="margin: 0; font-size: 15px; color: #575760; line-height: 1.7;">
-                Bedankt voor het invullen van de AI Readiness Intake voor <strong>${veiligBedrijf}</strong>.
-                Op basis van je intake hebben we een kansenkaart en actieplan voor je klaargezet.
+                Bedankt voor het invullen van de Beheer & Governance Intake voor <strong>${veiligBedrijf}</strong>.
+                Op basis van je intake hebben we een overzicht en actieplan voor je klaargezet.
               </p>
             </td>
           </tr>
@@ -340,11 +340,11 @@ export async function POST(request: NextRequest) {
             <td style="background: #1f1f1f; padding: 36px 40px; text-align: center;">
               <div style="font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 8px; letter-spacing: -0.3px;">Klaar voor de volgende stap?</div>
               <p style="margin: 0 0 24px; font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">
-                Plan een gratis 30-minuten strategiegesprek en ontdek hoe MAISON BLNDR<br>
-                jouw AI-kansen concreet maakt.
+                Plan een beheergesprek van 30 minuten met MAISON BLNDR en bespreek<br>
+                wat beheer voor jouw systemen betekent.
               </p>
               <a href="https://maisonblender.com/strategiegesprek" style="display: inline-block; background: #ffffff; color: #1f1f1f; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -0.1px;">
-                Plan gratis strategiegesprek
+                Plan een beheergesprek
               </a>
             </td>
           </tr>
@@ -368,7 +368,7 @@ export async function POST(request: NextRequest) {
     // Sanitize subject — strip CR/LF zodat lead.bedrijf geen extra headers
     // kan injecteren in de payload naar Resend.
     const safeSubjectBedrijf = sanitizeHeader(lead.bedrijf, 120);
-    const subject = `AI Kansenkaart ${safeSubjectBedrijf} — Score ${veiligScore}/100 | MAISON BLNDR`;
+    const subject = `Beheer & Governance-overzicht ${safeSubjectBedrijf} — Score ${veiligScore}/100 | MAISON BLNDR`;
 
     try {
       const res = await fetch("https://api.resend.com/emails", {

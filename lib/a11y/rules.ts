@@ -112,7 +112,7 @@ export const RULES: RuleDefinition[] = [
       ],
       example: {
         bad: `<img src="/img/team.jpg">\n<img src="/img/icon-mail.svg">`,
-        good: `<img src="/img/team.jpg"\n  alt="Vier MAISON BLNDR-medewerkers in overleg rond een whiteboard">\n<img src="/img/icon-mail.svg" alt=""> <!-- decoratief naast tekst -->`,
+        good: `<img src="/img/team.jpg"\n  alt="Medewerkers in overleg rond een whiteboard">\n<img src="/img/icon-mail.svg" alt=""> <!-- decoratief naast tekst -->`,
       },
     },
   },

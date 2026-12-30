@@ -277,11 +277,11 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#575760] transition-all hover:border-[#22c55e]/40 hover:text-[#16a34a]"
+      className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#575760] transition-all hover:border-[#2b4a9c]/40 hover:text-[#1e3578]"
     >
       {copied ? (
         <>
-          <Check className="h-3 w-3 text-[#22c55e]" />
+          <Check className="h-3 w-3 text-[#2b4a9c]" />
           Gekopieerd
         </>
       ) : (
@@ -312,7 +312,7 @@ export default function PromptStarterKitClient() {
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/80 mb-8">
-            <span className="h-2 w-2 rounded-full bg-[#22c55e] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#8ea6e8] animate-pulse" />
             {PROMPTS.length} kant-en-klare prompts - gratis
           </div>
           <h1
@@ -321,7 +321,7 @@ export default function PromptStarterKitClient() {
           >
             Prompt Starter Kit
             <br />
-            <span className="font-exposure">voor Limburgse MKB.</span>
+            <span className="font-semibold">voor Limburgse MKB.</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 sm:text-lg max-w-2xl mx-auto">
             AI-prompts voor klantenservice, marketing, financien, HR en juridisch. Kopieer, pas aan op jouw
@@ -364,7 +364,7 @@ export default function PromptStarterKitClient() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-1 flex-1">
-                    <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">
+                    <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">
                       {prompt.categorie}
                     </span>
                     <h2 className="text-base font-semibold text-[#1f1f1f] leading-snug">
@@ -388,7 +388,7 @@ export default function PromptStarterKitClient() {
                     <span className="inline-block transition-transform group-open:rotate-90">▶</span>
                     Voorbeeld output
                   </summary>
-                  <div className="mt-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/5 p-4">
+                  <div className="mt-3 rounded-lg border border-[#2b4a9c]/20 bg-[#8ea6e8]/5 p-4">
                     <p className="text-xs text-[#1f1f1f] leading-relaxed whitespace-pre-wrap">
                       {prompt.voorbeeldOutput}
                     </p>
@@ -409,7 +409,7 @@ export default function PromptStarterKitClient() {
           >
             Wil je weten welke AI-tools
             <br />
-            <span className="font-exposure">bij jouw bedrijf passen?</span>
+            <span className="font-semibold">bij jouw bedrijf passen?</span>
           </h2>
           <p className="text-sm leading-relaxed text-[#575760] mb-8 max-w-xl mx-auto">
             Vergelijk ChatGPT, Claude, Gemini en andere tools op prijs, GDPR en gebruiksgemak.

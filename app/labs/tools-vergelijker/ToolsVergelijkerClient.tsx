@@ -124,7 +124,7 @@ const TOOLS: Tool[] = [
     prijs: "Betaald",
     prijsDetails: "Gratis tier + vanaf €9/maand",
     sterkte: "Visuele workflows, krachtige logica, API-integraties",
-    geschiktVoor: "Complexe workflows, data-transformatie",
+    geschiktVoor: "Complexe workflows, dataverwerking",
     nederlandsTaal: false,
     gdpr: "Compliant",
     website: "https://make.com",
@@ -156,7 +156,7 @@ const TOOLS: Tool[] = [
 ];
 
 const GDPR_ICONS = {
-  Compliant: { icon: Check, color: "text-[#22c55e]", bg: "bg-[#22c55e]/10", label: "GDPR-compliant" },
+  Compliant: { icon: Check, color: "text-[#2b4a9c]", bg: "bg-[#2b4a9c]/10", label: "GDPR-compliant" },
   Beperkt: { icon: AlertCircle, color: "text-orange-500", bg: "bg-orange-500/10", label: "Beperkt GDPR" },
   Onbekend: { icon: X, color: "text-[#b2b2be]", bg: "bg-[#f2f3f5]", label: "Onbekend" },
 };
@@ -187,7 +187,7 @@ export default function ToolsVergelijkerClient() {
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/80 mb-8">
-            <span className="h-2 w-2 rounded-full bg-[#22c55e] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#8ea6e8] animate-pulse" />
             {TOOLS.length} tools vergeleken
           </div>
           <h1
@@ -196,7 +196,7 @@ export default function ToolsVergelijkerClient() {
           >
             AI Tools Vergelijker
             <br />
-            <span className="font-exposure">voor Limburg MKB.</span>
+            <span className="font-semibold">voor Limburg MKB.</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 sm:text-lg max-w-2xl mx-auto">
             Welke AI-tool past bij jouw bedrijf? Vergelijk prijs, GDPR-status, Nederlandse taal en
@@ -219,7 +219,7 @@ export default function ToolsVergelijkerClient() {
                   id="tools-filter-categorie"
                   value={categorie}
                   onChange={(e) => setCategorie(e.target.value as Categorie)}
-                  className="rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] focus:border-[#22c55e] focus:outline-none"
+                  className="rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] focus:border-[#2b4a9c] focus:outline-none"
                 >
                   <option>Alle</option>
                   <option>Tekst</option>
@@ -236,7 +236,7 @@ export default function ToolsVergelijkerClient() {
                   id="tools-filter-prijs"
                   value={prijsFilter}
                   onChange={(e) => setPrijsFilter(e.target.value as PrijsType)}
-                  className="rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] focus:border-[#22c55e] focus:outline-none"
+                  className="rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] focus:border-[#2b4a9c] focus:outline-none"
                 >
                   <option>Alle</option>
                   <option>Gratis</option>
@@ -248,13 +248,13 @@ export default function ToolsVergelijkerClient() {
                 <span id="tools-filter-gdpr-legend" className="text-xs font-medium uppercase tracking-widest text-[#6b6b75]">
                   GDPR
                 </span>
-                <div className="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] transition-colors hover:border-[#22c55e]/40">
+                <div className="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-[#1f1f1f] transition-colors hover:border-[#2b4a9c]/40">
                   <input
                     id="tools-filter-gdpr"
                     type="checkbox"
                     checked={gdprFilter}
                     onChange={(e) => setGdprFilter(e.target.checked)}
-                    className="accent-[#22c55e]"
+                    className="accent-[#2b4a9c]"
                     aria-describedby="tools-filter-gdpr-legend"
                   />
                   <label htmlFor="tools-filter-gdpr" className="cursor-pointer">
@@ -270,7 +270,7 @@ export default function ToolsVergelijkerClient() {
                 type="button"
                 aria-pressed={weergave === "kaarten"}
                 onClick={() => setWeergave("kaarten")}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22c55e] focus-visible:ring-offset-2 ${
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2 ${
                   weergave === "kaarten"
                     ? "bg-[#1f1f1f] text-white"
                     : "border border-black/10 text-[#575760] hover:border-[#1f1f1f]/20"
@@ -283,7 +283,7 @@ export default function ToolsVergelijkerClient() {
                 type="button"
                 aria-pressed={weergave === "tabel"}
                 onClick={() => setWeergave("tabel")}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22c55e] focus-visible:ring-offset-2 ${
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2 ${
                   weergave === "tabel"
                     ? "bg-[#1f1f1f] text-white"
                     : "border border-black/10 text-[#575760] hover:border-[#1f1f1f]/20"
@@ -339,7 +339,7 @@ export default function ToolsVergelijkerClient() {
                         {tool.prijsDetails}
                       </span>
                       {tool.nederlandsTaal && (
-                        <span className="rounded-full border border-[#22c55e]/40 bg-[#22c55e]/10 px-2.5 py-1 text-xs text-[#16a34a]">
+                        <span className="rounded-full border border-[#2b4a9c]/40 bg-[#2b4a9c]/10 px-2.5 py-1 text-xs text-[#2b4a9c]">
                           🇳🇱 NL
                         </span>
                       )}
@@ -349,7 +349,7 @@ export default function ToolsVergelijkerClient() {
                       href={tool.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-[#22c55e] hover:text-[#16a34a] transition-colors"
+                      className="text-xs font-medium text-[#2b4a9c] hover:text-[#1e3578] transition-colors"
                     >
                       Bezoek website →
                     </a>
@@ -403,7 +403,7 @@ export default function ToolsVergelijkerClient() {
                             href={tool.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm font-semibold text-[#1f1f1f] hover:text-[#22c55e] transition-colors"
+                            className="text-sm font-semibold text-[#1f1f1f] hover:text-[#2b4a9c] transition-colors"
                           >
                             {tool.naam}
                           </a>
@@ -413,7 +413,7 @@ export default function ToolsVergelijkerClient() {
                       <td className="px-4 py-3 text-xs text-[#575760]">{tool.prijsDetails}</td>
                       <td className="px-4 py-3">
                         {tool.nederlandsTaal ? (
-                          <span className="inline-flex items-center gap-1 text-xs text-[#22c55e]">
+                          <span className="inline-flex items-center gap-1 text-xs text-[#2b4a9c]">
                             <Check className="h-3 w-3" />
                             Ja
                           </span>
@@ -456,7 +456,7 @@ export default function ToolsVergelijkerClient() {
           >
             Wil je weten hoe je
             <br />
-            <span className="font-exposure">deze tools inzet in jouw bedrijf?</span>
+            <span className="font-semibold">deze tools inzet in jouw bedrijf?</span>
           </h2>
           <p className="text-sm leading-relaxed text-[#575760] mb-8 max-w-xl mx-auto">
             Download het Prompt Starter Kit met kant-en-klare prompts voor klantenservice, marketing, financien

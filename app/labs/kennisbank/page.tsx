@@ -3,9 +3,9 @@ import Link from "next/link";
 import { kennisbankPosts } from "@/lib/kennisbank";
 
 export const metadata: Metadata = {
-  title: "Kennisbank - AI-gidsen en cases voor Limburgse ondernemers",
+  title: "Kennisbank - AI-gidsen voor Limburgse ondernemers",
   description:
-    "Praktische AI-gidsen, cases uit Limburgse bedrijven en how-to's. Gratis via Limburg AI Labs.",
+    "Praktische AI-gidsen en how-to's. Gratis via Limburg AI Labs.",
   alternates: { canonical: "https://maisonblender.com/labs/kennisbank" },
 };
 
@@ -36,10 +36,10 @@ export default function KennisbankPage() {
           >
             AI-kennis voor
             <br />
-            <span className="font-exposure">Limburgse ondernemers.</span>
+            <span className="font-semibold">Limburgse ondernemers.</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 max-w-xl mx-auto">
-            Gidsen, cases en how-to&apos;s over AI in het MKB. Geschreven voor mensen die geen developer zijn.
+            Gidsen en how-to&apos;s over AI in het MKB. Geschreven voor mensen die geen developer zijn.
           </p>
         </div>
       </section>
@@ -52,17 +52,17 @@ export default function KennisbankPage() {
               <Link
                 key={post.title}
                 href={post.href}
-                className="group flex flex-col gap-3 bg-white border border-black/[0.06] p-6 hover:border-[#22c55e]/40 transition-colors"
+                className="group flex flex-col gap-3 bg-white border border-black/[0.06] p-6 hover:border-[#2b4a9c]/40 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">{post.tag}</span>
+                  <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">{post.tag}</span>
                   <span className="text-xs text-[#b2b2be]">{post.readTime}</span>
                 </div>
-                <h2 className="text-sm font-semibold text-[#1f1f1f] leading-snug group-hover:text-[#22c55e] transition-colors">
+                <h2 className="text-sm font-semibold text-[#1f1f1f] leading-snug group-hover:text-[#2b4a9c] transition-colors">
                   {post.title}
                 </h2>
                 <p className="text-xs leading-relaxed text-[#575760] flex-1">{post.excerpt}</p>
-                <span className="text-xs font-medium text-[#22c55e]">Lees verder →</span>
+                <span className="text-xs font-medium text-[#2b4a9c]">Lees verder →</span>
               </Link>
             ))}
           </div>

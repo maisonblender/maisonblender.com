@@ -278,12 +278,12 @@ export default function PersistentPresenceShell() {
             <button
               type="button"
               onClick={handleLauncherClick}
-              aria-label="Open gesprek met de Ambassador (Cmd+K)"
+              aria-label="Open gesprek met de Ambassador, een AI-assistent (Cmd+K)"
               aria-expanded={isOpen}
               className="group relative block h-full w-full cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0d]"
               style={{
                 // Soft halo achter de canvas. Adapteert met contrastMode:
-                //   - dark  = lichte mint-glow (origineel, staat mooi op donker)
+                //   - dark  = lichte violet-glow (staat mooi op donker)
                 //   - light = anthraciet-wash (matcht met `#1f1f1f` van CTAs)
                 background:
                   contrastMode === "light"

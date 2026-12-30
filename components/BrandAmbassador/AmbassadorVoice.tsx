@@ -717,20 +717,20 @@ export default function AmbassadorVoice({
       title={listening ? "Klik om te stoppen" : "Klik en spreek je vraag in"}
       className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all ${
         listening
-          ? "border-[#4af0c4] bg-[#4af0c4]/20 text-[#4af0c4]"
+          ? "border-[#8ea6e8] bg-[#8ea6e8]/20 text-[#8ea6e8]"
           : "border-white/20 bg-white/5 text-white/70 hover:border-white/40 hover:text-white"
       } disabled:opacity-40 disabled:cursor-not-allowed`}
     >
       {listening && (
         <span
           aria-hidden="true"
-          className="absolute inset-0 rounded-full border border-[#4af0c4]/40 animate-ping"
+          className="absolute inset-0 rounded-full border border-[#8ea6e8]/40 animate-ping"
         />
       )}
       {listening ? (
         <span aria-hidden="true" className="relative flex h-3 w-3">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4af0c4] opacity-60" />
-          <span className="relative inline-flex h-3 w-3 rounded-full bg-[#4af0c4]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8ea6e8] opacity-60" />
+          <span className="relative inline-flex h-3 w-3 rounded-full bg-[#8ea6e8]" />
         </span>
       ) : (
         <svg

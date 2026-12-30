@@ -3,77 +3,60 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import AmbassadorWidget from "@/components/BrandAmbassador/AmbassadorWidget";
 import HidePresence from "@/components/PersistentPresence/HidePresence";
+import { Eyebrow, H1, H2, Lead, PrimaryLink, SecondaryLink, BEHEERGESPREK_HREF } from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "Brand Presence | MAISON BLNDR — Geen chatbot. Een aanwezigheid.",
+  title: "Brand Presence: live demo van een AI-gesprekspartner | MAISON BLNDR",
   description:
-    "Geen chatbox in de hoek. Een AI-aanwezigheid op je site die praat in jouw merkstem, met voice en live demo op jouw bedrijfsnaam. Probeer hem hier.",
+    "Een werkende demo van een AI-gesprekspartner op een website, met stem. Hij zegt direct dat hij AI is. Een bewijs van wat MAISON BLNDR kan bouwen, niet het hoofdproduct.",
   alternates: { canonical: "https://maisonblender.com/brand-ambassador" },
   openGraph: {
-    title: "Brand Presence | MAISON BLNDR",
+    title: "Brand Presence (demo) | MAISON BLNDR",
     description:
-      "Een AI-aanwezigheid op je site, WhatsApp of Teams die antwoordt in jouw tone-of-voice. Bekijk de live demo.",
+      "Probeer een AI-gesprekspartner met stem. Duidelijk herkenbaar als AI, zoals de EU AI Act (art. 50) vraagt.",
     url: "https://maisonblender.com/brand-ambassador",
     images: [
       {
         url: "https://maisonblender.com/images/brand-ambassador-encounter.png",
         width: 1024,
         height: 576,
-        alt: "MAISON BLNDR Brand Presence demo met Ambassador op de website",
+        alt: "MAISON BLNDR Brand Presence demo op een website",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand Presence | MAISON BLNDR",
-    description: "Geen chatbox in de hoek. Een aanwezigheid op je site die praat in jouw merkstem, ook met voice.",
+    title: "Brand Presence (demo) | MAISON BLNDR",
+    description: "Een AI-gesprekspartner met stem, duidelijk herkenbaar als AI.",
     images: ["https://maisonblender.com/images/brand-ambassador-encounter.png"],
   },
 };
 
-const differentiators = [
+const wat = [
   {
     nummer: "01",
-    titel: "Productkennis",
-    kop: "Kent je catalogus, prijzen en specs.",
-    body: "Antwoordt ook op technische vragen die je normaal doorschakelt.",
+    titel: "Herkenbaar als AI",
+    tekst:
+      "Het gesprek begint met de melding dat je met een AI praat, en die melding blijft zichtbaar. Zo hoort het volgens artikel 50 van de EU AI Act.",
   },
   {
     nummer: "02",
-    titel: "Tone-of-voice",
-    kop: "Klinkt als jouw merk, niet als een generieke bot.",
-    body: "Formeel of informeel, technisch of laagdrempelig: dat stellen we in.",
+    titel: "Vier zichtbare toestanden",
+    tekst:
+      "Een abstracte vorm laat zien wanneer de AI klaar is, luistert, nadenkt of antwoordt. Geen avatar die voor een mens kan doorgaan.",
   },
   {
     nummer: "03",
-    titel: "Leadgeneratie",
-    kop: "Stelt door wat iemand zoekt en hoe urgent het is.",
-    body: "Sales krijgt warme leads met het gesprek erbij.",
+    titel: "Stem in de browser",
+    tekst:
+      "Je kunt typen of praten. Antwoorden kunnen worden voorgelezen. Je kiest zelf of je dat wilt.",
   },
   {
     nummer: "04",
-    titel: "Altijd bereikbaar",
-    kop: "Ook 's avonds en in het weekend.",
-    body: "Handig als je geen ploegendienst hebt voor chat.",
+    titel: "Merk live aanpassen",
+    tekst:
+      "Vul een bedrijfsnaam in en kijk hoe de toon en uitstraling meebewegen. Handig om te voelen hoe het voor jouw merk zou werken.",
   },
-  {
-    nummer: "05",
-    titel: "Multichannel",
-    kop: "Website, WhatsApp Business en Teams vanuit één kennisbase.",
-    body: "Zelfde antwoorden, zelfde context over kanalen heen.",
-  },
-  {
-    nummer: "06",
-    titel: "Kennisbase bijwerken",
-    kop: "Nieuwe producten of prijzen? Zet je zelf live.",
-    body: "Meestal binnen uren, zonder ticket bij ons.",
-  },
-];
-
-const kanalen = [
-  { name: "Website", description: "Op elke pagina waar je bezoeker zit, zonder omweg naar contact." },
-  { name: "WhatsApp Business", description: "Via het officiële kanaal, in de app die klanten al gebruiken." },
-  { name: "Microsoft Teams", description: "Intern als kennisassistent of extern als service-bot." },
 ];
 
 export default function BrandAmbassadorPage() {
@@ -82,7 +65,6 @@ export default function BrandAmbassadorPage() {
       <HidePresence />
       <Nav />
       <main id="main" tabIndex={-1} className="flex-1 pt-20 outline-none">
-        {/* Hero */}
         <section className="relative overflow-hidden bg-[#1f1f1f] px-6 pb-14 pt-20 text-white lg:pb-20 lg:pt-28">
           <div
             aria-hidden="true"
@@ -98,251 +80,97 @@ export default function BrandAmbassadorPage() {
             style={{
               width: "900px",
               height: "700px",
-              background:
-                "radial-gradient(closest-side, rgba(74,240,196,0.14), transparent 70%)",
+              background: "radial-gradient(closest-side, rgba(124,58,237,0.16), transparent 70%)",
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-5xl text-center">
-            <div className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/80">
-              <span className="h-2 w-2 rounded-full bg-[#4af0c4]" />
-              Probeer hem nu — dit is onze eigen Brand Presence.
-            </div>
-            <h1
-              className="mt-8 text-[28px] font-normal leading-[1.2] tracking-tight sm:text-[35px] lg:text-[32px]"
-              style={{ letterSpacing: "-0.95px" }}
+          <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
+            <Eyebrow dark>Proof of capability · Brand Presence</Eyebrow>
+            <H1 dark>Een AI-gesprekspartner die zegt dat hij AI is.</H1>
+            <Lead dark className="mx-auto">
+              Dit is een werkende demo van wat MAISON BLNDR bouwt, naast het beheer van webshops.
+              Het is niet het hoofdproduct. Het laat zien hoe een AI-aanwezigheid op een website
+              eruit kan zien, met stem, zonder te doen alsof het een mens is.
+            </Lead>
+
+            <div
+              role="note"
+              className="mx-auto mt-2 max-w-2xl border border-[#8ea6e8]/40 bg-[#8ea6e8]/10 px-5 py-4 text-left text-sm leading-relaxed text-white/85"
             >
-              Je merk heeft een stem.
-              <br />
-              <span className="font-exposure">Die mag 24/7 beschikbaar zijn.</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Een Brand Presence is een AI op je site (of WhatsApp, of Teams) die antwoordt in
-              jouw tone-of-voice en je producten kent. Handig als je geen extra mensen wilt
-              inzetten voor standaardvragen.
-            </p>
-            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <strong className="font-semibold text-white">Je praat met een AI.</strong> De Ambassador
+              is een AI-model, geen mens. Antwoorden kunnen fouten bevatten. Voor afspraken en
+              prijzen praat je met MAISON BLNDR via een{" "}
+              <a href={BEHEERGESPREK_HREF} className="font-semibold text-[#8ea6e8] underline underline-offset-4">
+                beheergesprek
+              </a>
+              .
+            </div>
+
+            <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
               <a
                 href="#demo"
-                className="inline-flex items-center justify-center rounded-full bg-[#4af0c4] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#7cf5d3] hover:shadow-lg"
+                className="inline-flex items-center justify-center rounded-full bg-[#8ea6e8] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1] hover:shadow-lg"
               >
                 Bekijk de live demo →
               </a>
               <a
-                href="/strategiegesprek"
+                href="/beheer"
                 className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-4 text-sm font-medium text-white/80 transition-all hover:border-white/40 hover:text-white"
               >
-                Plan een gesprek
+                Terug naar beheer
               </a>
-            </div>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[11px] uppercase tracking-widest text-white/40">
-              <span>Live presence · 4 states</span>
-              <span aria-hidden="true">·</span>
-              <span>Voice · NL/EN</span>
-              <span aria-hidden="true">·</span>
-              <span>Imagine-this-is-yours</span>
-              <span aria-hidden="true">·</span>
-              <span>Twenty CRM sync</span>
             </div>
           </div>
         </section>
 
-        {/* Live demo widget — DE kern van deze pagina */}
         <section id="demo" className="bg-[#0b0b0d] px-4 pb-20 pt-12 sm:px-6 lg:pt-16">
           <div className="mx-auto max-w-6xl">
             <div className="mb-8 flex flex-col gap-3 text-center">
               <span className="text-xs uppercase tracking-widest text-white/50">Live demo</span>
-              <h2
-                className="text-[26px] font-normal leading-tight tracking-tight text-white sm:text-[32px]"
-                style={{ letterSpacing: "-0.95px" }}
-              >
-                Probeer het zelf — dit is onze eigen Brand Presence.
+              <h2 className="text-[26px] font-semibold leading-tight tracking-tight text-white sm:text-[32px]">
+                Probeer het zelf.
               </h2>
-              <p className="mx-auto max-w-xl text-sm text-white/55">
-                Dit is onze eigen setup. Vraag iets over diensten, prijzen of aanpak en kijk hoe
-                het voelt. Zo bouwen we het ook voor jou.
+              <p className="mx-auto max-w-xl text-sm text-white/60">
+                Vraag iets over MAISON BLNDR, beheer of aanpak. De Ambassador is een AI en zegt dat
+                ook zo.
               </p>
             </div>
             <AmbassadorWidget />
           </div>
         </section>
 
-        {/* "Waarom is dit geen chatbot?" — de drie beloftes achter de Liquid Presence */}
-        <section className="relative overflow-hidden bg-[#0b0b0d] px-6 py-20 text-white lg:py-28">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-            style={{
-              width: "720px",
-              height: "520px",
-              background:
-                "radial-gradient(closest-side, rgba(74,240,196,0.10), transparent 70%)",
-            }}
-          />
-
-          <div className="relative z-10 mx-auto max-w-6xl">
-            <div className="mx-auto mb-14 flex max-w-2xl flex-col items-center gap-4 text-center">
-              <span className="text-xs font-medium uppercase tracking-widest text-white/50">
-                Waarom is dit geen chatbot?
-              </span>
-              <h2
-                className="text-[26px] font-normal leading-[1.2] tracking-tight sm:text-[32px]"
-                style={{ letterSpacing: "-0.95px" }}
-              >
-                Wat dit anders maakt
-                <br />
-                <span className="font-exposure">dan een standaard chatbot.</span>
-              </h2>
-            </div>
-
-            <div className="grid gap-px bg-white/[0.06] sm:grid-cols-3">
-              {[
-                {
-                  nummer: "01",
-                  titel: "Geen avatar",
-                  kop: "Geen stockfoto, geen initialen-cirkel, geen robot-avatar.",
-                  body:
-                    "Een abstracte vorm op je pagina. Geen gezicht dat je merk moet representeren.",
-                },
-                {
-                  nummer: "02",
-                  titel: "Vier zichtbare modi",
-                  kop: "Je ziet wanneer hij luistert, denkt of antwoordt.",
-                  body:
-                    "De vorm verandert per fase. Geen wachtend bolletje met drie puntjes.",
-                },
-                {
-                  nummer: "03",
-                  titel: "Vloeibaar van merk",
-                  kop: "Vul je bedrijfsnaam in en kijk hoe het eruitziet.",
-                  body:
-                    "Kleur en toon passen zich live aan. Handig om te testen vóór je live gaat.",
-                },
-              ].map((item) => (
-                <article
-                  key={item.nummer}
-                  className="flex flex-col gap-4 bg-[#0b0b0d] p-8 transition-colors hover:bg-[#141416]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-white/40">{item.nummer}</span>
-                    <div className="h-px w-8 bg-white/20" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">{item.titel}</h3>
-                  <p className="text-sm font-medium text-white/90">{item.kop}</p>
-                  <p className="text-sm leading-relaxed text-white/60">{item.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <p className="mx-auto mt-10 max-w-2xl text-center text-xs text-white/45">
-              Ga terug naar de demo hierboven en kijk naar de vorm terwijl je een
-              vraag stelt — je ziet hem van <span className="text-white/75">gereed</span>{" "}
-              naar <span className="text-white/75">luistert</span> naar{" "}
-              <span className="text-white/75">denkt</span> naar{" "}
-              <span className="text-white/75">antwoordt</span> schakelen.
-            </p>
-          </div>
-        </section>
-
-        {/* Differentiators — "waarom anders" */}
         <section className="bg-white px-6 py-20 lg:py-28">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-16 flex flex-col gap-4">
-              <span className="text-xs font-medium uppercase tracking-widest text-[#575760]">
-                Wat de Ambassador concreet doet
-              </span>
+            <div className="mb-12 flex flex-col gap-4">
+              <Eyebrow>Wat je in de demo ziet</Eyebrow>
+              <H2 className="max-w-3xl">Vier keuzes, bewust gemaakt.</H2>
             </div>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              {differentiators.map((d) => (
-                <article
-                  key={d.nummer}
-                  className="group flex flex-col gap-4 border border-black/[0.06] bg-[#f2f3f5] p-8 transition-colors hover:bg-white"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-xs text-[#575760]/60">{d.nummer}</span>
-                    <div className="h-px w-8 bg-black/20 transition-all group-hover:w-16 group-hover:bg-black/40" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#1f1f1f]">{d.titel}</h3>
-                  <p className="text-base font-medium text-[#1f1f1f]">{d.kop}</p>
-                  <p className="text-sm leading-relaxed text-[#575760]">{d.body}</p>
+            <div className="grid gap-px bg-black/[0.08] md:grid-cols-2">
+              {wat.map((d) => (
+                <article key={d.nummer} className="flex flex-col gap-3 bg-white p-8">
+                  <span className="font-mono text-xs text-[#575760]">{d.nummer}</span>
+                  <h3 className="font-serif text-lg font-medium text-[#1f1f1f]">{d.titel}</h3>
+                  <p className="text-sm leading-relaxed text-[#575760]">{d.tekst}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Kanalen */}
-        <section className="bg-[#f2f3f5] px-6 py-20 lg:py-28">
-          <div className="mx-auto max-w-4xl">
-            <div className="mb-12 text-center">
-              <h2
-                className="text-[24px] font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-[29px] lg:text-[32px]"
-                style={{ letterSpacing: "-0.95px" }}
-              >
-                Eén kennisbase.
-                <br />
-                <span className="font-exposure">Drie kanalen.</span>
-              </h2>
+        <section className="bg-[#f2f3f5] px-6 py-20 lg:py-24">
+          <div className="mx-auto flex max-w-3xl flex-col items-start gap-5">
+            <Eyebrow>Past dit bij jouw bedrijf?</Eyebrow>
+            <H2>Eerst het beheer, daarna eventueel dit.</H2>
+            <Lead>
+              Een AI-gesprekspartner op je eigen site is een optie voor later, als je platform en
+              je data op orde zijn. Het hoort dan bij het onderdeel AI-workflows, met
+              dezelfde afspraken over rechten, goedkeuring en transparantie. Wat het kost en of
+              het zinvol is, hangt af van je situatie. Dat bespreek je met MAISON BLNDR.
+            </Lead>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <PrimaryLink href={BEHEERGESPREK_HREF}>Plan een beheergesprek</PrimaryLink>
+              <SecondaryLink href="/governance">Lees over governance</SecondaryLink>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {kanalen.map((ch) => (
-                <div key={ch.name} className="border border-black/[0.06] bg-white p-6">
-                  <h3 className="text-sm font-semibold text-[#1f1f1f]">{ch.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#575760]">{ch.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Pricing / timeline strip */}
-        <section className="bg-white px-6 py-20">
-          <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-3">
-            {[
-              { label: "Live binnen", value: "2 weken" },
-              { label: "Vanaf", value: "€3.000" },
-              { label: "Beheer", value: "All-in" },
-            ].map((item) => (
-              <div key={item.label} className="border-l-2 border-black/20 pl-5">
-                <span className="text-xs uppercase tracking-widest text-[#6b6b75]">
-                  {item.label}
-                </span>
-                <p className="mt-1 text-3xl font-bold text-[#1f1f1f]">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="bg-[#1f1f1f] px-6 py-20 text-white">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2
-              className="text-[24px] font-normal leading-[1.2] tracking-tight sm:text-[29px] lg:text-[32px]"
-              style={{ letterSpacing: "-0.95px" }}
-            >
-              Wil je een Brand Presence die
-              <br />
-              <span className="font-exposure">klinkt als jouw merk?</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70">
-              We bouwen hem op basis van jouw producten, diensten en tone-of-voice. Live binnen
-              twee weken.
-            </p>
-            <a
-              href="/strategiegesprek"
-              className="mt-8 inline-block rounded-full bg-[#4af0c4] px-10 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#7cf5d3] hover:shadow-lg"
-            >
-              Plan een gesprek →
-            </a>
           </div>
         </section>
       </main>

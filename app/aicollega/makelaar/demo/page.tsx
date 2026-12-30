@@ -23,7 +23,7 @@ const MAKELAAR_OPENING = {
 
 /**
  * Tenant-accent hue voor de demo. Navy/royal blue (220) — bewust ANDERS dan de
- * MAISON BLNDR mint (160). De Liquid Presence en alle UI-accenten gebruiken
+ * MAISON BLNDR-hue (270). De Liquid Presence en alle UI-accenten gebruiken
  * deze hue zodat de AI Collega visueel los staat van de eigen Brand Presence.
  */
 const MAKELAAR_HUE = 220;
@@ -84,7 +84,7 @@ export default function DemoPage() {
               specifieke system-prompt + first-message krijgt — dezelfde
               instructies als de tekst-chat, via session overrides op de
               gedeelde ElevenLabs ConvAI-agent.
-              accentHue=220 = navy blue, bewust anders dan de MAISON BLNDR mint. */}
+              accentHue=220 = navy blue, bewust anders dan de MAISON BLNDR-hue. */}
           <AmbassadorWidget
             chatEndpoint="/api/aicollega/makelaar/chat"
             voiceSessionEndpoint="/api/aicollega/makelaar/voice-session?tenantId=demo-makelaar-01"

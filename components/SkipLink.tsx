@@ -8,7 +8,7 @@ export default function SkipLink() {
   return (
     <Link
       href="#main"
-      className="mb-skip-link rounded-lg bg-[#1f1f1f] px-4 py-3 text-sm font-semibold text-white shadow-lg outline-none ring-[#4af0c4] focus-visible:ring-2 focus-visible:ring-offset-2"
+      className="mb-skip-link rounded-lg bg-[#1f1f1f] px-4 py-3 text-sm font-semibold text-white shadow-lg outline-none ring-[#8ea6e8] focus-visible:ring-2 focus-visible:ring-offset-2"
     >
       Naar hoofdinhoud
     </Link>

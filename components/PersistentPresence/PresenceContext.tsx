@@ -113,6 +113,7 @@ export function PresenceProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initiële sync met matchMedia
     setReduceMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
     mq.addEventListener("change", handler);

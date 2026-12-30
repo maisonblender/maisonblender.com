@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import type { ScanAntwoorden, ScanResultaat, LeadGegevens } from "@/lib/quickscan/types";
-import StrategiegesprekModal from "@/components/StrategiegesprekModal";
+import BeheergesprekModal from "@/components/BeheergesprekModal";
 import { safeInlineMarkdown } from "@/lib/security/escape";
 
 const SCORE_LABELS = {
@@ -329,9 +329,9 @@ function ActieplanVerzender({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-bold text-lg mb-2 text-[#1f1f1f]">AI Kansenkaart onderweg!</h3>
+        <h3 className="font-bold text-lg mb-2 text-[#1f1f1f]">Overzicht onderweg!</h3>
         <p className="text-[#575760] text-sm">
-          Controleer je inbox op <strong>{lead.email}</strong>. Je ontvangt de AI Kansenkaart binnen enkele minuten.
+          Controleer je inbox op <strong>{lead.email}</strong>. Je ontvangt het overzicht binnen enkele minuten.
         </p>
       </div>
     );
@@ -356,11 +356,11 @@ function ActieplanVerzender({
             Actieplan genereren...
           </>
         ) : (
-          "Stuur mij de AI Kansenkaart"
+          "Stuur mij het overzicht"
         )}
       </button>
       <p className="text-xs text-[#b2b2be] text-center">
-        Geen spam. Je ontvangt alleen de kansenkaart en een eventuele follow-up van MAISON BLNDR.
+        Geen spam. Je ontvangt alleen het overzicht en een eventuele follow-up van MAISON BLNDR.
       </p>
     </div>
   );
@@ -478,15 +478,15 @@ export default function ResultatenDashboard() {
 
   return (
     <div className="min-h-screen bg-[#f2f3f5]">
-      <StrategiegesprekModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <BeheergesprekModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
       {/* Header */}
       <header className="bg-white border-b border-black/[0.06] px-6 py-4">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href="/" className="text-lg font-bold text-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2">
+          <Link href="/" className="text-lg font-bold text-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2">
             MAISON BLNDR
           </Link>
-          <span className="text-[#575760] text-sm">AI Quickscan Resultaten</span>
+          <span className="text-[#575760] text-sm">Intake-resultaten</span>
         </div>
       </header>
 
@@ -506,7 +506,7 @@ export default function ResultatenDashboard() {
               <div className={`inline-flex items-center gap-2 ${scoreMeta.bg} ${scoreMeta.kleur} px-3 py-1 rounded-full text-sm font-semibold mb-3`}>
                 <span>{scoreMeta.label}</span>
               </div>
-              <h1 className="text-2xl font-bold text-[#1f1f1f] mb-2">AI Readiness Score{lead?.bedrijf ? ` voor ${lead.bedrijf}` : ""}</h1>
+              <h1 className="text-2xl font-bold text-[#1f1f1f] mb-2">Intake-score{lead?.bedrijf ? ` voor ${lead.bedrijf}` : ""}</h1>
               <p className="text-[#575760] mb-4">{resultaat.scoreBeschrijving}</p>
               <div className="flex flex-wrap gap-4 justify-center md:justify-start">
                 <div className="text-center">
@@ -594,7 +594,7 @@ export default function ResultatenDashboard() {
           transition={{ delay: 0.2 }}
           className="bg-white rounded-2xl p-8 shadow-sm border border-black/[0.06]"
         >
-          <h2 className="font-bold text-lg mb-6 text-[#1f1f1f]">Top AI-kansen voor {lead?.bedrijf || "jouw bedrijf"}</h2>
+          <h2 className="font-bold text-lg mb-6 text-[#1f1f1f]">Eerste verbeterpunten voor {lead?.bedrijf || "jouw bedrijf"}</h2>
           <div className="space-y-4">
             {resultaat.topKansen.map((kans, i) => (
               <div key={kans.functie} className="flex items-start gap-4 p-4 bg-[#f2f3f5] rounded-xl">
@@ -657,7 +657,7 @@ export default function ResultatenDashboard() {
           <div className="max-w-lg mx-auto">
             <div className="text-center mb-6">
               <h2 className="text-xl font-bold mb-2 text-white">
-                Ontvang jouw AI Kansenkaart per e-mail
+                Ontvang jouw Beheer & Governance-overzicht per e-mail
               </h2>
               <p className="text-white/60 text-sm">
                 Een actieplan op maat met 90-dagen roadmap, ROI-berekening,
@@ -691,7 +691,7 @@ export default function ResultatenDashboard() {
             onClick={() => setModalOpen(true)}
             className="inline-flex items-center gap-2 rounded-full bg-[#1f1f1f] text-white font-semibold px-6 py-3 hover:bg-[#3a3a42] transition-colors"
           >
-            Plan gratis strategiegesprek
+            Plan een beheergesprek
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>

@@ -178,8 +178,7 @@ export default function ToegankelijkheidsverklaringPage() {
 
             <section className="space-y-3 border-t border-black/[0.08] pt-8">
               <p className="text-sm text-[#575760]">
-                Ondertekening: namens MAISON BLNDR — verantwoordelijk voor deze verklaring:{" "}
-                <strong className="text-[#1f1f1f]">Karl</strong>, {EVALUATION_DATE}.
+                Ondertekening: <strong className="text-[#1f1f1f]">MAISON BLNDR</strong>, verantwoordelijk voor deze verklaring, {EVALUATION_DATE}.
               </p>
             </section>
             </div>
