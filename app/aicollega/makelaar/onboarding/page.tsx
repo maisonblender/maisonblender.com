@@ -45,8 +45,8 @@ export default function OnboardingPage() {
 
         <p className="text-xs text-[#575760] mt-6">
           Vragen? Bel{" "}
-          <a href="tel:+31462004035" className="underline">
-            046 200 4035
+          <a href="tel:+31462075060" className="underline">
+            046 207 5060
           </a>{" "}
           of mail{" "}
           <a href="mailto:info@maisonblender.com" className="underline">

@@ -34,10 +34,10 @@ export default function Contact() {
                   Telefoon
                 </span>
                 <a
-                  href="tel:+31462004035"
+                  href="tel:+31462075060"
                   className="text-white hover:text-white/70 transition-colors"
                 >
-                  +31 (0)46 200 4035
+                  +31 (0)46 207 5060
                 </a>
               </div>
               <div className="flex flex-col gap-1.5">

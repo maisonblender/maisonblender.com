@@ -90,6 +90,12 @@ export default function CookieBanner() {
     const consent: CookieConsent = { necessary: true, analytics: analyticsVal, marketing: marketingVal };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
     updateGtagConsent(analyticsVal, marketingVal);
+    // De initiële page_view is al cookieloos verstuurd (consent kwam na wait_for_update),
+    // dus zonder deze hit mist GA landingspagina en bron van bezoekers die accepteren.
+    if (analyticsVal) {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", "page_view");
+    }
     setVisible(false);
   }
 

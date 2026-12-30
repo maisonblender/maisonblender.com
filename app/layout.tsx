@@ -81,7 +81,7 @@ const jsonLd = {
         "MAISON BLNDR bouwt custom AI-agents, workflow-automatisering en intelligente software voor ambitieuze bedrijven in het MKB. Gespecialiseerd in AI-chatbots, procesautomatisering, RPA en maatwerksoftware.",
       foundingDate: "2024",
       email: "info@maisonblender.com",
-      telephone: "+31462004035",
+      telephone: "+31462075060",
       vatID: "NL001832932B87",
       address: {
         "@type": "PostalAddress",

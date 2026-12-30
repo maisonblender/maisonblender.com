@@ -76,6 +76,15 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // Legacy URL's die nog in Google staan (oude Applemooz-site).
+  async redirects() {
+    return [
+      { source: "/applemooz/:path*", destination: "/", permanent: true },
+      { source: "/bedankt", destination: "/", permanent: true },
+      { source: "/algemene-voorwaarden", destination: "/privacybeleid", permanent: true },
+    ];
+  },
+
   /**
    * Domain rewrites voor de AI Collega product-sites.
    * Registreer deze domeinen als Vercel Custom Domains — ze wijzen
