@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ResultatenDashboard from "./ResultatenDashboard";
 
 export const metadata: Metadata = {
-  title: "Jouw AI Resultaten | MAISON BLNDR",
-  description: "Jouw persoonlijke AI Readiness Score en aanbevelingen.",
+  title: "Jouw intake-resultaten | MAISON BLNDR",
+  description: "Jouw persoonlijke intake-score en aanbevelingen.",
   robots: { index: false, follow: false },
 };
 

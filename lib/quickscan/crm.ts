@@ -249,10 +249,10 @@ function bouwScanSamenvatting(
   const urgentie = antwoorden.urgentie ? `${antwoorden.urgentie}/10` : "niet opgegeven";
   const risico = antwoorden.risicoOngecontroleerdAi ? `${antwoorden.risicoOngecontroleerdAi}/10` : "niet opgegeven";
 
-  return `# AI Readiness Intake — ${datum}
+  return `# Beheer & Governance Intake — ${datum}
 
 ## Resultaat
-- **AI Readiness Score:** ${resultaat.aiReadinessScore}/100 — ${SCORE_LABELS[resultaat.scoreLabel] ?? resultaat.scoreLabel}
+- **Intake-score:** ${resultaat.aiReadinessScore}/100 — ${SCORE_LABELS[resultaat.scoreLabel] ?? resultaat.scoreLabel}
 - **Benchmark:** beter dan ${resultaat.benchmarkPercentiel}% van de sector (sectorgemiddelde: ${resultaat.sectorBenchmark}/100)
 - **ROI potentieel:** €${resultaat.roiTotaal.toLocaleString("nl-NL")}/jaar
 - **Tijdsbesparing:** ${resultaat.tijdsbesparingTotaal} uur/week
@@ -679,7 +679,7 @@ export async function pushLeadToTwenty(
     await maakNoteEnKoppel(
       baseUrl,
       apiKey,
-      `AI Readiness Intake — Score ${resultaat.aiReadinessScore}/100 — ${lead.bedrijf}`,
+      `Beheer & Governance Intake — Score ${resultaat.aiReadinessScore}/100 — ${lead.bedrijf}`,
       bouwScanSamenvatting(lead, antwoorden, resultaat),
       personId,
       companyId

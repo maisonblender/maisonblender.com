@@ -1,245 +1,137 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import {
+  PageShell,
+  PageHero,
+  Section,
+  Eyebrow,
+  H2,
+  Lead,
+  CheckList,
+  CtaBand,
+  PrimaryLink,
+  SecondaryLink,
+  BEHEERGESPREK_HREF,
+} from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "Team | MAISON BLNDR",
+  title: "Over Karl: één specialist, direct contact | MAISON BLNDR",
   description:
-    "Eén vaste contactpersoon. Een volledig geoutilleerd bureau. Karl Dreissen is je aanspreekpunt van eerste gesprek tot beheer.",
+    "MAISON BLNDR is een eenmanszaak. Je praat met Karl Dreissen. Hij bouwt en beheert ook. Geen overdracht, geen accountmanager, eerlijk over wat past en wat niet.",
   alternates: { canonical: "https://maisonblender.com/team" },
   openGraph: {
-    title: "Team | MAISON BLNDR",
-    description:
-      "Eén vaste contactpersoon. Een volledig geoutilleerd bureau. Karl Dreissen is je aanspreekpunt van eerste gesprek tot beheer.",
+    title: "Over Karl | MAISON BLNDR",
+    description: "Je praat met Karl. Hij bouwt en beheert ook.",
     url: "https://maisonblender.com/team",
   },
 };
 
-const capaciteiten = [
-  {
-    titel: "Brand strategy",
-    beschrijving: "Merkpositionering, tone-of-voice, concurrentieanalyse en go-to-market strategie.",
-  },
-  {
-    titel: "Copywriting",
-    beschrijving: "Website-copy, diensten- en landingspagina's, e-mailcampagnes en advertentieteksten.",
-  },
-  {
-    titel: "Grafisch ontwerp",
-    beschrijving: "Visuele identiteit, ontwerpsystemen, marketing- en campagnemateriaal.",
-  },
-  {
-    titel: "E-commerce development",
-    beschrijving: "Shopify en headless commerce — bouw, optimalisatie en conversieverbeteringen.",
-  },
-  {
-    titel: "SEO",
-    beschrijving: "Technische SEO, contentstrategie op zoekintentie, structuur en indexering.",
-  },
-  {
-    titel: "Performance marketing",
-    beschrijving: "Google Ads, Meta en LinkedIn — campagnebeheer, testing en optimalisatie.",
-  },
-  {
-    titel: "Social media",
-    beschrijving: "Kanaalbeheer, contentstrategie en community management per platform.",
-  },
-  {
-    titel: "AI visuele content",
-    beschrijving: "Beeldgeneratie en videoproductie via AI-tools, aangestuurd vanuit creatief concept.",
-  },
+const doetWel = [
+  "Beheer van webshops en MKB-platforms op Shopify, WordPress/WooCommerce en maatwerk",
+  "Catalogus- en checkoutcontrole voor agentic readiness",
+  "Kleine, begrensde AI-workflows bouwen en beheren, met menselijke goedkeuring",
+  "Praktische afspraken over rechten, logging, dataroutes en transparantie",
+];
+
+const doetNiet = [
+  "24/7 support of ploegendienst: er is één persoon",
+  "Juridisch advies, certificering of formele audits",
+  "Grote bouwprojecten met een team van tientallen mensen",
+  "Eenmalig een website opleveren en dan verdwijnen: dit werk draait om beheer",
 ];
 
 export default function TeamPage() {
   return (
-    <>
-      <Nav />
-      <main id="main" tabIndex={-1} className="flex-1 pt-20 outline-none">
-        {/* Hero */}
-        <section className="relative bg-[#1f1f1f] px-6 py-28 text-white overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-white/80 mb-8">
-              Team
-            </div>
-            <h1
-              className="text-[32px] font-normal leading-[1.15] tracking-tight sm:text-[42px] lg:text-[52px] mb-6"
-              style={{ letterSpacing: "-0.95px" }}
+    <PageShell>
+      <PageHero
+        eyebrow="Over Karl"
+        title="Je praat met Karl. Hij bouwt en beheert ook."
+        lead="MAISON BLNDR is een eenmanszaak in Sittard. Dat betekent dat degene die je beheergesprek voert, ook je shop beheert. Geen accountmanager, geen overdracht, geen ticket dat langs drie mensen gaat."
+      >
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <PrimaryLink href={BEHEERGESPREK_HREF} onDark>
+            Plan een beheergesprek
+          </PrimaryLink>
+          <SecondaryLink href="tel:+31462075060" onDark>
+            Bel +31 (0)46 207 5060
+          </SecondaryLink>
+        </div>
+      </PageHero>
+
+      <Section tone="white">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="flex items-start gap-5">
+            <div
+              aria-hidden="true"
+              className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#f2f3f5] text-xl font-semibold tracking-wide text-[#575760]"
             >
-              Eén vaste contactpersoon.
-              <br />
-              <span className="font-exposure">Een volledig geoutilleerd bureau.</span>
-            </h1>
-            <p className="text-base leading-relaxed text-white/70 sm:text-lg max-w-2xl mx-auto">
-              Je praat met Karl. Hij bouwt ook. Voor copy, design, ads en campagnes zet hij
-              gespecialiseerde AI-workflows en vaste freelancers in, maar jij hebt één aanspreekpunt.
+              KD
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight text-[#1f1f1f]">Karl Dreissen</h2>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#2b4a9c]">
+                Eigenaar, MAISON BLNDR
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 leading-relaxed text-[#575760]">
+            <p>
+              Karl werkt al ruim dertig jaar in webdevelopment en marketingtechnologie. Bij
+              MAISON BLNDR bouwt en beheert hij webshops en platforms, en de AI-workflows die
+              daaromheen draaien. Hij werkt onder meer met Shopify, WordPress, Next.js, n8n en
+              modellen van Anthropic en OpenAI.
+            </p>
+            <p>
+              Hij is ook degene die je belt, die je maandelijkse overzicht schrijft en die een
+              storing oplost. Dat maakt de lijnen kort. Het betekent ook dat er grenzen zijn aan
+              wat één persoon kan, en daar is hij liever eerlijk over dan optimistisch.
             </p>
           </div>
-        </section>
+        </div>
+      </Section>
 
-        {/* Karl profiel */}
-        <section className="px-6 py-20 lg:py-28 bg-white">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-medium uppercase tracking-widest text-[#575760] mb-8">Het team</p>
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-12 max-w-3xl">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-[#f2f3f5] text-xl font-semibold tracking-wide text-[#575760]">
-                KD
-              </div>
-              <div className="flex flex-col gap-4">
-                <div>
-                  <h2 className="text-xl font-bold text-[#1f1f1f]">Karl Dreissen</h2>
-                  <p className="mt-1 text-xs font-medium uppercase tracking-widest text-[#575760]">
-                    AI Engineer
-                  </p>
-                </div>
-                <p className="text-[#575760] leading-relaxed">
-                  Karl bouwt de AI-agents en automatiseringsarchitectuur die bij de meeste projecten de
-                  kern vormen. Hij werkt o.a. met LangGraph, n8n en Anthropic Claude, en heeft meer dan
-                  drie decennia ervaring in webdevelopment en marketingtechnologie.
-                </p>
-                <p className="text-[#575760] leading-relaxed">
-                  Als iets technisch complex is maar simpel moet werken, is hij degene die dat oplost.
-                  Hij is ook het gezicht van MAISON BLNDR in klantgesprekken — je weet altijd met wie
-                  je praat, en die persoon is ook degene die bouwt.
-                </p>
-              </div>
-            </div>
+      <Section tone="light">
+        <div className="mb-12 flex flex-col gap-4">
+          <Eyebrow>Eerlijk over scope</Eyebrow>
+          <H2 className="max-w-3xl">Wat wel en niet bij één specialist past.</H2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-5 border border-black/[0.06] bg-white p-8">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#1f1f1f]">Doet MAISON BLNDR</h3>
+            <CheckList items={doetWel} />
           </div>
-        </section>
-
-        {/* Hoe we werken */}
-        <section className="px-6 py-20 lg:py-28 bg-[#f2f3f5]">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 flex flex-col gap-3">
-              <p className="text-xs font-medium uppercase tracking-widest text-[#575760]">Hoe we werken</p>
-              <h2
-                className="text-[24px] font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-[29px] lg:text-[26px]"
-                style={{ letterSpacing: "-0.95px" }}
-              >
-                Gespecialiseerde AI-agents.
-                <br />
-                <span className="font-exposure">Menselijke specialisten waar het telt.</span>
-              </h2>
-              <p className="max-w-2xl text-[#575760] leading-relaxed">
-                Per vakgebied (copy, SEO, ads, design) draaien we workflows met AI, onder Karl&apos;s
-                regie. Hij checkt alles voordat het live gaat. Voor fotografie op locatie, zware
-                merkstrategie of fysieke productie schakelen we vaste freelancers in.
-              </p>
-              <p className="max-w-2xl text-[#575760] leading-relaxed">
-                Daardoor kunnen we sneller schakelen dan een bureau dat voor elk onderdeel een
-                aparte afdeling heeft, zonder dat je enterprise-budgetten nodig hebt.
-              </p>
-            </div>
-
-            {/* Capaciteiten */}
-            <div className="mb-4">
-              <p className="text-xs font-medium uppercase tracking-widest text-[#575760] mb-6">
-                Beschikbare capaciteiten
-              </p>
-            </div>
-            <div className="grid gap-px bg-black/[0.06] sm:grid-cols-2 lg:grid-cols-4">
-              {capaciteiten.map((cap) => (
-                <div key={cap.titel} className="bg-white p-6 flex flex-col gap-2">
-                  <h3 className="text-sm font-bold text-[#1f1f1f]">{cap.titel}</h3>
-                  <p className="text-sm leading-relaxed text-[#575760]">{cap.beschrijving}</p>
-                </div>
+          <div className="flex flex-col gap-5 border border-black/[0.06] bg-white p-8">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#1f1f1f]">Doet MAISON BLNDR niet</h3>
+            <ul className="flex flex-col gap-3 text-sm leading-relaxed text-[#575760]">
+              {doetNiet.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-[#575760]" />
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </section>
+        </div>
+      </Section>
 
-        {/* Transparantie */}
-        <section className="px-6 py-20 lg:py-28 bg-white">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-              <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-3">
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#575760]">
-                    Hoe we dit zien
-                  </p>
-                  <h2
-                    className="text-[24px] font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-[29px] lg:text-[26px]"
-                    style={{ letterSpacing: "-0.95px" }}
-                  >
-                    We zijn transparant over hoe we werken.
-                    <br />
-                    <span className="font-exposure">Bewust.</span>
-                  </h2>
-                </div>
-                <p className="text-[#575760] leading-relaxed">
-                  We zijn een van de eerste bureaus in Nederland die AI-agents structureel inzet als
-                  onderdeel van de dienstverlening — niet als experiment, maar als werkwijze. We vinden
-                  dat klanten dat mogen weten.
-                </p>
-                <p className="text-[#575760] leading-relaxed">
-                  Wat dat in de praktijk betekent: je krijgt snellere doorlooptijden, consistentere
-                  output en lagere kosten dan bij een bureau dat voor elk vakgebied een fulltime
-                  medewerker in dienst heeft. Wat je niet inlevert is kwaliteit of controle — Karl
-                  beoordeelt en is verantwoordelijk voor elk resultaat dat de deur uit gaat.
-                </p>
-                <p className="text-[#575760] leading-relaxed">
-                  Wil je precies weten hoe dat werkt voor jouw project? Dat leggen we graag uit in
-                  een gesprek.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-3">
-                  <p className="text-xs font-medium uppercase tracking-widest text-[#575760]">
-                    Menselijk vakwerk waar het telt
-                  </p>
-                  <h2
-                    className="text-[24px] font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-[29px] lg:text-[26px]"
-                    style={{ letterSpacing: "-0.95px" }}
-                  >
-                    Een vast netwerk van
-                    <br />
-                    <span className="font-exposure">freelance specialisten.</span>
-                  </h2>
-                </div>
-                <p className="text-[#575760] leading-relaxed">
-                  Voor projecten waarbij menselijk vakwerk onvervangbaar is — live fotografie,
-                  complexe merkstrategie, campagneproductie met fysieke componenten — werken we
-                  samen met een vaste groep partners. Zij worden door Karl geselecteerd en
-                  aangestuurd, en vallen onder dezelfde kwaliteitseisen als de rest van het werk.
-                </p>
-              </div>
-            </div>
+      <Section tone="dark">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <div className="flex flex-col gap-4">
+            <Eyebrow dark>De keerzijde</Eyebrow>
+            <H2 dark>Bereikbaarheid bij afwezigheid.</H2>
           </div>
-        </section>
+          <Lead dark>
+            Eén persoon is op vakantie, ziek of bezet. Dat is het eerlijke nadeel van een
+            eenmanszaak. Hoe afwezigheid en overdracht worden geregeld, bespreken we in het
+            beheergesprek en leggen we vast voordat je iets tekent. Zo weet je vooraf waar je aan
+            toe bent.
+          </Lead>
+        </div>
+      </Section>
 
-        {/* CTA */}
-        <section className="px-6 py-20 bg-[#1f1f1f] text-white">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2
-              className="text-[24px] font-normal leading-[1.2] tracking-tight sm:text-[29px] lg:text-[26px] mb-4"
-              style={{ letterSpacing: "-0.95px" }}
-            >
-              Benieuwd hoe we jouw project
-              <br />
-              <span className="font-exposure">aanpakken?</span>
-            </h2>
-            <p className="text-base leading-relaxed text-white/70 mb-8 max-w-xl mx-auto">
-              Plan een gratis gesprek van 30 minuten. Je spreekt direct met Karl — niet een
-              accountmanager, niet een AI.
-            </p>
-            <Link
-              href="/strategiegesprek"
-              className="inline-block rounded-full bg-[#22c55e] px-10 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a] hover:shadow-lg"
-            >
-              Plan een strategiegesprek →
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+      <CtaBand
+        title="Een eerste gesprek, direct met Karl."
+        text="30 minuten, geen accountmanager en geen verplichting. Je hoort of beheer bij jouw situatie past."
+      />
+    </PageShell>
   );
 }

@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Exposure-20';
-  font-style: normal;
-  font-weight: 400;
-  src: url('/fonts/ExposureTrial-20.otf') format('opentype');
-  font-display: swap;
-}
-
 :root {
   --background: #f2f3f5;
   --foreground: #1f1f1f;
@@ -19,8 +11,8 @@
   --surface: #ffffff;
   --surface-2: #ecedf0;
   --border: rgba(0, 0, 0, 0.08);
-  --accent: #4af0c4;
-  --accent-text: #0a7a5c;
+  --accent: #8ea6e8;
+  --accent-text: #2b4a9c;
   --dark-section: #2c3e50;
 }
 
@@ -29,7 +21,6 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter);
-  --font-exposure: 'Exposure-20', sans-serif;
 }
 
 html {
@@ -108,10 +99,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-exposure {
-  font-family: 'Exposure-20', Inter, sans-serif;
-}
-
 ::selection {
   background: var(--accent);
   color: var(--foreground);
@@ -149,7 +136,7 @@ body {
   isolation: isolate;
 }
 
-/* Curved-edge gradient border — bright top-left → mint mid → dark bottom-right */
+/* Curved-edge gradient border — bright top-left → accent mid → dark bottom-right */
 .liquid-glass-light::before {
   content: "";
   position: absolute;
@@ -160,7 +147,7 @@ body {
     140deg,
     rgba(255, 255, 255, 0.95) 0%,
     rgba(255, 255, 255, 0.5) 22%,
-    rgba(74, 240, 196, 0.45) 48%,
+    rgba(142, 166, 232, 0.45) 48%,
     rgba(255, 255, 255, 0.1) 72%,
     rgba(0, 0, 0, 0.12) 100%
   );
@@ -225,11 +212,11 @@ body {
 @keyframes mbAmbassadorHintPulse {
   0%, 100% {
     opacity: 0.78;
-    box-shadow: 0 0 0 0 rgba(74, 240, 196, 0);
+    box-shadow: 0 0 0 0 rgba(142, 166, 232, 0);
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 0 4px rgba(74, 240, 196, 0.12);
+    box-shadow: 0 0 0 4px rgba(142, 166, 232, 0.12);
   }
 }
 
@@ -238,8 +225,8 @@ body {
    Alle anchors die door de linkifier worden gegenereerd krijgen
    class `mb-prose-link`. Twee varianten:
      1. Default (light surfaces): WCAG AA-compliant donkergroene
-        tekst — gebruikt var(--accent-text) = #0a7a5c.
-     2. `.mb-prose-on-dark` context: helder mint voor zichtbaarheid
+        tekst — gebruikt var(--accent-text) = #2b4a9c.
+     2. `.mb-prose-on-dark` context: helder accentblauw voor zichtbaarheid
         op donkere backgrounds (chat-bubbles, ambassador-widget).
    ───────────────────────────────────────────────────────────── */
 .mb-prose-link {
@@ -253,18 +240,18 @@ body {
 }
 
 .mb-prose-link:hover {
-  color: #065c44;
+  color: #1e3578;
   text-decoration-color: currentColor;
 }
 
 .mb-prose-on-dark .mb-prose-link {
-  color: #4af0c4;
-  text-decoration-color: rgba(74, 240, 196, 0.4);
+  color: #8ea6e8;
+  text-decoration-color: rgba(142, 166, 232, 0.4);
 }
 
 .mb-prose-on-dark .mb-prose-link:hover {
-  color: #7cf5d3;
-  text-decoration-color: #4af0c4;
+  color: #b3c3f1;
+  text-decoration-color: #8ea6e8;
 }
 
 /* ------------------------------------------------------------------------

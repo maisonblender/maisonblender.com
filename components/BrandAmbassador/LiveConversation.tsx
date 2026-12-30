@@ -548,15 +548,15 @@ export default function LiveConversation({
           >
             {brand ? (
               <>
-                Praat live met de <span className="font-exposure">{brand.name}</span> Ambassador
+                Praat live met de <span className="font-semibold">{brand.name}</span> Ambassador
               </>
             ) : brandName ? (
               <>
-                Praat live met de <span className="font-exposure">{personaLabel}</span> van {brandName}
+                Praat live met de <span className="font-semibold">{personaLabel}</span> van {brandName}
               </>
             ) : (
               <>
-                Praat live met onze <span className="font-exposure">Ambassador</span>
+                Praat live met onze <span className="font-semibold">Ambassador</span>
               </>
             )}
           </h2>

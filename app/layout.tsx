@@ -13,36 +13,37 @@ const inter = Inter({
   display: "swap",
 });
 
+const SITE_TITLE = "MAISON BLNDR · AI & Commerce Beheer voor webshops en MKB";
+const SITE_DESCRIPTION =
+  "AI & Commerce Beheer voor webshops en MKB-platforms: platform, agentic readiness, AI-workflows, security en governance voor een vast bedrag per maand. Je praat met Karl. Hij bouwt en beheert ook.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://maisonblender.com"),
-  title: "MAISON BLNDR · Custom AI-agents & Procesautomatisering voor het MKB",
-  description:
-    "Custom AI-agents en procesautomatisering voor het MKB. MAISON BLNDR bouwt werkende systemen, vaak live binnen vier weken. Start de gratis AI Readiness Intake.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
-    "AI consultant Limburg",
-    "AI bureau Sittard",
-    "kunstmatige intelligentie bureau",
-    "AI automatisering",
-    "custom AI agents",
-    "workflow automatisering",
     "MAISON BLNDR",
-    "AI bureau Nederland",
-    "procesautomatisering MKB",
-    "AI chatbot bedrijf",
-    "RPA automatisering",
-    "AI strategie consultancy",
-    "digitale transformatie Limburg",
-    "AI implementatie",
-    "intelligente automatisering",
+    "webshop beheer",
+    "Shopify beheer",
+    "WooCommerce beheer",
+    "e-commerce beheer MKB",
+    "agentic commerce",
+    "Shopify UCP",
+    "agentic readiness",
+    "productdata kwaliteit",
+    "AI-workflows beheer",
+    "AI governance MKB",
+    "EU AI Act artikel 50",
+    "webshop onderhoud Sittard",
   ],
   authors: [{ name: "MAISON BLNDR", url: "https://maisonblender.com" }],
   alternates: {
     canonical: "https://maisonblender.com",
   },
   openGraph: {
-    title: "MAISON BLNDR - Custom AI-agents & Procesautomatisering voor het MKB",
+    title: SITE_TITLE,
     description:
-      "Werkende AI-agents en automatisering voor het MKB. Gevestigd in Sittard, actief door heel Nederland.",
+      "Vast maandbedrag voor het beheer van je webshop of platform, inclusief agentic readiness, AI-workflows en praktische governance. Gevestigd in Sittard, actief door heel Nederland.",
     url: "https://maisonblender.com",
     siteName: "MAISON BLNDR",
     locale: "nl_NL",
@@ -51,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MAISON BLNDR - Custom AI-agents & Procesautomatisering voor het MKB",
+    title: SITE_TITLE,
     description:
-      "Werkende AI-agents en procesautomatisering voor het MKB. Geen data-scientist nodig. Van AI Impact Scan tot live systeem.",
+      "Beheer van webshops en MKB-platforms voor een vast bedrag per maand. Eén aanspreekpunt: Karl.",
   },
   robots: {
     index: true,
@@ -68,6 +69,37 @@ export const metadata: Metadata = {
   },
 };
 
+const pillarServices = [
+  {
+    id: "platform",
+    name: "Platformbeheer voor webshops",
+    description:
+      "Maandelijks beheer van Shopify, WordPress/WooCommerce of een eigen platform: updates, beveiligingspatches, back-ups, monitoring en kleine aanpassingen.",
+    serviceType: "Webshop- en platformbeheer",
+  },
+  {
+    id: "agentic-readiness",
+    name: "Agentic Readiness",
+    description:
+      "Maandelijkse controle of AI-agents een shop kunnen lezen en afrekenen: catalogus- en productdatakwaliteit, checkout- en feed-integriteit en de status van UCP en Shop MCP.",
+    serviceType: "Agentic commerce monitoring",
+  },
+  {
+    id: "ai-workflows",
+    name: "Beheer van AI-workflows",
+    description:
+      "Beheer van kleine, begrensde AI-workflows voor webshops en MKB, met menselijke goedkeuring waar dat ertoe doet.",
+    serviceType: "AI-workflowbeheer",
+  },
+  {
+    id: "governance-security",
+    name: "Governance & Security",
+    description:
+      "Praktische afspraken over rechten, goedkeuring, logging, dataroutes en transparantie (EU AI Act art. 50). Geen juridisch advies.",
+    serviceType: "Praktische AI-governance en security",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -78,8 +110,9 @@ const jsonLd = {
       url: "https://maisonblender.com",
       logo: "https://maisonblender.com/maison-blender-logo-black.svg",
       description:
-        "MAISON BLNDR bouwt custom AI-agents, workflow-automatisering en intelligente software voor ambitieuze bedrijven in het MKB. Gespecialiseerd in AI-chatbots, procesautomatisering, RPA en maatwerksoftware.",
+        "MAISON BLNDR is een eenmanszaak in Sittard die webshops en MKB-platforms beheert voor een vast bedrag per maand: platform, agentic readiness, AI-workflows, security en governance.",
       foundingDate: "2024",
+      founder: { "@type": "Person", name: "Karl Dreissen" },
       email: "info@maisonblender.com",
       telephone: "+31462075060",
       vatID: "NL001832932B87",
@@ -97,20 +130,13 @@ const jsonLd = {
         longitude: 5.8727,
       },
       areaServed: [
+        { "@type": "Country", name: "Nederland" },
         {
           "@type": "State",
           name: "Limburg",
           sameAs: "https://en.wikipedia.org/wiki/Limburg_(Netherlands)",
         },
-        { "@type": "Country", name: "Nederland" },
         { "@type": "City", name: "Sittard" },
-        { "@type": "City", name: "Geleen" },
-        { "@type": "City", name: "Maastricht" },
-        { "@type": "City", name: "Heerlen" },
-        { "@type": "City", name: "Roermond" },
-        { "@type": "City", name: "Venlo" },
-        { "@type": "City", name: "Beek" },
-        { "@type": "City", name: "Stein" },
       ],
       openingHoursSpecification: [
         {
@@ -121,54 +147,37 @@ const jsonLd = {
         },
       ],
       knowsAbout: [
-        "Artificial Intelligence",
-        "Kunstmatige intelligentie",
-        "Machine Learning",
-        "AI Agents",
-        "AI-agenten",
-        "Process Automation",
-        "Procesautomatisering",
-        "Robotic Process Automation",
-        "Large Language Models",
-        "Taalmodellen",
-        "Workflow Orchestration",
-        "Workflowautomatisering",
-        "Conversational AI",
-        "Conversationele AI",
-        "RAG Systems",
-        "Business Intelligence",
-        "Bedrijfsintelligentie",
-        "OpenAI",
-        "Anthropic Claude",
+        "Shopify",
+        "WooCommerce",
+        "WordPress",
+        "Next.js",
+        "Agentic commerce",
+        "Universal Commerce Protocol (UCP)",
+        "Productdata en catalogkwaliteit",
+        "AI-workflows",
         "n8n",
-        "Make.com",
-        "Zapier",
-        "LangChain",
-        "Microsoft Azure AI",
+        "Anthropic Claude",
+        "OpenAI",
+        "AVG",
+        "EU AI Act",
+        "WCAG 2.1 AA",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "AI-diensten",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Chatbots & Klantenservice" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Agents & Procesautomatisering" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "RPA & Workflow-integraties" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom AI Software & Portalen" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Data-intelligentie & Rapportages" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Strategie & Impact Scan" } },
-        ],
+        name: "AI & Commerce Beheer",
+        itemListElement: pillarServices.map((p) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: p.name },
+        })),
       },
-      sameAs: [
-        "https://maisonblender.com",
-        "https://www.linkedin.com/company/maisonblender",
-      ],
+      sameAs: ["https://www.linkedin.com/company/maisonblender"],
     },
     {
       "@type": "WebSite",
       "@id": "https://maisonblender.com/#website",
       url: "https://maisonblender.com",
       name: "MAISON BLNDR",
-      description: "MAISON BLNDR - Custom AI-agents & Procesautomatisering voor het MKB",
+      description: SITE_DESCRIPTION,
       publisher: { "@id": "https://maisonblender.com/#organization" },
       inLanguage: "nl-NL",
     },
@@ -176,75 +185,24 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": "https://maisonblender.com/#webpage",
       url: "https://maisonblender.com",
-      name: "MAISON BLNDR - Custom AI-agents & Procesautomatisering voor het MKB",
+      name: SITE_TITLE,
       isPartOf: { "@id": "https://maisonblender.com/#website" },
       about: { "@id": "https://maisonblender.com/#organization" },
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["#hero-description", "#about-description"],
+        cssSelector: ["#hero-description"],
       },
       inLanguage: "nl-NL",
     },
-    {
+    ...pillarServices.map((p) => ({
       "@type": "Service",
-      "@id": "https://maisonblender.com/#service-chatbots",
-      name: "AI Chatbots & Klantenservice",
-      description:
-        "Automatiseer tot 90% van je klantenservice met AI-agents die vragen beantwoorden, afspraken inplannen en leads kwalificeren - via web, WhatsApp, e-mail en meer. Aangedreven door OpenAI en Anthropic Claude.",
+      "@id": `https://maisonblender.com/#service-${p.id}`,
+      name: p.name,
+      description: p.description,
       provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "Conversational AI & Klantenservice Automatisering",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://maisonblender.com/#service-agents",
-      name: "AI Agents & Procesautomatisering",
-      description:
-        "Custom AI-agents die taken uitvoeren: documenten verwerken, e-mails interpreteren, acties uitvoeren in je CRM of ERP. Gebouwd op LangChain, Anthropic Claude en OpenAI. 24/7 operationeel, zonder menselijke tussenkomst.",
-      provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "AI Agents & Intelligente Procesautomatisering",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://maisonblender.com/#service-rpa",
-      name: "RPA & Workflow-integraties",
-      description:
-        "Automatiseer repetitieve schermtaken en verbind je systemen via robuuste API-koppelingen. Wij werken met n8n, Make.com en Zapier voor betrouwbare workflow-automatisering. Van factuurverwerking tot contractbeheer.",
-      provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "Robotic Process Automation & Workflow-integraties",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://maisonblender.com/#service-software",
-      name: "Custom AI Software & Portalen",
-      description:
-        "Bespoke AI-applicaties, klant- en leveranciersportalen, mobiele apps en webapplicaties - volledig op maat gebouwd met Microsoft Azure AI, OpenAI en LangChain.",
-      provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "Custom AI Software Development",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://maisonblender.com/#service-data",
-      name: "Data-intelligentie & Rapportages",
-      description:
-        "RAG-systemen op basis van LangChain en Anthropic Claude die je interne kennisbase ontsluiten, automatische rapportages en dashboards die je team dagelijks sturen op de juiste KPI's.",
-      provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "Data-intelligentie & Business Intelligence",
-    },
-    {
-      "@type": "Service",
-      "@id": "https://maisonblender.com/#service-strategie",
-      name: "AI Strategie & Impact Scan",
-      description:
-        "Gratis AI Impact Scan van je processen met een concreet implementatieplan inclusief business case. Wij adviseren over de inzet van OpenAI, Anthropic Claude, n8n, Make.com, Zapier, LangChain en Microsoft Azure AI.",
-      provider: { "@id": "https://maisonblender.com/#organization" },
-      areaServed: { "@type": "State", name: "Limburg" },
-      serviceType: "AI Strategie Consultancy",
-    },
+      areaServed: { "@type": "Country", name: "Nederland" },
+      serviceType: p.serviceType,
+    })),
   ],
 };
 

@@ -84,16 +84,16 @@ export default function PrivacybeleidPage() {
                   e-mailadres en de inhoud van jouw bericht.
                 </p>
 
-                <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">AI Impact Scan</h3>
+                <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Beheer & Governance Intake</h3>
                 <p className="mb-4 leading-relaxed text-[#575760]">
-                  Via de gratis AI Impact Scan verzamelen wij bedrijfsgegevens en antwoorden op vragen
+                  Via de gratis Beheer & Governance Intake verzamelen wij bedrijfsgegevens en antwoorden op vragen
                   over je bedrijfsprocessen. Wij gebruiken deze gegevens uitsluitend om jou een
-                  gepersonaliseerde scan te leveren en eventueel op te volgen.
+                  gepersonaliseerd overzicht te leveren en eventueel op te volgen.
                 </p>
 
-                <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Strategiegesprek en sessies</h3>
+                <h3 className="mb-2 text-sm font-semibold text-[#1f1f1f]">Beheergesprek</h3>
                 <p className="mb-4 leading-relaxed text-[#575760]">
-                  Bij het aanvragen van een strategiegesprek of AI-sessie verwerken wij naam,
+                  Bij het aanvragen van een beheergesprek verwerken wij naam,
                   e-mailadres, bedrijfsnaam en je vraagstelling.
                 </p>
 
@@ -139,7 +139,7 @@ export default function PrivacybeleidPage() {
                       </tr>
                       <tr>
                         <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
-                          Uitvoering AI Impact Scan en sessies
+                          Uitvoering Beheer & Governance Intake en beheergesprekken
                         </th>
                         <td className="py-3 leading-relaxed">Uitvoering overeenkomst (art. 6 lid 1 sub b AVG)</td>
                       </tr>

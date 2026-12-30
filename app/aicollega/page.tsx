@@ -71,7 +71,7 @@ export default function AICollegaPage() {
           >
             Jouw AI Collega.
             <br />
-            <span className="font-exposure">Klaar als jij slaapt.</span>
+            <span className="font-semibold">Klaar als jij slaapt.</span>
           </h1>
 
           <p className="text-base leading-relaxed text-[#575760] sm:text-lg mb-10 max-w-2xl mx-auto">

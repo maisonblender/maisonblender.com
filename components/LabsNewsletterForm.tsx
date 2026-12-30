@@ -26,7 +26,7 @@ export default function LabsNewsletterForm() {
       </div>
       <button
         type="submit"
-        className="whitespace-nowrap rounded-full bg-[#1f1f1f] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#3a3a42] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+        className="whitespace-nowrap rounded-full bg-[#1f1f1f] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#3a3a42] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
       >
         Schrijf me in
       </button>

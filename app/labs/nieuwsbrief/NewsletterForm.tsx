@@ -59,7 +59,7 @@ export default function NewsletterForm() {
             aria-describedby={
               message ? "labs-nieuwsbrief-hint labs-nieuwsbrief-status" : "labs-nieuwsbrief-hint"
             }
-            className="flex-1 rounded-xl border border-black/[0.1] bg-[#f2f3f5] px-4 py-3 text-sm text-[#1f1f1f] placeholder-[#6b6b75] focus:outline-none focus:ring-2 focus:ring-[#22c55e] disabled:opacity-50"
+            className="flex-1 rounded-xl border border-black/[0.1] bg-[#f2f3f5] px-4 py-3 text-sm text-[#1f1f1f] placeholder-[#6b6b75] focus:outline-none focus:ring-2 focus:ring-[#2b4a9c] disabled:opacity-50"
           />
           <span id="labs-nieuwsbrief-hint" className="sr-only">
             Verplicht veld. Gratis, maandelijks, afmeldbaar.
@@ -68,7 +68,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className="rounded-full bg-[#22c55e] px-8 py-3 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a] hover:shadow-lg whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-full bg-[#8ea6e8] px-8 py-3 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1] hover:shadow-lg whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status === 'loading' ? 'Bezig...' : status === 'success' ? 'Ingeschreven ✓' : 'Schrijf me in →'}
         </button>
@@ -79,7 +79,7 @@ export default function NewsletterForm() {
           id="labs-nieuwsbrief-status"
           role={status === "error" ? "alert" : "status"}
           aria-live="polite"
-          className={`mt-3 text-sm ${status === "success" ? "text-[#22c55e]" : "text-red-600"}`}
+          className={`mt-3 text-sm ${status === "success" ? "text-[#2b4a9c]" : "text-red-600"}`}
         >
           {message}
         </p>

@@ -1349,21 +1349,21 @@ function ContactCta() {
     <div className="flex flex-col items-start justify-between gap-4 border border-black/[0.06] bg-[#1f1f1f] p-6 text-white sm:flex-row sm:items-center lg:p-8">
       <div>
         <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mb-2">
-          {"// Volledige WCAG/EN 301 549-audit nodig?"}
+          {"// Wat een automatische scan niet vindt"}
         </p>
         <p className="text-lg font-semibold leading-snug">
-          Wij combineren deze automatische scan met handmatig en gebruikersonderzoek
-          tot een formele toegankelijkheidsverklaring.
+          Een geautomatiseerde scan vangt een deel van de problemen. Voor een formele beoordeling is
+          ook handmatige toetsing nodig.
         </p>
         <p className="mt-2 leading-relaxed text-white/60">
-          Inclusief remediatieroadmap, ontwikkelaar-tickets en een herhaaltest na fixes.
+          Voor je webshop kan Karl de bevindingen oppakken in het maandelijkse beheer.
         </p>
       </div>
       <Link
         href="/strategiegesprek"
         className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-white/90"
       >
-        Plan een gesprek →
+        Plan een beheergesprek →
       </Link>
     </div>
   );

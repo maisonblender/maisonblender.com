@@ -10,7 +10,7 @@ export default function AuditIntro() {
     <section className="bg-white px-6 pt-28 pb-14 lg:pt-32 lg:pb-16">
       <div className="mx-auto max-w-6xl">
         <div className="inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#575760] mb-8">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2b4a9c]" />
           WCAG 2.1 AA · EN 301 549 · Toegankelijkheidsbesluit · EAA 2025
         </div>
 
@@ -20,7 +20,7 @@ export default function AuditIntro() {
         >
           Toegankelijkheid op je site
           <br />
-          <span className="font-exposure">wordt steeds vaker verplicht.</span>
+          <span className="font-semibold">wordt steeds vaker verplicht.</span>
         </h1>
 
         <p className="max-w-3xl leading-relaxed text-[#575760]">
@@ -32,6 +32,24 @@ export default function AuditIntro() {
           Voor overheidsorganisaties geldt deze plicht via het Nederlandse{" "}
           <strong className="text-[#1f1f1f]">Toegankelijkheidsbesluit</strong> al sinds 2018.
         </p>
+
+        <div className="mt-8 max-w-3xl border-l-2 border-[#2b4a9c] pl-5">
+          <p className="text-sm font-semibold text-[#1f1f1f]">Toegankelijkheid is shopkwaliteit</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#575760]">
+            Alternatieve teksten, een logische kopstructuur en formulieren met labels helpen
+            bezoekers met een beperking. Ze maken je shop ook beter leesbaar voor software, zoals
+            AI-agents die producten vergelijken. Daarom is een toegankelijkheidscontrole onderdeel
+            van het{" "}
+            <a href="/beheer" className="font-medium text-[#2b4a9c] underline underline-offset-4">
+              maandelijkse beheer
+            </a>{" "}
+            en van{" "}
+            <a href="/agentic-readiness" className="font-medium text-[#2b4a9c] underline underline-offset-4">
+              Agentic Readiness
+            </a>
+            .
+          </p>
+        </div>
 
         {/* Wettelijk kader — 4 cards */}
         <div className="mt-10 grid gap-px bg-black/[0.06] border border-black/[0.06] sm:grid-cols-2 lg:grid-cols-4">

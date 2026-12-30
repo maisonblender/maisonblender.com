@@ -22,7 +22,7 @@ export default function ArticlePage() {
         />
         <div className="relative z-10 mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">Gids</span>
+            <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">Gids</span>
             <span className="text-xs text-white/40">9 min lezen</span>
           </div>
           <h1
@@ -31,7 +31,7 @@ export default function ArticlePage() {
           >
             AVG en AI: wat mag je
             <br />
-            <span className="font-exposure">automatiseren en wat niet?</span>
+            <span className="font-semibold">automatiseren en wat niet?</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 max-w-2xl">
             Privacywetgeving geldt ook voor AI-tools. De vragen die Limburgse ondernemers ons het vaakst stellen,
@@ -74,7 +74,7 @@ export default function ArticlePage() {
                 "Klantnummers als die aan een persoon zijn gekoppeld",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -121,7 +121,7 @@ export default function ArticlePage() {
               Veilig, grijs gebied, en off-limits
             </h2>
 
-            <h3 className="text-[16px] font-semibold text-[#22c55e]">Veilig</h3>
+            <h3 className="text-[16px] font-semibold text-[#2b4a9c]">Veilig</h3>
             <p>
               AI-tools gebruiken voor taken waarbij geen persoonsgegevens worden ingevoerd. Denk aan:
               een tekst schrijven op basis van een algemene briefing, een marketingtekst laten controleren,
@@ -196,7 +196,7 @@ export default function ArticlePage() {
                 "Je ontvangt een verzoek van de Autoriteit Persoonsgegevens",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -217,7 +217,7 @@ export default function ArticlePage() {
                 "Zijn de betrokkenen (klanten, medewerkers) op de hoogte van het AI-gebruik?",
               ].map((item, i) => (
                 <div key={item} className="flex gap-3 items-start text-sm">
-                  <div className="w-5 h-5 border border-[#22c55e]/40 bg-white flex-shrink-0 mt-0.5" />
+                  <div className="w-5 h-5 border border-[#2b4a9c]/40 bg-white flex-shrink-0 mt-0.5" />
                   <span className="text-[#575760]">{item}</span>
                 </div>
               ))}
@@ -240,24 +240,23 @@ export default function ArticlePage() {
       {/* CTA */}
       <section className="px-6 py-16 bg-[#1f1f1f] text-white">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#22c55e] mb-4">AVG-proof starten</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-[#8ea6e8] mb-4">AVG-proof starten</p>
           <h2
             className="text-[22px] font-normal leading-[1.2] tracking-tight mb-4 sm:text-[28px]"
             style={{ letterSpacing: "-0.5px" }}
           >
             AI implementeren zonder
             <br />
-            <span className="font-exposure">privacy-risico&#39;s voor jouw bedrijf.</span>
+            <span className="font-semibold">privacy-risico&#39;s voor jouw bedrijf.</span>
           </h2>
           <p className="text-sm leading-relaxed text-white/70 mb-8 max-w-xl">
-            Wij bouwen AI-workflows die vanaf het begin AVG-compliant zijn. Plan een gratis kennismaking of doe
-            de AI Impact Scan om te zien waar de kansen liggen.
+            Praktische afspraken over dataroutes en goedkeuring horen bij het beheer van je AI-workflows. Plan een beheergesprek of doe eerst de Beheer & Governance Intake.
           </p>
           <a
-            href="https://maisonblender.com/impact-scan"
-            className="inline-block rounded-full bg-[#22c55e] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a]"
+            href="/quickscan"
+            className="inline-block rounded-full bg-[#8ea6e8] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1]"
           >
-            Doe de gratis AI Impact Scan →
+            Doe de gratis intake →
           </a>
         </div>
       </section>

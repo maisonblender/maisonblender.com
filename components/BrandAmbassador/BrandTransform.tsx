@@ -81,12 +81,12 @@ export default function BrandTransform({ current, onActivate, onReset, disabled 
         placeholder="jouw bedrijfsnaam"
         maxLength={60}
         disabled={disabled}
-        className="w-40 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#4af0c4] disabled:opacity-40 sm:w-48"
+        className="w-40 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#8ea6e8] disabled:opacity-40 sm:w-48"
       />
       <button
         type="submit"
         disabled={disabled || !value.trim()}
-        className="rounded-full bg-[#4af0c4] px-3 py-1 text-xs font-semibold text-[#1f1f1f] transition-colors hover:bg-[#7cf5d3] disabled:opacity-40 disabled:cursor-not-allowed"
+        className="rounded-full bg-[#8ea6e8] px-3 py-1 text-xs font-semibold text-[#1f1f1f] transition-colors hover:bg-[#b3c3f1] disabled:opacity-40 disabled:cursor-not-allowed"
       >
         transformeer
       </button>

@@ -120,7 +120,7 @@ export default function CookieBanner() {
               Wij gebruiken cookies voor een optimale ervaring en het meten van websitegebruik.{" "}
               <Link
                 href="/privacybeleid"
-                className="text-[#1f1f1f] underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="text-[#1f1f1f] underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 Meer informatie
               </Link>
@@ -130,21 +130,21 @@ export default function CookieBanner() {
                 ref={prefsButtonRef}
                 type="button"
                 onClick={() => setShowPreferences(true)}
-                className="rounded-lg border border-black/10 px-4 py-3 text-sm text-[#575760] transition-colors hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="rounded-lg border border-black/10 px-4 py-3 text-sm text-[#575760] transition-colors hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 Voorkeuren
               </button>
               <button
                 type="button"
                 onClick={() => save(false, false)}
-                className="rounded-lg border border-black/10 px-4 py-3 text-sm text-[#575760] transition-colors hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="rounded-lg border border-black/10 px-4 py-3 text-sm text-[#575760] transition-colors hover:border-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 Alleen noodzakelijk
               </button>
               <button
                 type="button"
                 onClick={() => save(true, true)}
-                className="rounded-lg bg-[#4af0c4] px-4 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-[#38ddb3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="rounded-lg bg-[#8ea6e8] px-4 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-[#b3c3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 Alles accepteren
               </button>
@@ -157,7 +157,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={() => setShowPreferences(false)}
-                className="text-xs text-[#6b6b75] transition-colors hover:text-[#575760] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="text-xs text-[#6b6b75] transition-colors hover:text-[#575760] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 ← Terug
               </button>
@@ -187,11 +187,11 @@ export default function CookieBanner() {
                   aria-checked={analytics}
                   aria-label="Analytische cookies"
                   onClick={() => setAnalytics(!analytics)}
-                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2"
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ea6e8] focus-visible:ring-offset-2"
                 >
                   <span
                     className={`relative h-6 w-10 rounded-full transition-colors ${
-                      analytics ? "bg-[#4af0c4]" : "bg-[#d0d0d8]"
+                      analytics ? "bg-[#8ea6e8]" : "bg-[#d0d0d8]"
                     }`}
                   >
                     <span
@@ -216,11 +216,11 @@ export default function CookieBanner() {
                   aria-checked={marketing}
                   aria-label="Marketing cookies"
                   onClick={() => setMarketing(!marketing)}
-                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4af0c4] focus-visible:ring-offset-2"
+                  className="flex min-h-11 min-w-11 shrink-0 items-center justify-center self-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ea6e8] focus-visible:ring-offset-2"
                 >
                   <span
                     className={`relative h-6 w-10 rounded-full transition-colors ${
-                      marketing ? "bg-[#4af0c4]" : "bg-[#d0d0d8]"
+                      marketing ? "bg-[#8ea6e8]" : "bg-[#d0d0d8]"
                     }`}
                   >
                     <span
@@ -237,7 +237,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={() => save(analytics, marketing)}
-                className="rounded-lg bg-[#4af0c4] px-5 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-[#38ddb3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+                className="rounded-lg bg-[#8ea6e8] px-5 py-3 text-sm font-medium text-[#1f1f1f] transition-colors hover:bg-[#b3c3f1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
               >
                 Voorkeuren opslaan
               </button>

@@ -1,471 +1,253 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import { PageShell, PageHero, Section, CtaBand } from "@/components/site";
 
 export const metadata: Metadata = {
-  title: "EU AI Act: wat betekent het voor jouw bedrijf | MAISON BLNDR",
+  title: "EU AI Act en de AI Omnibus (2026): wat betekent het voor je webshop | MAISON BLNDR",
   description:
-    "Een helder overzicht van de EU AI Act: wat het is, voor wie het geldt, welke verplichtingen er gelden en wanneer de regels in werking treden.",
+    "Overzicht van de EU AI Act na de AI Omnibus-verordening (EU) 2026/1744: transparantieplicht art. 50 sinds 2 augustus 2026, uitgestelde data voor hoog-risico AI, en wat dat praktisch betekent voor MKB.",
   alternates: { canonical: "https://maisonblender.com/eu-ai-act" },
   openGraph: {
-    title: "EU AI Act: wat betekent het voor jouw bedrijf | MAISON BLNDR",
+    title: "EU AI Act en de AI Omnibus (2026) | MAISON BLNDR",
     description:
-      "Een helder overzicht van de EU AI Act: wat het is, voor wie het geldt en wat jouw bedrijf moet doen.",
+      "Wat nu geldt, wat is uitgesteld en wat dat betekent voor MKB en webshops. Informatief, geen juridisch advies.",
     url: "https://maisonblender.com/eu-ai-act",
   },
   robots: { index: true, follow: true },
 };
 
-const lastUpdated = "22 april 2026";
+const lastUpdated = "30 december 2026";
+
+const timeline: { datum: string; wat: string }[] = [
+  {
+    datum: "1 augustus 2024",
+    wat: "De AI Act (Verordening (EU) 2024/1689) treedt in werking.",
+  },
+  {
+    datum: "2 februari 2025",
+    wat: "Verboden AI-praktijken en de verplichting tot AI-geletterdheid (artikel 4) gelden.",
+  },
+  {
+    datum: "2 augustus 2025",
+    wat: "Regels voor GPAI-modellen en de governance-structuur gelden.",
+  },
+  {
+    datum: "27 juli 2026",
+    wat: "De AI Omnibus-verordening (EU) 2026/1744 treedt in werking en past de tijdlijn en enkele verplichtingen van de AI Act aan.",
+  },
+  {
+    datum: "2 augustus 2026",
+    wat: "De transparantieregels van artikel 50 zijn afdwingbaar. Wie AI inzet die met mensen communiceert, moet dat kenbaar maken.",
+  },
+  {
+    datum: "2 december 2027",
+    wat: "Hoog-risico AI-systemen uit Bijlage III (onder meer werving, onderwijs, krediet) gaan vanaf deze datum gelden. Eerder stond hier 2 augustus 2026.",
+  },
+  {
+    datum: "2 augustus 2028",
+    wat: "Hoog-risico AI als veiligheidscomponent in producten onder bestaande EU-productwetgeving (Bijlage I) gaat vanaf deze datum gelden. Eerder stond hier 2 augustus 2027.",
+  },
+];
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="text-xl font-semibold tracking-tight text-[#1f1f1f]">{title}</h2>
+      <div className="flex flex-col gap-4 leading-relaxed text-[#575760]">{children}</div>
+    </div>
+  );
+}
+
+function Item({ term, children }: { term: string; children: React.ReactNode }) {
+  return (
+    <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
+      <span aria-hidden="true" className="text-[#575760]">
+        —
+      </span>
+      <span>
+        <strong className="text-[#1f1f1f]">{term}</strong> {children}
+      </span>
+    </li>
+  );
+}
 
 export default function EuAiActPage() {
   return (
-    <>
-      <Nav />
-      <main id="main" tabIndex={-1} className="flex-1 pt-20 outline-none">
-        <section className="bg-white px-6 py-20 lg:py-28">
-          <div className="mx-auto max-w-6xl">
-            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-[#b2b2be]">
-              Regelgeving
+    <PageShell>
+      <PageHero
+        eyebrow="Kennispagina · Regelgeving"
+        title="EU AI Act en de AI Omnibus: wat geldt er nu?"
+        lead="Een nuchter overzicht voor webshops en MKB, bijgewerkt voor de AI Omnibus-verordening van 2026. Informatief, geen juridisch advies."
+      >
+        <p className="text-sm text-white/60">Laatst bijgewerkt: {lastUpdated}</p>
+      </PageHero>
+
+      <Section tone="white">
+        <div className="mx-auto flex max-w-3xl flex-col gap-12">
+          <Block title="Waar het om gaat">
+            <p>
+              De EU AI Act (Verordening (EU) 2024/1689) is de Europese AI-wet. Ze werkt met
+              risicocategorieën: hoe groter het risico van een toepassing, des te zwaarder de
+              eisen. Voor de meeste webshops en MKB-bedrijven zijn drie dingen relevant: weten
+              wat je aan AI gebruikt, mensen informeren die met AI praten, en AI-geletterdheid in
+              je team.
             </p>
-            <h1
-              className="mb-4 text-[28px] font-normal leading-[1.15] tracking-tight text-[#1f1f1f] sm:text-[36px]"
-              style={{ letterSpacing: "-0.95px" }}
-            >
-              EU AI Act: wat betekent het voor jouw bedrijf?
-            </h1>
-            <p className="mb-12 text-sm text-[#b2b2be]">
-              Laatst bijgewerkt: {lastUpdated}
+            <p>
+              In 2026 is de AI Act aangepast door de AI Omnibus-verordening (EU) 2026/1744, die op
+              27 juli 2026 in werking trad. De belangrijkste gevolgen voor de tijdlijn staan
+              hieronder.
             </p>
+            <p>
+              <strong className="text-[#1f1f1f]">De AVG blijft altijd gelden.</strong> Zodra een
+              AI-toepassing persoonsgegevens verwerkt, gelden de privacyregels naast de AI Act.
+            </p>
+          </Block>
 
-            <div className="space-y-10 text-[#1f1f1f]">
-
-              {/* Inleiding */}
-              <div>
-                <p className="leading-relaxed text-[#575760]">
-                  Op 1 augustus 2024 trad de EU AI Act in werking — de eerste uitgebreide AI-verordening ter
-                  wereld, rechtstreeks van toepassing in alle EU-lidstaten. Voor de meeste MKB-bedrijven geldt:
-                  de impact hangt volledig af van welke AI-systemen je gebruikt en waarvoor.
-                </p>
-                <p className="mt-4 leading-relaxed text-[#575760]">
-                  De verordening werkt met vier risicocategorieën. Hoe groter het risico van een AI-systeem
-                  voor de samenleving, des te strenger de verplichtingen.
-                </p>
-              </div>
-
-              {/* 1. Wat regelt de EU AI Act */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  1. Wat regelt de EU AI Act?
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  De EU AI Act werkt met een <strong className="text-[#1f1f1f]">risicogebaseerde aanpak</strong>: hoe
-                  groter het risico van een AI-systeem voor de samenleving, des te strenger de eisen. Er zijn vier
-                  risicocategorieën:
-                </p>
-
-                <div className="space-y-4">
-                  <div className="border border-black/[0.06] bg-[#f2f3f5] p-5">
-                    <p className="mb-2 font-semibold text-[#1f1f1f]">
-                      Onaanvaardbaar risico — verboden
-                    </p>
-                    <p className="leading-relaxed text-[#575760]">
-                      AI-toepassingen die fundamentele rechten bedreigen zijn volledig verboden. Voorbeelden:
-                      sociale scoringsystemen door overheden, realtime biometrische surveillance in de openbare
-                      ruimte (met beperkte uitzonderingen voor rechtshandhaving), manipulatie van gedrag via
-                      onbewuste technieken, en gezichtsherkenningsdatabases via ongerichte scraping van internet
-                      of camerabeelden.
-                    </p>
-                  </div>
-
-                  <div className="border border-black/[0.06] bg-[#f2f3f5] p-5">
-                    <p className="mb-2 font-semibold text-[#1f1f1f]">
-                      Hoog risico — strenge verplichtingen
-                    </p>
-                    <p className="leading-relaxed text-[#575760]">
-                      AI-systemen in kritieke sectoren vallen onder de strengste eisen. Dit betreft onder andere
-                      AI in kritieke infrastructuur (energie, water, transport), onderwijs (toelating, beoordeling),
-                      werving en selectie van personeel, krediet- en verzekeringsbeoordeling van individuen,
-                      rechtshandhaving, rechtspraak en asiel- en migratieprocedures. Ook AI-systemen die als
-                      veiligheidscomponent worden gebruikt in producten die al onder andere EU-wetgeving vallen
-                      (zoals medische hulpmiddelen of machines), vallen in deze categorie.
-                    </p>
-                  </div>
-
-                  <div className="border border-black/[0.06] bg-[#f2f3f5] p-5">
-                    <p className="mb-2 font-semibold text-[#1f1f1f]">
-                      Beperkt risico — transparantieverplichtingen
-                    </p>
-                    <p className="leading-relaxed text-[#575760]">
-                      AI-systemen die rechtstreeks met mensen interageren moeten dit kenbaar maken. Zo moeten
-                      chatbots duidelijk aangeven dat de gebruiker niet met een mens communiceert, en moeten
-                      deepfakes of AI-gegenereerde inhoud als zodanig worden gelabeld.
-                    </p>
-                  </div>
-
-                  <div className="border border-black/[0.06] bg-[#f2f3f5] p-5">
-                    <p className="mb-2 font-semibold text-[#1f1f1f]">
-                      Minimaal risico — geen specifieke verplichtingen
-                    </p>
-                    <p className="leading-relaxed text-[#575760]">
-                      De meeste AI-toepassingen vallen in deze categorie. Denk aan spamfilters, AI in
-                      videospellen of aanbevelingssystemen voor films. Er gelden geen verplichtingen vanuit de
-                      AI Act, al blijft andere wet- en regelgeving (zoals de AVG) van toepassing.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* 2. Voor wie geldt de wet */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  2. Voor wie geldt de EU AI Act?
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  De verordening is van toepassing op meerdere partijen in de keten:
-                </p>
-                <ul className="space-y-3 leading-relaxed text-[#575760]">
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Aanbieders (providers):</strong> bedrijven of personen die een AI-systeem ontwikkelen en op de EU-markt brengen of in gebruik stellen, ook als ze buiten de EU zijn gevestigd maar hun systeem in de EU werkt.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Deployers (gebruikers):</strong> organisaties die een AI-systeem inzetten voor hun eigen bedrijfsactiviteiten binnen de EU, ook als het systeem door een derde is ontwikkeld.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Importeurs en distributeurs:</strong> partijen die AI-systemen van buiten de EU in de EU-markt brengen of verspreiden.
-                    </span>
-                  </li>
-                </ul>
-                <p className="mt-4 leading-relaxed text-[#575760]">
-                  Kleine en middelgrote ondernemingen (mkb) en startups vallen ook onder de wet, maar de Europese
-                  Commissie heeft maatregelen aangekondigd om de regeldruk voor deze groep te beperken, zoals
-                  vereenvoudigde documentatievereisten en toegang tot regelgevingssandboxen.
-                </p>
-              </div>
-
-              {/* 3. Verplichtingen hoog-risico AI */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  3. Verplichtingen voor hoog-risico AI-systemen
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  Voor aanbieders van hoog-risico AI-systemen gelden de meest uitgebreide eisen:
-                </p>
-                <ul className="space-y-3 leading-relaxed text-[#575760]">
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Risicomanagementsysteem:</strong> een doorlopend systeem om risico&apos;s te identificeren, analyseren en te beheersen gedurende de volledige levenscyclus van het AI-systeem.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Datakwaliteit en datagovernance:</strong> trainings-, validatie- en testdata moeten voldoen aan kwaliteitscriteria en relevant zijn voor het beoogde gebruik.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Technische documentatie:</strong> uitgebreide documentatie vóór het in gebruik stellen, zodat toezichthouders de naleving kunnen beoordelen.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Automatische logging:</strong> het systeem moet activiteiten automatisch vastleggen zodat resultaten traceerbaar zijn.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Transparantie en gebruikersinformatie:</strong> deployers en gebruikers moeten voldoende informatie krijgen om het systeem correct en veilig te kunnen gebruiken.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Menselijk toezicht:</strong> het systeem moet zodanig zijn ontworpen dat een mens de werking kan monitoren, onderbreken of corrigeren.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Nauwkeurigheid, robuustheid en cyberveiligheid:</strong> het systeem moet een consistent prestatieniveau behalen en bestand zijn tegen fouten en aanvallen.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Conformiteitsbeoordeling en CE-markering:</strong> vóór marktintroductie moet een conformiteitsbeoordeling worden uitgevoerd. In veel gevallen kan de aanbieder dit zelf uitvoeren; voor sommige toepassingen is een notified body verplicht.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Registratie in EU-database:</strong> hoog-risico AI-systemen moeten worden geregistreerd in een door de EU beheerde openbare database vóór marktintroductie.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* 4. General Purpose AI */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  4. General Purpose AI (GPAI)-modellen
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  De AI Act bevat aparte regels voor zogenoemde <strong className="text-[#1f1f1f]">General Purpose AI (GPAI)-modellen</strong> — grote taalmodellen en andere fundamentele modellen die voor meerdere doeleinden kunnen worden ingezet, zoals GPT-4, Claude of Gemini.
-                </p>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  Alle aanbieders van GPAI-modellen die in de EU beschikbaar zijn moeten:
-                </p>
-                <ul className="space-y-2 leading-relaxed text-[#575760]">
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>Technische documentatie opstellen en bijhouden.</span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>Informatie aan downstreamaanbieders beschikbaar stellen.</span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>Een beleid voeren dat Europees auteursrecht respecteert.</span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>Een samenvatting publiceren van de trainingsdata die voor auteursrechtelijk beschermd materiaal is gebruikt.</span>
-                  </li>
-                </ul>
-                <p className="mt-4 leading-relaxed text-[#575760]">
-                  Voor GPAI-modellen met <strong className="text-[#1f1f1f]">systemisch risico</strong> — modellen getraind met meer dan 10<sup>25</sup> FLOP (een rekenmaatstaf) — gelden aanvullende verplichtingen, waaronder het uitvoeren van adversarial testing (red-teaming), het melden van ernstige incidenten aan de Europese Commissie en het nemen van cyberveiligheidsmaatregelen.
-                </p>
-              </div>
-
-              {/* 5. Tijdlijn */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  5. Tijdlijn: wanneer gelden welke regels?
-                </h2>
-                <p className="mb-6 leading-relaxed text-[#575760]">
-                  De EU AI Act wordt gefaseerd van kracht. De verordening kende een inwerkingtreding op
-                  1 augustus 2024; daarna gelden de volgende deadlines:
-                </p>
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse">
-                    <caption className="sr-only">Tijdlijn van inwerkingtreding EU AI Act</caption>
-                    <thead>
-                      <tr className="border-b border-black/[0.08]">
-                        <th scope="col" className="py-3 pr-6 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
-                          Datum
-                        </th>
-                        <th scope="col" className="py-3 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
-                          Wat treedt in werking
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-black/[0.06] text-[#575760]">
-                      <tr>
-                        <th scope="row" className="whitespace-nowrap py-3 pr-6 text-left font-medium leading-relaxed text-[#1f1f1f]">
-                          2 februari 2025
-                        </th>
-                        <td className="py-3 leading-relaxed">Verbod op onaanvaardbare AI-praktijken (artikelen 5 en 6 van de verordening).</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="whitespace-nowrap py-3 pr-6 text-left font-medium leading-relaxed text-[#1f1f1f]">
-                          2 augustus 2025
-                        </th>
-                        <td className="py-3 leading-relaxed">Verplichtingen voor GPAI-modellen en de governance-structuur (toezichthouders per lidstaat).</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="whitespace-nowrap py-3 pr-6 text-left font-medium leading-relaxed text-[#1f1f1f]">
-                          2 augustus 2026
-                        </th>
-                        <td className="py-3 leading-relaxed">Verplichtingen voor hoog-risico AI-systemen (het merendeel van de verordening) en transparantie-eisen voor beperkt-risico systemen.</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="whitespace-nowrap py-3 pr-6 text-left font-medium leading-relaxed text-[#1f1f1f]">
-                          2 augustus 2027
-                        </th>
-                        <td className="py-3 leading-relaxed">Uitgebreide deadline voor hoog-risico AI-systemen die als veiligheidscomponent zijn opgenomen in producten die al onder andere EU-productwetgeving vallen (Bijlage I).</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* 6. Sancties */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  6. Sancties bij overtredingen
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  De AI Act voorziet in aanzienlijke boetes:
-                </p>
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse">
-                    <caption className="sr-only">Sancties bij overtredingen EU AI Act</caption>
-                    <thead>
-                      <tr className="border-b border-black/[0.08]">
-                        <th scope="col" className="py-3 pr-6 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
-                          Overtreding
-                        </th>
-                        <th scope="col" className="py-3 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
-                          Maximale boete
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-black/[0.06] text-[#575760]">
-                      <tr>
-                        <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
-                          Verboden AI-praktijken (onaanvaardbaar risico)
-                        </th>
-                        <td className="py-3 leading-relaxed">€ 35 miljoen of 7% van de wereldwijde jaarlijkse omzet</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
-                          Overige overtredingen (o.a. hoog-risico verplichtingen)
-                        </th>
-                        <td className="py-3 leading-relaxed">€ 15 miljoen of 3% van de wereldwijde jaarlijkse omzet</td>
-                      </tr>
-                      <tr>
-                        <th scope="row" className="py-3 pr-6 text-left font-normal leading-relaxed">
-                          Verstrekken van onjuiste of misleidende informatie aan toezichthouders
-                        </th>
-                        <td className="py-3 leading-relaxed">€ 7,5 miljoen of 1,5% van de wereldwijde jaarlijkse omzet</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p className="mt-4 leading-relaxed text-[#575760]">
-                  Bij mkb-bedrijven en startups geldt het lagere bedrag van de twee grenzen. Bij grote ondernemingen geldt het hogere bedrag.
-                </p>
-              </div>
-
-              {/* 7. Wat moet jouw bedrijf doen */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  7. Wat moet jouw bedrijf concreet doen?
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  Een eerste stap voor elk bedrijf dat AI inzet of ontwikkelt is een <strong className="text-[#1f1f1f]">AI-inventarisatie</strong>: breng in kaart welke AI-systemen je gebruikt, ontwikkelt of inzet en bepaal voor elk systeem in welke risicocategorie het valt.
-                </p>
-                <ul className="space-y-3 leading-relaxed text-[#575760]">
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Gebruik je uitsluitend minimaal-risico AI</strong> (bijv. spellingscorrectie, aanbevelingssystemen voor interne tools)? Dan gelden er vanuit de AI Act geen specifieke verplichtingen, maar controleer wel of andere wetgeving (AVG, sectorspecifiek) van toepassing is.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Zet je chatbots of andere AI-interfaces in</strong> richting klanten of medewerkers? Zorg dan voor duidelijke communicatie dat de gebruiker met een AI-systeem interageert (transparantieplicht, verplicht per 2 augustus 2026).
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Gebruik of ontwikkel je hoog-risico AI</strong> (bijv. voor cv-selectie, kredietbeoordeling of kritieke operationele beslissingen)? Start dan tijdig met de vereiste risicoanalyse, documentatie en governance. Dit vergt doorgaans meerdere maanden voorbereiding.
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <strong className="text-[#1f1f1f]">Bouw je AI-producten voor de markt</strong>? Dan ben je aanbieder en gelden de zwaarste verplichtingen. Zorg voor technische documentatie, een conformiteitsbeoordeling en registratie in de EU-database vóór marktintroductie.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* 8. Toezicht */}
-              <div>
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  8. Wie houdt toezicht?
-                </h2>
-                <p className="leading-relaxed text-[#575760]">
-                  Elke EU-lidstaat wijst een of meerdere nationale toezichthouders aan. In Nederland is dit naar
-                  verwachting de Autoriteit Persoonsgegevens (AP) in combinatie met sectorspecifieke toezichthouders.
-                  Op Europees niveau speelt het{" "}
-                  <strong className="text-[#1f1f1f]">AI Office</strong> bij de Europese Commissie een centrale rol,
-                  met name voor het toezicht op GPAI-modellen. Het AI Office is per 21 mei 2024 operationeel.
-                </p>
-              </div>
-
-              {/* 9. Meer informatie */}
-              <div className="border-t border-black/[0.06] pt-10">
-                <h2 className="mb-4 text-base font-semibold uppercase tracking-widest text-[#575760]">
-                  Meer informatie
-                </h2>
-                <p className="mb-4 leading-relaxed text-[#575760]">
-                  De officiële tekst van de verordening en aanvullende documenten zijn beschikbaar via:
-                </p>
-                <ul className="space-y-2 leading-relaxed text-[#575760]">
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <a
-                        href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors"
-                      >
-                        EUR-Lex: Verordening (EU) 2024/1689 (volledige tekst)
-                      </a>
-                    </span>
-                  </li>
-                  <li className="grid grid-cols-[1.25rem_1fr] gap-x-2">
-                    <span className="text-[#b2b2be] leading-relaxed">—</span>
-                    <span>
-                      <a
-                        href="https://digital-strategy.ec.europa.eu/nl/policies/regulatory-framework-ai"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors"
-                      >
-                        Europese Commissie: AI-regelgevingskader
-                      </a>
-                    </span>
-                  </li>
-                </ul>
-                <p className="mt-6 leading-relaxed text-[#575760]">
-                  Wat betekent dit concreet voor jouw situatie? Stuur een mail naar{" "}
-                  <a
-                    href="mailto:info@maisonblender.com"
-                    className="text-[#1f1f1f] underline underline-offset-2 hover:text-[#575760] transition-colors"
-                  >
-                    info@maisonblender.com
-                  </a>
-                  {" "}of{" "}
-                  <Link
-                    href="/strategiegesprek"
-                    className="text-[#1f1f1f] underline underline-offset-2 transition-colors hover:text-[#575760]"
-                  >
-                    plan een kort gesprek
-                  </Link>
-                  {" "}— we leggen je uit wat er voor jouw gebruik van AI geldt.
-                </p>
-                <p className="mt-4 text-xs leading-relaxed text-[#b2b2be]">
-                  Deze pagina is informatief en geen juridisch advies. Voor vragen over naleving in je specifieke
-                  situatie raden we aan een juridisch adviseur te raadplegen.
-                </p>
-              </div>
-
+          <Block title="Tijdlijn">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <caption className="sr-only">Tijdlijn van de EU AI Act inclusief de AI Omnibus</caption>
+                <thead>
+                  <tr className="border-b border-black/[0.08]">
+                    <th scope="col" className="py-3 pr-6 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
+                      Datum
+                    </th>
+                    <th scope="col" className="py-3 text-left text-xs font-semibold uppercase tracking-widest text-[#575760]">
+                      Wat geldt
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/[0.06]">
+                  {timeline.map((t) => (
+                    <tr key={t.datum}>
+                      <th scope="row" className="whitespace-nowrap py-3 pr-6 text-left align-top font-medium text-[#1f1f1f]">
+                        {t.datum}
+                      </th>
+                      <td className="py-3 leading-relaxed">{t.wat}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+            <p className="text-sm">
+              Controleer bij twijfel altijd de geconsolideerde tekst op EUR-Lex. Details van
+              overgangsregelingen kunnen per artikel verschillen.
+            </p>
+          </Block>
+
+          <Block title="De vier risicocategorieën">
+            <ul className="flex flex-col gap-3">
+              <Item term="Verboden praktijken:">
+                zoals sociale scoring en bepaalde vormen van manipulatie of biometrische surveillance.
+                Deze verboden gelden sinds 2 februari 2025.
+              </Item>
+              <Item term="Hoog risico:">
+                AI in gevoelige domeinen zoals werving en selectie, onderwijs en kredietbeoordeling,
+                en AI als veiligheidscomponent in gereguleerde producten. Zware eisen, die dankzij de
+                Omnibus later ingaan (zie de tijdlijn).
+              </Item>
+              <Item term="Transparantieplichten (art. 50):">
+                AI die met mensen communiceert, zoals een chatbot of voice-assistent, moet dat
+                kenbaar maken. Ook voor AI-gegenereerde of -bewerkte content gelden
+                transparantieregels.
+              </Item>
+              <Item term="Minimaal risico:">
+                de meeste toepassingen, zoals spamfilters of interne hulpmiddelen. Geen specifieke
+                AI Act-verplichtingen, andere wetgeving zoals de AVG blijft wel gelden.
+              </Item>
+            </ul>
+          </Block>
+
+          <Block title="Wat dit praktisch betekent voor een webshop">
+            <ul className="flex flex-col gap-3">
+              <Item term="Chatbot of voice-assistent op je site?">
+                Laat bij het begin zien dat het AI is. Zo doet MAISON BLNDR dat ook in de{" "}
+                <Link href="/brand-ambassador" className="text-[#2b4a9c] underline underline-offset-2">
+                  Brand Presence-demo
+                </Link>
+                .
+              </Item>
+              <Item term="AI-geletterdheid:">
+                wie in je team met AI-tools werkt, moet voldoende begrijpen wat die tools wel en niet
+                kunnen. Dat geldt al sinds 2 februari 2025.
+              </Item>
+              <Item term="Workflows die namens je shop handelen?">
+                Leg vast wat ze mogen, waar een mens goedkeurt en wat er wordt gelogd. Dat is geen
+                wettelijke checklist maar goede praktijk. Zie{" "}
+                <Link href="/governance" className="text-[#2b4a9c] underline underline-offset-2">
+                  Governance
+                </Link>
+                .
+              </Item>
+              <Item term="Persoonsgegevens in prompts of workflows?">
+                Controleer welke gegevens naar welke AI-dienst gaan, en of daar een
+                verwerkersovereenkomst voor is (AVG).
+              </Item>
+              <Item term="Gebruik je AI voor werving of kredietbeslissingen?">
+                Dan val je mogelijk onder hoog risico. Schakel dan een jurist in.
+              </Item>
+            </ul>
+          </Block>
+
+          <Block title="Toezicht">
+            <p>
+              Elke lidstaat richt nationaal toezicht in, en de Europese Commissie heeft met het AI
+              Office een eigen rol, vooral voor GPAI-modellen. MAISON BLNDR doet geen uitspraken
+              over de invulling van het toezicht in Nederland; die kan nog veranderen. Raadpleeg
+              daarvoor de actuele informatie van de Rijksoverheid.
+            </p>
+            <p>
+              De AI Act kent sancties bij overtreding. De hoogte en toepassing hangen af van de
+              soort overtreding en van het bedrijf. Een juridisch adviseur kan dat voor jouw
+              situatie beoordelen.
+            </p>
+          </Block>
+
+          <Block title="Bronnen">
+            <ul className="flex flex-col gap-2">
+              <Item term="">
+                <a
+                  href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2b4a9c] underline underline-offset-2"
+                >
+                  EUR-Lex: Verordening (EU) 2024/1689 (AI Act)
+                </a>
+              </Item>
+              <Item term="">
+                <a
+                  href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2b4a9c] underline underline-offset-2"
+                >
+                  EUR-Lex: Verordening (EU) 2026/1744 (AI Omnibus)
+                </a>
+              </Item>
+              <Item term="">
+                <a
+                  href="https://digital-strategy.ec.europa.eu/nl/policies/regulatory-framework-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2b4a9c] underline underline-offset-2"
+                >
+                  Europese Commissie: AI-regelgevingskader
+                </a>
+              </Item>
+            </ul>
+            <p className="text-sm">
+              Deze pagina is informatief en geen juridisch advies. Voor een uitspraak over jouw
+              situatie raadpleeg je een juridisch adviseur.
+            </p>
+          </Block>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Wil je weten wat dit voor jouw shop betekent?"
+        text="In een beheergesprek loopt Karl door welke AI je inzet en welke afspraken ontbreken. Geen juridisch advies, wel een praktische lijst."
+      />
+    </PageShell>
   );
 }

@@ -22,7 +22,7 @@ export default function ArticlePage() {
         />
         <div className="relative z-10 mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">How-to</span>
+            <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">How-to</span>
             <span className="text-xs text-white/40">5 min lezen</span>
           </div>
           <h1
@@ -31,7 +31,7 @@ export default function ArticlePage() {
           >
             Je eerste AI-prompt schrijven:
             <br />
-            <span className="font-exposure">een stappenplan voor niet-techneuten</span>
+            <span className="font-semibold">een stappenplan voor niet-techneuten</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 max-w-2xl">
             Slechte prompt, middelmatig antwoord. Deze vijf stappen maken het verschil, met voorbeelden die je
@@ -117,8 +117,8 @@ export default function ArticlePage() {
               <p>"Schrijf een e-mail bij mijn offerte."</p>
             </div>
 
-            <div className="bg-[#f0fdf4] border border-[#22c55e]/30 p-5 text-sm leading-relaxed font-mono">
-              <p className="text-[#16a34a] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Goede prompt</p>
+            <div className="bg-[#eef2fc] border border-[#2b4a9c]/30 p-5 text-sm leading-relaxed font-mono">
+              <p className="text-[#2b4a9c] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Goede prompt</p>
               <p className="text-[#1f1f1f]">
                 "Jij bent een accountmanager bij een klein IT-bureau in Limburg. Schrijf een begeleidende e-mail
                 bij een offerte voor website-onderhoud (3.200 euro per jaar) aan een MKB-klant die twijfelt over de
@@ -132,8 +132,8 @@ export default function ArticlePage() {
               Voorbeeld 2: een klacht beantwoorden
             </h2>
 
-            <div className="bg-[#f0fdf4] border border-[#22c55e]/30 p-5 text-sm leading-relaxed font-mono">
-              <p className="text-[#16a34a] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Voorbeeld prompt</p>
+            <div className="bg-[#eef2fc] border border-[#2b4a9c]/30 p-5 text-sm leading-relaxed font-mono">
+              <p className="text-[#2b4a9c] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Voorbeeld prompt</p>
               <p className="text-[#1f1f1f]">
                 "Jij bent klantenservice medewerker bij een hoveniersbedrijf in Maastricht. Een klant klaagt via
                 e-mail dat zijn pas aangelegde terras al na twee weken scheuren vertoont. Hij is boos. Schrijf een
@@ -147,8 +147,8 @@ export default function ArticlePage() {
               Voorbeeld 3: een vergadering samenvatten
             </h2>
 
-            <div className="bg-[#f0fdf4] border border-[#22c55e]/30 p-5 text-sm leading-relaxed font-mono">
-              <p className="text-[#16a34a] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Voorbeeld prompt</p>
+            <div className="bg-[#eef2fc] border border-[#2b4a9c]/30 p-5 text-sm leading-relaxed font-mono">
+              <p className="text-[#2b4a9c] text-xs mb-3 font-sans font-medium uppercase tracking-widest">Voorbeeld prompt</p>
               <p className="text-[#1f1f1f]">
                 "Hieronder staat een ruwe transcriptie van een teamvergadering. Maak een overzichtelijke samenvatting
                 met drie secties: 1) Genomen beslissingen, 2) Openstaande actiepunten (met naam en deadline), 3)
@@ -197,14 +197,14 @@ export default function ArticlePage() {
       {/* CTA */}
       <section className="px-6 py-16 bg-[#1f1f1f] text-white">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#22c55e] mb-4">Gratis download</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-[#8ea6e8] mb-4">Gratis download</p>
           <h2
             className="text-[22px] font-normal leading-[1.2] tracking-tight mb-4 sm:text-[28px]"
             style={{ letterSpacing: "-0.5px" }}
           >
             10 prompts die je direct kunt
             <br />
-            <span className="font-exposure">gebruiken in jouw bedrijf.</span>
+            <span className="font-semibold">gebruiken in jouw bedrijf.</span>
           </h2>
           <p className="text-sm leading-relaxed text-white/70 mb-8 max-w-xl">
             De MAISON BLNDR Prompt Starter Kit heeft 10 kant-en-klare prompts voor offertes, e-mails, analyses
@@ -212,7 +212,7 @@ export default function ArticlePage() {
           </p>
           <a
             href="https://maisonblender.com/prompt-starter-kit"
-            className="inline-block rounded-full bg-[#22c55e] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a]"
+            className="inline-block rounded-full bg-[#8ea6e8] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1]"
           >
             Download de Prompt Starter Kit →
           </a>

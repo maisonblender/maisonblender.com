@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import StrategiegesprekModal from "@/components/StrategiegesprekModal";
+import BeheergesprekModal from "@/components/BeheergesprekModal";
+import { CheckList, Eyebrow, H1, Lead } from "@/components/site";
 
 export default function StrategiegesprekClient() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -11,52 +13,65 @@ export default function StrategiegesprekClient() {
   return (
     <>
       <Nav />
-      <StrategiegesprekModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <BeheergesprekModal open={modalOpen} onClose={() => setModalOpen(false)} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <section className="relative flex flex-col items-center justify-center overflow-hidden px-6 py-32 text-center">
+        <section className="relative overflow-hidden px-6 pb-24 pt-36 lg:pt-44">
           <div
+            aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-[0.4]"
             style={{
               backgroundImage: "radial-gradient(circle, var(--decoration) 1px, transparent 1px)",
               backgroundSize: "32px 32px",
             }}
           />
-          <div className="relative z-10 mx-auto max-w-xl">
-            <div className="mb-8 inline-flex items-center gap-2 border border-black/10 bg-white px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#575760]">
-              Gratis · 30 minuten · Geen verplichtingen
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <div className="flex flex-col items-start gap-6">
+              <Eyebrow>Beheergesprek · 30 minuten · Geen verplichtingen</Eyebrow>
+              <H1>Bespreek hoe je shop nu beheerd wordt.</H1>
+              <Lead>
+                Een intake voor maandelijks beheer. Je praat direct met Karl. Hij bouwt en beheert
+                ook. Je vertelt wat je draait en wat je mist, en hij zegt eerlijk of beheer past.
+              </Lead>
+              <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                className="rounded-full bg-[#1f1f1f] px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-[#3a3a42] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
+              >
+                Plan een beheergesprek
+              </button>
+              <p className="text-sm text-[#575760]">
+                Liever eerst iets lezen?{" "}
+                <Link href="/beheer" className="font-semibold text-[#2b4a9c] underline underline-offset-4">
+                  Bekijk wat er maandelijks gebeurt
+                </Link>
+                .
+              </p>
             </div>
-            <h1
-              className="mb-6 text-[28px] font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-[36px]"
-              style={{ letterSpacing: "-0.95px" }}
-            >
-              Bespreek wat er speelt.
-              <br />
-              <span className="font-exposure">30 minuten. Geen verplichtingen.</span>
-            </h1>
-            <p className="mb-8 text-base leading-relaxed text-[#575760]">
-              We lopen je processen door, kijken waar automatisering zin heeft en schatten globaal in
-              wat het oplevert. Geen verplichting om daarna bij ons te tekenen.
-            </p>
-            <ul className="mb-8 flex flex-col gap-2 text-sm text-[#575760] text-left">
-              {[
-                "Twee of drie processen waar volgens ons de meeste winst zit",
-                "Eerlijk antwoord op wat wel en niet past bij jouw situatie",
-                "Globale inschatting van tijdwinst en ROI",
-                "Een concreet eerste stap, ook als je elders verder gaat",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 bg-black/30" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="rounded-full bg-[#1f1f1f] px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-[#3a3a42] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
-            >
-              Plan een gesprek
-            </button>
+
+            <div className="flex flex-col gap-6 border border-black/[0.08] bg-white p-8">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1f1f1f]">
+                Wat je krijgt
+              </h2>
+              <CheckList
+                items={[
+                  "Een eerlijk antwoord op de vraag of beheer bij jouw shop past",
+                  "Een eerste beeld van platform, catalogus en wat er ontbreekt",
+                  "Duidelijkheid over welk pakket past: Basis, Beheer of Beheer & Governance",
+                  "Een voorstel met scope en een vast maandbedrag, op basis van omvang",
+                ]}
+              />
+              <p className="border-t border-black/[0.08] pt-4 text-sm leading-relaxed text-[#575760]">
+                Liever bellen of mailen? Bel{" "}
+                <a href="tel:+31462075060" className="font-medium text-[#1f1f1f] underline underline-offset-4">
+                  +31 (0)46 207 5060
+                </a>{" "}
+                of mail{" "}
+                <a href="mailto:info@maisonblender.com" className="font-medium text-[#1f1f1f] underline underline-offset-4">
+                  info@maisonblender.com
+                </a>
+                .
+              </p>
+            </div>
           </div>
         </section>
       </main>

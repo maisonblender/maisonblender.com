@@ -1,25 +1,24 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { MessageSquare, Cpu, Code2, Compass, HelpCircle, ExternalLink, Mail, MapPin, Monitor } from "lucide-react";
+import { ShoppingBag, ScanSearch, Workflow, ShieldCheck, HelpCircle, MapPin, Monitor } from "lucide-react";
 import { useFocusTrap } from "@/lib/a11y/useFocusTrap";
 
 const CALENDAR_BOOKING_URL = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2r1GurynCuZKWNZ2LANHLHlc7cbHzbeI3NRwVZJNCj5hrzqsuhRr-SLBbidFplYf1lb_8lHOw5";
 
 type Step =
-  | "uitdaging"
-  | "bedrijfsgrootte"
-  | "budget"
-  | "budget-laag"
+  | "platform"
+  | "focus"
+  | "omvang"
   | "timeline"
   | "vergadertype"
   | "contact"
   | "boek";
 
 interface Answers {
-  uitdaging?: string;
-  bedrijfsgrootte?: string;
-  budget?: string;
+  platform?: string;
+  focus?: string;
+  omvang?: string;
   timeline?: string;
   vergadertype?: string;
   naam?: string;
@@ -28,7 +27,7 @@ interface Answers {
 }
 
 // Steps that count toward progress (excludes branches and final booking screen)
-const FLOW: Step[] = ["uitdaging", "bedrijfsgrootte", "budget", "timeline", "vergadertype", "contact", "boek"];
+const FLOW: Step[] = ["platform", "focus", "omvang", "timeline", "vergadertype", "contact", "boek"];
 const NUMBERED_STEPS = FLOW.filter((s) => s !== "boek");
 
 function stepNumber(step: Step): number {
@@ -40,8 +39,8 @@ interface Props {
   onClose: () => void;
 }
 
-export default function StrategiegesprekModal({ open, onClose }: Props) {
-  const [step, setStep] = useState<Step>("uitdaging");
+export default function BeheergesprekModal({ open, onClose }: Props) {
+  const [step, setStep] = useState<Step>("platform");
   const [answers, setAnswers] = useState<Answers>({});
   const panelRef = useRef<HTMLDivElement>(null);
   const onEscape = useCallback(() => {
@@ -58,7 +57,7 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
     /* eslint-disable react-hooks/set-state-in-effect -- reset wizard bij openen dialoog */
-    setStep("uitdaging");
+    setStep("platform");
     setAnswers({});
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [open]);
@@ -76,18 +75,12 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
 
   if (!open) return null;
 
-  const isLowBudget = step === "budget-laag";
-  const currentStep = isLowBudget ? 3 : stepNumber(step);
+  const currentStep = stepNumber(step);
   const totalSteps = NUMBERED_STEPS.length;
 
   function pick(key: keyof Answers, value: string) {
     const updated = { ...answers, [key]: value };
     setAnswers(updated);
-
-    if (key === "budget" && value === "< €1.000") {
-      setStep("budget-laag");
-      return;
-    }
 
     const idx = FLOW.indexOf(step);
     if (idx !== -1 && idx < FLOW.length - 1) {
@@ -96,7 +89,6 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
   }
 
   function back() {
-    if (step === "budget-laag") { setStep("budget"); return; }
     const idx = FLOW.indexOf(step);
     if (idx > 0) setStep(FLOW[idx - 1]);
   }
@@ -111,7 +103,7 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="strategiegesprek-title"
+      aria-labelledby="beheergesprek-title"
     >
       <div
         role="presentation"
@@ -125,9 +117,9 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
         <div className="flex items-center justify-between border-b border-black/8 px-6 py-5">
           <div className="flex flex-col gap-1.5">
             <span className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
-              Strategiegesprek
+              Beheergesprek
             </span>
-            {!isLowBudget && step !== "boek" && (
+            {step !== "boek" && (
               <div className="flex items-center gap-1">
                 {NUMBERED_STEPS.map((_, i) => (
                   <div
@@ -143,7 +135,7 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-[#575760] transition-colors hover:text-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a7a5c] focus-visible:ring-offset-2"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-[#575760] transition-colors hover:text-[#1f1f1f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2b4a9c] focus-visible:ring-offset-2"
             aria-label="Sluiten"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -154,24 +146,23 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
 
         {/* Content */}
         <div className="px-6 py-8">
-          {step === "uitdaging" && (
+          {step === "platform" && (
             <StepCard
               eyebrow={`Stap 1 van ${totalSteps}`}
-              title="Waar wil je mee beginnen?"
-              subtitle="Kies het thema dat het beste past bij je vraag."
+              title="Op welk platform draait je shop?"
+              subtitle="Karl beheert Shopify, WordPress/WooCommerce en eigen platforms."
             >
               {[
-                { label: "AI chatbots & klantenservice", Icon: MessageSquare },
-                { label: "AI-agents & procesautomatisering", Icon: Cpu },
-                { label: "Custom AI software", Icon: Code2 },
-                { label: "AI-strategie & quickscan", Icon: Compass },
-                { label: "Ik weet het nog niet", Icon: HelpCircle },
+                { label: "Shopify", Icon: ShoppingBag },
+                { label: "WordPress / WooCommerce", Icon: ShoppingBag },
+                { label: "Eigen platform (maatwerk)", Icon: ShoppingBag },
+                { label: "Anders of weet ik niet", Icon: HelpCircle },
               ].map(({ label, Icon }) => (
                 <button
                   type="button"
                   key={label}
-                  className={`${optionClass} ${answers.uitdaging === label ? selectedClass : ""}`}
-                  onClick={() => pick("uitdaging", label)}
+                  className={`${optionClass} ${answers.platform === label ? selectedClass : ""}`}
+                  onClick={() => pick("platform", label)}
                 >
                   <span className="flex items-center gap-3"><Icon className="h-4 w-4 shrink-0 text-[#575760]" strokeWidth={1.5} />{label}</span>
                   <span className="text-black/30 group-hover:text-black/60 transition-colors">→</span>
@@ -180,71 +171,54 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
             </StepCard>
           )}
 
-          {step === "bedrijfsgrootte" && (
+          {step === "focus" && (
             <StepCard
               eyebrow={`Stap 2 van ${totalSteps}`}
-              title="Hoe groot is je bedrijf?"
-              subtitle="Dit helpt ons inschatten welke aanpak het beste past."
+              title="Wat wil je beheerd hebben?"
+              subtitle="Kies wat nu het meest speelt."
             >
-              {["1 - 10 medewerkers", "11 - 50 medewerkers", "51 - 200 medewerkers", "200+ medewerkers"              ].map((label) => (
+              {[
+                { label: "Platform: updates, security, back-ups", Icon: ShoppingBag },
+                { label: "Agentic readiness: catalogus, UCP, checkout", Icon: ScanSearch },
+                { label: "AI-workflows", Icon: Workflow },
+                { label: "Governance: wat mag AI bij mij", Icon: ShieldCheck },
+                { label: "Ik weet het nog niet", Icon: HelpCircle },
+              ].map(({ label, Icon }) => (
                 <button
                   type="button"
                   key={label}
-                  className={`${optionClass} ${answers.bedrijfsgrootte === label ? selectedClass : ""}`}
-                  onClick={() => pick("bedrijfsgrootte", label)}
+                  className={`${optionClass} ${answers.focus === label ? selectedClass : ""}`}
+                  onClick={() => pick("focus", label)}
                 >
-                  <span>{label}</span>
+                  <span className="flex items-center gap-3"><Icon className="h-4 w-4 shrink-0 text-[#575760]" strokeWidth={1.5} />{label}</span>
                   <span className="text-black/30 group-hover:text-black/60 transition-colors">→</span>
                 </button>
               ))}
             </StepCard>
           )}
 
-          {step === "budget" && (
+          {step === "omvang" && (
             <StepCard
               eyebrow={`Stap 3 van ${totalSteps}`}
-              title="Wat is je beschikbare budget?"
-              subtitle="Wees gerust eerlijk - zo kunnen we de juiste verwachtingen scheppen."
+              title="Hoe groot is je shop ongeveer?"
+              subtitle="Omvang bepaalt het vaste maandbedrag. Een schatting is genoeg."
             >
-              {["< €1.000", "€1.000 - €5.000", "€5.000 - €25.000", "> €25.000"              ].map((label) => (
+              {[
+                "Eén shop, overzichtelijke catalogus",
+                "Eén shop, grote catalogus",
+                "Meerdere shops of veel koppelingen",
+                "Weet ik niet",
+              ].map((label) => (
                 <button
                   type="button"
                   key={label}
-                  className={`${optionClass} ${answers.budget === label ? selectedClass : ""}`}
-                  onClick={() => pick("budget", label)}
+                  className={`${optionClass} ${answers.omvang === label ? selectedClass : ""}`}
+                  onClick={() => pick("omvang", label)}
                 >
                   <span>{label}</span>
                   <span className="text-black/30 group-hover:text-black/60 transition-colors">→</span>
                 </button>
               ))}
-            </StepCard>
-          )}
-
-          {step === "budget-laag" && (
-            <StepCard
-              eyebrow="Eerlijk antwoord"
-              title="Je budget past niet bij onze dienstverlening"
-              subtitle="Ons minimum projectbudget start bij €2.500. Dat is geen afwijzing - het is eerlijkheid."
-            >
-              <div className="flex flex-col gap-3 mt-2">
-                <p className="text-sm text-[#575760] leading-relaxed">Wat je wél kunt doen:</p>
-                <a
-                  href="https://www.linkedin.com/company/maisonblndr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={optionClass}
-                >
-                  <span className="flex items-center gap-3"><ExternalLink className="h-4 w-4 shrink-0 text-[#575760]" strokeWidth={1.5} />Volg ons op LinkedIn voor gratis AI-tips</span>
-                  <span className="text-black/30">→</span>
-                </a>
-                <a href="mailto:info@maisonblender.com" className={optionClass}>
-                  <span className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-[#575760]" strokeWidth={1.5} />Stuur een e-mail - misschien kunnen we verwijzen</span>
-                  <span className="text-black/30">→</span>
-                </a>
-                <button className="mt-2 text-xs text-[#575760] underline hover:text-[#1f1f1f] transition-colors text-left" onClick={back}>
-                  ← Budget aanpassen
-                </button>
-              </div>
             </StepCard>
           )}
 
@@ -309,7 +283,7 @@ export default function StrategiegesprekModal({ open, onClose }: Props) {
         </div>
 
         {/* Back navigation */}
-        {step !== "uitdaging" && step !== "budget-laag" && step !== "boek" && (
+        {step !== "platform" && step !== "boek" && (
           <div className="border-t border-black/8 px-6 py-4">
             <button type="button" onClick={back} className="text-xs text-[#575760] transition-colors hover:text-[#1f1f1f]">
               ← Vorige stap
@@ -332,7 +306,7 @@ function StepCard({ eyebrow, title, subtitle, children }: {
       <div className="flex flex-col gap-1">
         <span className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">{eyebrow}</span>
         <h2
-          id="strategiegesprek-title"
+          id="beheergesprek-title"
           className="text-xl font-black tracking-tight text-[#1f1f1f]"
           style={{ letterSpacing: "-0.5px" }}
         >
@@ -380,7 +354,7 @@ function ContactStep({ answers, setAnswers, totalSteps, onNext }: {
           Stap {totalSteps} van {totalSteps}
         </span>
         <h2
-          id="strategiegesprek-title"
+          id="beheergesprek-title"
           className="text-xl font-black tracking-tight text-[#1f1f1f]"
           style={{ letterSpacing: "-0.5px" }}
         >
@@ -390,56 +364,56 @@ function ContactStep({ answers, setAnswers, totalSteps, onNext }: {
       <div className="flex flex-col gap-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="strategie-contact-naam" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
+            <label htmlFor="beheer-contact-naam" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
               Naam <span className="text-[#6b6b75]">*</span>
             </label>
             <input
-              id="strategie-contact-naam"
+              id="beheer-contact-naam"
               type="text"
               value={naam}
               onChange={(e) => setNaam(e.target.value)}
               placeholder="Jan de Vries"
               className={inputClass}
               aria-invalid={hasError}
-              aria-describedby={hasError ? "strategie-contact-error" : undefined}
+              aria-describedby={hasError ? "beheer-contact-error" : undefined}
               autoComplete="name"
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="strategie-contact-bedrijf" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
+            <label htmlFor="beheer-contact-bedrijf" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
               Bedrijf
             </label>
             <input
-              id="strategie-contact-bedrijf"
+              id="beheer-contact-bedrijf"
               type="text"
               value={bedrijf}
               onChange={(e) => setBedrijf(e.target.value)}
               placeholder="Bedrijfsnaam"
               className={inputClass}
               aria-invalid={hasError}
-              aria-describedby={hasError ? "strategie-contact-error" : undefined}
+              aria-describedby={hasError ? "beheer-contact-error" : undefined}
               autoComplete="organization"
             />
           </div>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="strategie-contact-email" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
+          <label htmlFor="beheer-contact-email" className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">
             E-mail <span className="text-[#6b6b75]">*</span>
           </label>
           <input
-            id="strategie-contact-email"
+            id="beheer-contact-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="jan@bedrijf.nl"
             className={inputClass}
             aria-invalid={hasError}
-            aria-describedby={hasError ? "strategie-contact-error" : undefined}
+            aria-describedby={hasError ? "beheer-contact-error" : undefined}
             autoComplete="email"
           />
         </div>
         {error && (
-          <p id="strategie-contact-error" role="alert" className="text-xs text-red-600">
+          <p id="beheer-contact-error" role="alert" className="text-xs text-red-600">
             {error}
           </p>
         )}
@@ -464,15 +438,15 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
   const emailBodyRaw = [
     `Naam: ${answers.naam ?? ""}`,
     `Bedrijf: ${answers.bedrijf ?? ""}`,
-    `Uitdaging: ${answers.uitdaging ?? ""}`,
-    `Bedrijfsgrootte: ${answers.bedrijfsgrootte ?? ""}`,
-    `Budget: ${answers.budget ?? ""}`,
+    `Platform: ${answers.platform ?? ""}`,
+    `Wil beheerd hebben: ${answers.focus ?? ""}`,
+    `Omvang: ${answers.omvang ?? ""}`,
     `Timeline: ${answers.timeline ?? ""}`,
     `Vergadervoorkeur: ${answers.vergadertype ?? ""}`,
   ].join("\n");
   const emailBody = encodeURIComponent(emailBodyRaw);
   const emailSubject = encodeURIComponent(
-    `Strategiegesprek aanvraag${answers.bedrijf ? ` - ${answers.bedrijf}` : ""}`
+    `Beheergesprek aanvraag${answers.bedrijf ? ` - ${answers.bedrijf}` : ""}`
   );
   const mailtoHref = `mailto:info@maisonblender.com?subject=${emailSubject}&body=${emailBody}`;
 
@@ -481,15 +455,15 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
       <div className="flex flex-col gap-1">
         <span className="text-[10px] font-medium uppercase tracking-widest text-[#575760]">Klaar</span>
         <h2
-          id="strategiegesprek-title"
+          id="beheergesprek-title"
           className="text-xl font-black tracking-tight text-[#1f1f1f]"
           style={{ letterSpacing: "-0.5px" }}
         >
-          Plan je gratis strategiegesprek
+          Plan je beheergesprek
         </h2>
         <p className="text-sm text-[#575760] leading-relaxed">
-          Één uur. Wij analyseren je drie grootste tijdvreters en vertellen je welke AI-klaar zijn -
-          inclusief een ruwe business case.
+          30 minuten, direct met Karl. Je vertelt hoe je shop nu beheerd wordt en wat je mist. Hij zegt
+          eerlijk of beheer past en wat dat ongeveer inhoudt.
           {isOnline && " Je ontvangt de Google Meet-link automatisch in de agenda-uitnodiging."}
         </p>
       </div>
@@ -530,12 +504,12 @@ function BoekStep({ answers, onClose }: { answers: Answers; onClose: () => void 
           href="tel:+31462075060"
           className="group flex w-full items-center justify-between border border-black/10 bg-white px-8 py-4 text-sm font-medium text-[#1f1f1f] transition-all hover:border-black/20 hover:shadow-sm"
         >
-          <span>Bel ons: +31 (0)46 207 5060</span>
+          <span>Bel Karl: +31 (0)46 207 5060</span>
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </a>
       </div>
 
-      <p className="text-xs text-[#6b6b75]">Geen verplichtingen. Geen pitch. Gewoon eerlijk advies.</p>
+      <p className="text-xs text-[#6b6b75]">Geen verplichtingen. Past beheer niet bij je situatie, dan hoor je dat.</p>
     </div>
   );
 }

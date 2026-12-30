@@ -22,7 +22,7 @@ export default function ArticlePage() {
         />
         <div className="relative z-10 mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-xs font-medium uppercase tracking-widest text-[#22c55e]">Gids</span>
+            <span className="text-xs font-medium uppercase tracking-widest text-[#2b4a9c]">Gids</span>
             <span className="text-xs text-white/40">8 min lezen</span>
           </div>
           <h1
@@ -31,7 +31,7 @@ export default function ArticlePage() {
           >
             ChatGPT vs. Claude vs. Gemini:
             <br />
-            <span className="font-exposure">wat kies je als Limburgse ondernemer?</span>
+            <span className="font-semibold">wat kies je als Limburgse ondernemer?</span>
           </h1>
           <p className="text-base leading-relaxed text-white/70 max-w-2xl">
             Welke tool doet wat, voor wie past welke, en wat kost het in 2026? Geen affiliate links. Wel cijfers.
@@ -81,7 +81,7 @@ export default function ArticlePage() {
             <ul className="space-y-2 pl-4">
               {["Marketing en communicatieteksten", "Brainstormen en idee-generatie", "E-mails en offertes opstellen", "Samenvatten van documenten", "Klantenservice-antwoorden schrijven"].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -111,7 +111,7 @@ export default function ArticlePage() {
             <ul className="space-y-2 pl-4">
               {["Analyseren van lange documenten (contracten, rapporten)", "Delicate communicatie waarbij toon precies moet kloppen", "Gestructureerde outputs (formats, templates)", "Juridische en financiele teksten controleren", "Gedetailleerde instructies nauwkeurig uitvoeren"].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -137,7 +137,7 @@ export default function ArticlePage() {
             <ul className="space-y-2 pl-4">
               {["Teams die volledig in Google Workspace werken", "Automatisch e-mails en vergaderverslagen samenvatten", "Zoeken in Google Drive-documenten", "Agendabeheer en planning assistentie"].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="text-[#22c55e] font-bold mt-0.5">-</span>
+                  <span className="text-[#2b4a9c] font-bold mt-0.5">-</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -215,24 +215,23 @@ export default function ArticlePage() {
       {/* CTA */}
       <section className="px-6 py-16 bg-[#1f1f1f] text-white">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#22c55e] mb-4">Meer weten</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-[#8ea6e8] mb-4">Meer weten</p>
           <h2
             className="text-[22px] font-normal leading-[1.2] tracking-tight mb-4 sm:text-[28px]"
             style={{ letterSpacing: "-0.5px" }}
           >
             Hulp nodig bij de keuze
             <br />
-            <span className="font-exposure">voor jouw specifieke situatie?</span>
+            <span className="font-semibold">voor jouw specifieke situatie?</span>
           </h2>
           <p className="text-sm leading-relaxed text-white/70 mb-8 max-w-xl">
-            Wij helpen Limburgse bedrijven kiezen op basis van processen, niet op basis van wat op LinkedIn
-            trending is. Plan een gratis kennismaking of doe eerst de AI Impact Scan.
+            Kies op basis van je werk, niet op basis van wat op LinkedIn trending is. Plan een beheergesprek of doe eerst de Beheer & Governance Intake.
           </p>
           <a
-            href="https://maisonblender.com/impact-scan"
-            className="inline-block rounded-full bg-[#22c55e] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#16a34a]"
+            href="/quickscan"
+            className="inline-block rounded-full bg-[#8ea6e8] px-8 py-4 text-sm font-semibold text-[#1f1f1f] transition-all hover:bg-[#b3c3f1]"
           >
-            Doe de gratis AI Impact Scan →
+            Doe de gratis intake →
           </a>
         </div>
       </section>
